@@ -1,5 +1,5 @@
 import json, numpy as np, pandas as pd
-r=json.load(open('res-Delivery_Ops_2022-2025.csv-Asia_Singapore.json')); x=json.load(open('res-Delivery_Ops_2022-2025.xlsx-Asia_Singapore.json')); t=json.load(open('truth2.json')); m=r['model']
+r=json.load(open('res-Delivery_Ops_2022-2025.csv-Asia_Singapore.json', encoding='utf-8')); x=json.load(open('res-Delivery_Ops_2022-2025.xlsx-Asia_Singapore.json', encoding='utf-8')); t=json.load(open('truth2.json', encoding='utf-8')); m=r['model']
 print('target',r['target'],'goal',r['goal'],'| cats',r['catLevels'],'| timing',r['timing'])
 print('CSV == Excel:', [e[1] for e in m['effects']]==[e[1] for e in x['model']['effects']], r['fc']==x['fc'])
 # descriptive check vs pandas (clean read of the csv)

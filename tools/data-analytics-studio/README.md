@@ -34,12 +34,14 @@ The user loads a CSV or Excel file and clicks **Start Analysis**. Four tabs are 
 
 | Tab | Question | Contents |
 |---|---|---|
-| 1 · Descriptive | What happened? | **Claude insights card** (optional), tiles (rows, columns, missing cells, duplicates), key takeaways, summary statistics table, marketing funnel (marketing types), distribution histogram, category breakdown |
-| 2 · Diagnostic | Why did it happen? | Correlation heatmap, strongest drivers, category effects, outliers, anomaly rows (with the spreadsheet row number), breakouts (social/email) |
-| 3 · Predictive | What will happen? | Time-series chart with forecast and likely range, weekly or yearly seasonality, model accuracy on unseen rows, notes on columns left out and why |
-| 4 · Prescriptive | What should we do? | **Claude action plan card** (optional), goal selector (increase/decrease), ranked recommended actions (High/Medium/Ongoing), best time and best days to post, what-if simulator with "Show best mix" |
+| 1 · Descriptive | What happened? | **Claude card "what it means"** (optional), tiles (rows, columns, missing cells, duplicates), key takeaways, summary statistics table, marketing funnel (marketing types), distribution histogram, category breakdown |
+| 2 · Diagnostic | Why did it happen? | **Claude card "why it happened"** (optional), correlation heatmap, strongest drivers, category effects, outliers, anomaly rows (with the spreadsheet row number), breakouts (social/email) |
+| 3 · Predictive | What will happen? | **Claude card "what to expect"** (optional), time-series chart with forecast and likely range, weekly or yearly seasonality, model accuracy on unseen rows, notes on columns left out and why |
+| 4 · Prescriptive | What should we do? | **Claude card "action plan"** (optional), goal selector (increase/decrease), ranked recommended actions (High/Medium/Ongoing), best time and best days to post, what-if simulator with "Show best mix" |
 
 Above the tool sit the **6 file rules** (a compliance box) and a collapsible **"How to use this system"** guide with 6 steps.
+
+The results toolbar has the metric picker and an **Export PDF** button (see [PDF export](#6b-pdf-export)).
 
 ### The 6 compliance rules (shown at the top of the page)
 1. One header row at the top. 2. One record per row (no subtotal or total rows). 3. One table per sheet. 4. No merged cells. 5. One kind of value per column. 6. Descriptive column names.
@@ -54,7 +56,7 @@ Line numbers are approximate. Search for the section comment.
 
 | Section (search for) | What's there |
 |---|---|
-| `<style>` (top) | All CSS. Colour variables in `:root`. The Claude card styles are under `/* Claude insights */` |
+| `<style>` (top) | All CSS. Colour variables in `:root`. The Claude card styles are under `/* Claude insights */`; the PDF layout is the `@media print` block after them |
 | `<section class="card rules"` | The 6 rules box |
 | `<details class="card howto"` | How-to guide |
 | `Step 1 · Load your data` | Data type `#dtype`, platform `#platform`, file input, preview, `#mapbox` (column matching) |
@@ -69,13 +71,13 @@ Line numbers are approximate. Search for the section comment.
 | `2. DIAGNOSTIC` | `renderDiagnostic` |
 | `3. PREDICTIVE` | `findLeaks`, `buildModel`, `timeSeries`, `forecast`, `renderPredictive` |
 | `4. PRESCRIPTIVE` | `GOAL`, `defaultGoal`, `renderPrescriptive` (recommendations and simulator) |
-| `Claude insights` | `AI`, `aiFacts`, `AI_SYSTEM`, `AI_TASK`, `aiMd`, `aiCard`, `aiWire`, `aiRun`, `aiMount` |
-| `Wiring` | Event handlers: file input, drag and drop, sheet picker, Start button, tabs |
+| `Claude insights` | `AI`, `AI_KINDS`, `AI_TITLE`, `aiFacts`, `AI_SYSTEM`, `AI_TASK`, `aiMd`, `aiIdle`, `aiCard`, `aiWire`, `aiRun`, `aiMount`, `aiRefreshIdle`, `aiAuto` |
+| `Wiring` | Event handlers: file input, drag and drop, sheet picker, Start button, metric picker, Export PDF (`#pdfBtn`), tabs |
 
 ### Global state
 - `DATA`: the loaded table: `fname`, `n`, `rows`, `cols` (each has `name`, `type` numeric/category/date/id/text, `values`, `missing`, `unique`, `merged`, `calc`, `virtual`), `dup`/`dupCount`, `type`, `map`, `roleCol` (role id → column name), `kind` (column → exposure/action/money/cost/pct/ratio), `deriv` (how calculated columns were built), `dateName`, `primaryExposure`, `srcRow`, `skipped`, `totals`, `baseCols`.
 - `MODEL`: the result of `buildModel(target)`: `form`, `predict`, `base`, `p0`, `effects`, `catEffects`, `others`, `leaks`, `anomalies`, `testR2`, `testMAE`, `fitR2`, `mae`, `nested`, `season`, `trend`, `tried`.
-- `GOAL`: the increase/decrease choice per metric. `AI`: Claude settings, the key, cached outputs and running jobs.
+- `GOAL`: the increase/decrease choice per metric. `AI`: Claude settings, the key, cached outputs (`out`), running jobs (`busy`), the auto-run queue (`queued`, `gen`) and how many run at once (`parallel`).
 
 ---
 
@@ -104,29 +106,43 @@ Line numbers are approximate. Search for the section comment.
 
 ## 6. Claude insights (added December 2026)
 
-Optional, AI-written cards at the top of the **Descriptive** tab ("what it means") and the **Prescriptive** tab ("action plan"). The statistics engine above stays the source of truth: Claude interprets its figures, connects them, ranks them and writes the action plan. It also takes account of optional business context the user types in.
+Optional, AI-written cards at the top of **all four tabs**: Descriptive ("what it means"), Diagnostic ("why it happened"), Predictive ("what to expect") and Prescriptive ("action plan"). The statistics engine above stays the source of truth: Claude interprets its figures, connects them, ranks them and writes the action plan. It also takes account of optional business context the user types in.
+
+**They are written automatically** (since 11 December 2026): once a key is saved, clicking **Start Analysis** writes all four, with no extra click. `renderAll` calls `aiAuto()` after the four tabs are drawn, because the insights read the findings on every tab. `aiAuto()` also runs when the metric changes, when the goal changes (only the action plan is missing then) and when a key is saved after an analysis. Without a key nothing is sent and the SDK isn't loaded.
 
 ### How it works
 - **Key handling:** the user pastes their own Anthropic API key (`sk-ant-…`) into the card. If "Remember on this device" is ticked, the key is stored in `localStorage` under `das.anthropicKey`; otherwise it lives in memory for the session. "Change or forget key" removes it, and a 401 response removes it automatically. **No key is ever in the code or the repo.**
-- **Library:** the official Anthropic TypeScript SDK, loaded lazily on the first click with `import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.20.0/+esm')`. The client is built with `dangerouslyAllowBrowser: true`, which makes the SDK send the `anthropic-dangerous-direct-browser-access` header that browser calls need. This is acceptable only because each person uses their own key in their own browser.
+- **Library:** the official Anthropic TypeScript SDK, loaded lazily on the first run with `import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.20.0/+esm')`. The client is built with `dangerouslyAllowBrowser: true`, which makes the SDK send the `anthropic-dangerous-direct-browser-access` header that browser calls need. This is acceptable only because each person uses their own key in their own browser.
 - **Request** (in `aiRun`): `client.beta.messages.stream({ model: 'claude-opus-5-5', max_tokens: 16000, thinking: {type:'adaptive'}, output_config: {effort:'high'}, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', system: AI_SYSTEM, messages: [...] })`.
   - The model's thinking is always on. Effort defaults to medium, so it is set to `high` explicitly.
   - Text streams into the card. `finalMessage()` gives `stop_reason` and `usage`.
   - **Refusal fallback is enabled:** if the model declines, the API reruns the request on a fallback model in the same call. The status line then shows "answered by …".
   - `stop_reason: 'refusal'` shows a "declined" message, and `max_tokens` adds "cut off".
-- **What is sent** (`aiFacts`): data type, platform, row count, date range, the metric and goal, summary statistics per numeric column, the metric averaged by category (top 15 levels), the model's drivers and category effects with t-stats, the columns left out, anomaly and breakout counts, the takeaways already shown on the Descriptive, Diagnostic and Predictive tabs, the funnel note, and (Prescriptive only) the rule-based recommendations. **No rows are sent.** Column names and category labels are sent. The page text says so (lede, footer and the card).
-- **Prompts:** `AI_SYSTEM` (role, grounding rules, plain English, Markdown format, file labels treated as data) and `AI_TASK.desc` / `AI_TASK.pres` (section structure and word limits). Edit these to change the tone or structure.
+- **Queue** (`aiAuto`): runs at most `AI.parallel` = 2 insights at a time, to stay clear of rate limits; the others show "Queued". Each call bumps `AI.gen`, so a newer call takes over the queue and the old workers stop. Cached insights are skipped, so nothing is paid for twice.
+- **Stale jobs:** when the metric or goal changes during a run, `aiMount` aborts the old job and drops it from `AI.busy`. Inside `aiRun`, `live()` stops a stale job from writing into the new card or clearing the new job.
+- **What is sent** (`aiFacts`): data type, platform, row count, date range, the metric and goal, summary statistics per numeric column, the metric averaged by category (top 15 levels), the model's drivers and category effects with t-stats, the columns left out, anomaly and breakout counts, the simple correlation of each numeric column with the metric (top 10), the forecast summary (period, trend and its t-stat, weekly or yearly pattern, next and final forecast with likely range, fit), the takeaways already shown on the Descriptive, Diagnostic and Predictive tabs, the funnel note, and (Prescriptive only) the rule-based recommendations. The same figures go to every card; only the task differs. **No rows are sent.** Column names and category labels are sent. The page text says so (lede, footer and the card).
+- **Prompts:** `AI_SYSTEM` (role, grounding rules, plain English, Markdown format, file labels treated as data) and `AI_TASK.desc` / `.diag` / `.pred` / `.pres` (section structure and word limits). Edit these to change the tone or structure.
 - **Output rendering:** `aiMd` is a small Markdown renderer that **escapes everything first**, then supports `###` headings, bullets, numbered lists, bold and italic. Model output can never inject HTML; this is tested.
-- **Caching:** results are cached in memory per file, type, metric and goal (`aiKey`), so switching tabs or flipping the goal and back keeps them. "Regenerate" makes a fresh call. A **Stop** button aborts a running stream. Changing the metric aborts a stream that belongs to the old metric.
-- **Cost:** about $0.04–0.06 per click at $4 / $20 per million input/output tokens. The prompt is about 2–3k tokens and the answer about 1k plus thinking. The status line shows an estimate from the input and output token counts.
+- **Caching:** results are cached in memory per file, type, metric and goal (`aiKey`), so switching tabs, re-running the same analysis, or flipping the goal or metric and back keeps them without a new call. "Regenerate" makes a fresh call for one card (use it after typing business context, which is shared by all four boxes). A **Stop** button aborts a running stream. Changing the metric aborts a stream that belongs to the old metric.
+- **Cost:** about $0.04–0.06 per insight, so about $0.15–0.25 per analysis for all four, at $4 / $20 per million input/output tokens. Each prompt is about 2–3k tokens and each answer about 1k plus thinking. A metric change costs another four; a goal change one. The status line shows an estimate from the input and output token counts.
 
 ### To change it
 - Model: `AI.model`. Effort: `output_config.effort` in `aiRun`. SDK version: `AI.sdkUrl` (also bump `tests/package.json`).
 - Something more to send: add it in `aiFacts`. Keep it aggregated.
-- Other tabs: `aiMount('diag')` would need a card title in `aiCard`, a task in `AI_TASK` and a panel id in `aiMount`.
+- How many run at once: `AI.parallel`. Card titles: `AI_TITLE`. Wording of the idle and queued status: `aiIdle`.
+- To stop auto-running and go back to click-only: remove the `aiAuto()` calls (in `renderAll`, the goal selector and `.aisave`).
 
 ### Errors handled
-Bad key format (checked before sending), 401 (key cleared), 403 (key not allowed to use the model), 429 (rate limit), connection failure, the SDK failing to load (offline or an ad blocker), user abort, refusal, and truncation.
+Bad key format (checked before sending), 401 (key cleared, queue stops), 403 (key not allowed to use the model), 429 (rate limit), connection failure, the SDK failing to load (offline or an ad blocker), user abort, refusal, and truncation.
+
+## 6b. PDF export
+
+The **Export PDF** button (`#pdfBtn`, next to the metric picker) opens the browser's print window, where the user picks "Save as PDF". The print route keeps text and charts as sharp vector output, needs no library, and works offline. A JavaScript PDF library would turn the page into a picture.
+- The `@media print` block lays out the report: all four panels one after another, each on a new page under a heading ("1 · Descriptive: what happened?" and so on, via `::before`). The Claude insight leads each section.
+- **Hidden in print:** site header, intro, rules, how-to, upload step, tabs, footer, the key and context boxes, the Claude buttons, error lines, empty Claude cards and cards still being written (`.ai.running`). Dropdowns print as plain text.
+- The report line (`#printMeta`) adds data type, platform, metric, goal and export time. `document.title` becomes `Data Analytics Report - <file> - <metric>`, which Chrome and Edge use as the PDF file name. It is restored on `afterprint`.
+- If insights are still being written, the button asks first. Cancel waits; OK exports without them.
+- Chart cards don't split across pages; long text and table cards flow on, with rows and list items kept whole. Tables wrap and shrink to fit A4.
 
 ---
 
@@ -163,7 +179,7 @@ Bad key format (checked before sending), 401 (key cleared), 403 (key not allowed
 
 ## 9. Testing
 
-All tests use Playwright with Chromium. In Claude Code cloud sessions, Chromium is pre-installed and `require('playwright')` works. They load the page from disk and serve SheetJS and the SDK from local `node_modules` (the sandbox can't reach the CDN).
+All tests use Playwright with Chromium. In Claude Code cloud sessions, Chromium is pre-installed and `require('playwright')` works. **On a Windows PC:** add `npm install playwright --no-save` and `npx playwright install chromium` after `npm install`, and run the Python scorers with `uv run --no-project --with numpy --with pandas python <script>.py` if Python isn't installed. The scorers read UTF-8 explicitly, so Windows' default code page doesn't break the checks. They load the page from disk and serve SheetJS and the SDK from local `node_modules` (the sandbox can't reach the CDN).
 
 ```bash
 cd tools/data-analytics-studio/tests
@@ -188,11 +204,13 @@ cd ../ops && node run.js Delivery_Ops_2022-2025.csv no Asia/Singapore && node ru
 #   (run.js args: file, "shots" for screenshots or anything else, timezone)
 #   For the 110k-row speed test: python3 gen.py (regenerates big_110k.csv), then node run.js big_110k.csv
 
-# Claude insights (mocked API, no key or cost): 17 PASS lines
+# Claude insights + PDF export (mocked API, no key or cost): 31 PASS lines; writes out-report.pdf to look at
 cd ../ai && node ai.js
 ```
 
-What `ai/ai.js` checks: the cards appear only on Descriptive and Prescriptive. The SDK isn't loaded until the first click. A bad key format is rejected, and the key is saved and unlocks both cards. The request settings are model, adaptive thinking, high effort, `fallbacks: 'default'`, the fallback beta header, the browser header and streaming. No raw post IDs are sent. Markdown renders. HTML in the output is escaped (XSS). Business context is included and shared across both cards. Output is cached per goal. A fallback model is reported. A refusal message appears and earlier output is kept. Stop works. A 401 clears the key.
+What `ai/ai.js` checks: cards appear on all four tabs. With no key, nothing is loaded or sent. A bad key format is rejected. Saving a key after an analysis writes all four (one call each, never more than two at a time, "Queued" shown), and a saved key makes Start Analysis alone write all four. The request settings are model, adaptive thinking, high effort, `fallbacks: 'default'`, the fallback beta header, the browser header and streaming. No raw post IDs are sent. Diagnostic and Predictive get the correlations and forecast; only Prescriptive gets the rule-based recommendations. Markdown renders, and each card shows its own text. HTML in the output is escaped (XSS). Re-running the same analysis makes no new calls. Business context is included and mirrored to all boxes. A goal change auto-writes only the action plan, and flipping back restores it without a call. A metric change starts two, and switching back aborts them without their late text reaching the cards or the cache. A fallback model is reported. A refusal message appears and earlier output is kept. Export PDF calls print with the right title and report line. The print layout shows all four panels and insights with no controls (and saves `out-report.pdf`). Exporting while an insight is being written asks first. Stop works. A 401 clears the key on every card.
+
+`smoke.js` scrolls the forecast chart into view before hovering, because the Claude card above it pushes it below a 900 px window.
 
 `baseline-results/` holds JSON results from before the marketing work, for comparing the retail and ops numbers. The `gen*.py` scripts regenerate each data set, and the `truth*.json` files hold the planted "true" patterns the scorers check against.
 
@@ -206,7 +224,7 @@ What `ai/ai.js` checks: the cards appear only on Descriptive and Prescriptive. T
   - GA4: Email > Paid Search > … > Organic Social; 24-day forecast with average daily error 11.0% and 22 of 24 days in band.
 - **Retail Q3:** Revenue model explains 84% on unseen rows, 15/15 anomalies, 25 duplicates, weekly pattern Sat & Sun high.
 - **Ops:** Operating_Cost model explains 98%, 6/6 unit typos caught, yearly pattern with Dec high.
-- **Claude insights:** all mocked checks pass. **Live test passed on 11 December 2026:** with a real key on the live page, the SDK loaded from jsDelivr's `+esm` build and both the Descriptive and Prescriptive cards generated.
+- **Claude insights and PDF export:** 31/31 mocked checks pass. **Live test passed on 11 December 2026** (before the four-card version): with a real key on the live page, the SDK loaded from jsDelivr's `+esm` build and both the Descriptive and Prescriptive cards generated. The A4 PDF of the Instagram test file is 11 pages.
 
 ---
 
@@ -217,9 +235,7 @@ What `ai/ai.js` checks: the cards appear only on Descriptive and Prescriptive. T
 - One target metric at a time, and one table per sheet.
 - The model is linear (with log and rate forms). It shows association, not causation, and the page says so.
 - Possible additions:
-  - Claude insights on the Diagnostic tab.
   - A "chat about this data" follow-up box.
-  - Export the report as PDF.
   - More platforms (Reddit Ads, Amazon Ads, Bing Ads).
   - Month-over-month comparison of two files.
   - A saved history of insights.

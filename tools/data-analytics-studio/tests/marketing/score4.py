@@ -1,5 +1,5 @@
 import json
-T=json.load(open('truth3.json')); L=lambda f: json.load(open(f'res-{f}-Asia_Singapore.json'))
+T=json.load(open('truth3.json', encoding='utf-8')); L=lambda f: json.load(open(f'res-{f}-Asia_Singapore.json', encoding='utf-8'))
 def cat(r,col): return [l[0] for l in next(c for c in r['model']['cat'] if c[0]==col)[1]]
 def chk(name,cond,detail=''): print(('PASS' if cond else 'FAIL'), name, detail)
 def recs(r,pre): return [x for x in r['recs'] if x.startswith(pre)]

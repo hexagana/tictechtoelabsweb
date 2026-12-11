@@ -1,5 +1,5 @@
 import json,sys
-r=json.load(open(sys.argv[1]))
+r=json.load(open(sys.argv[1], encoding='utf-8'))
 for k in ['n','target','goal','map','calc','clean','dateName','agg','season']: print(k,':',r[k])
 m=r['model']
 if isinstance(m,str): print(m)

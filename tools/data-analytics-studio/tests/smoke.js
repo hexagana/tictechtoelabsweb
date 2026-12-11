@@ -13,5 +13,5 @@ for(const t of ['desc','diag','pred','pres']){await p.click(`[data-tab=${t}]`);a
   await p.screenshot({path:path.join(__dirname,`out-smoke-${t}.png`),fullPage:true});
   console.log(t, (await p.textContent('#p-'+t)).slice(0,300).replace(/\s+/g,' '));}
 await p.click('#simBest'); console.log('sim', await p.textContent('#simDelta'));
-await p.click('[data-tab=pred]'); const box=await p.$('#fcChart .overlay').then(e=>e.boundingBox()); await p.mouse.move(box.x+box.width*0.9,box.y+50); console.log('tip',await p.textContent('#tip'));
+await p.click('[data-tab=pred]'); await p.$eval('#fcChart',e=>e.scrollIntoView({block:'center'})); const box=await p.$('#fcChart .overlay').then(e=>e.boundingBox()); await p.mouse.move(box.x+box.width*0.9,box.y+50); console.log('tip',await p.textContent('#tip'));
 console.log('errors',errs);await b.close();})();

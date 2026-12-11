@@ -1,6 +1,6 @@
 import json, numpy as np, pandas as pd
-r=json.load(open('res-Q3_2026_retail_sales.csv-UTC.json')); t=json.load(open('truth.json')); m=r['model']
-print('target',r['target'],'| dupCount',r['dupCount'],'| timing',r['timing'],'| big',(json.load(open('res-big_110k.csv-UTC.json'))['timing'] if __import__('os').path.exists('res-big_110k.csv-UTC.json') else 'not run'))
+r=json.load(open('res-Q3_2026_retail_sales.csv-UTC.json', encoding='utf-8')); t=json.load(open('truth.json', encoding='utf-8')); m=r['model']
+print('target',r['target'],'| dupCount',r['dupCount'],'| timing',r['timing'],'| big',(json.load(open('res-big_110k.csv-UTC.json', encoding='utf-8'))['timing'] if __import__('os').path.exists('res-big_110k.csv-UTC.json') else 'not run'))
 print('\nLEAKS',m['leaks']); print('FORM',m['form'],'tried',m['tried']); print('testR2',round(m['testR2'],3),'fitR2',round(m['fitR2'],3),'MAE',round(m['mae'],1),'p0',round(m['p0']))
 tr=t['effect_per_sd']; tr['Discount']=tr.pop('Discount_Pct')
 print('\nEFFECT per +1 SD   app  vs  truth')

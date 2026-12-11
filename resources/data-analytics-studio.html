@@ -146,6 +146,38 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .ai .aiout li{margin:4px 0}
 .ai .aierr{color:var(--crit);font-size:14px;margin-top:10px}
 .ai .aierr:empty{display:none}
+.toolbar .tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.printonly,.printonly-i{display:none}
+/* PDF export: the browser's print-to-PDF lays out all four tabs as one report */
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:12px}
+  header.top,footer,main>h1,.lede,.rules,.howto,.steps,.tabs,.toolbar .tools,#tip,
+  .ai .aikey,.ai .aictx,.ai .aibtns,.ai .aihead .small,.ai:has(.aiout:empty),.ai.running,#simReset,#simBest{display:none!important}
+  .wrap{max-width:none;padding:0}
+  #results{margin:0}
+  .printonly{display:block}
+  .printonly-i{display:inline}
+  .noprint{display:none!important}
+  .toolbar{margin-bottom:8px}
+  .panel{display:block!important}
+  .panel+.panel{break-before:page}
+  .panel::before{display:block;font-family:Gloock,Georgia,serif;font-size:22px;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+  #p-desc::before{content:"1 · Descriptive: what happened?"}
+  #p-diag::before{content:"2 · Diagnostic: why did it happen?"}
+  #p-pred::before{content:"3 · Predictive: what will happen?"}
+  #p-pres::before{content:"4 · Prescriptive: what should we do?"}
+  .card{padding:14px}
+  .card:has(svg),.tile,.rec,tr,li,.chart svg{break-inside:avoid}   /* chart cards stay whole; long text and tables may flow on */
+  h3,h4,.ai .aiout h4{break-after:avoid}
+  .ai .aierr{display:none!important}
+  select{appearance:none;-webkit-appearance:none;border:none;background:none;padding:0;font-weight:600;color:var(--ink)}
+  .tablewrap{max-height:none!important;overflow:visible}
+  table{font-size:10px}
+  th,td{white-space:normal;padding:4px 6px}
+  th{position:static}
+}
 .spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:none}
 .busy .spin{display:inline-block}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -162,7 +194,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--ink-3);font-s
 
 <main class="wrap">
   <h1>Data Analytics Studio</h1>
-  <p class="lede">Load a CSV or Excel file and get four kinds of analysis: <b>descriptive</b> (what happened), <b>diagnostic</b> (why it happened), <b>predictive</b> (what will happen) and <b>prescriptive</b> (what to do about it). The analysis runs inside your browser, so your file is never uploaded to a server. The optional <b>Claude insights</b> on the Descriptive and Prescriptive tabs send only summary numbers, column names and category names (never your rows) to Anthropic, and only when you click the button.</p>
+  <p class="lede">Load a CSV or Excel file and get four kinds of analysis: <b>descriptive</b> (what happened), <b>diagnostic</b> (why it happened), <b>predictive</b> (what will happen) and <b>prescriptive</b> (what to do about it). The analysis runs inside your browser, so your file is never uploaded to a server. The optional <b>Claude insights</b> at the top of each tab send only summary numbers, column names and category names (never your rows) to Anthropic. They are written automatically when you start an analysis, but only once you have saved your own API key.</p>
 
   <!-- FILE RULES -->
   <section class="card rules" aria-labelledby="rulesTitle">
@@ -188,7 +220,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--ink-3);font-s
       <li><b>Load the file</b> and check the preview. Each column gets a label (number, date, category). For marketing data, check the <b>Column matching</b> box: if a column was matched wrongly or missed, fix it with the dropdowns.</li>
       <li><b>Click Start Analysis.</b> The system picks the most useful metric (for example engagement rate for social posts or ROAS for ads). You can switch the metric at the top of the results.</li>
       <li><b>Set your goal</b> on the Prescriptive tab: increase or decrease the metric. Costs default to “decrease”.</li>
-      <li><b>Read the tabs in order:</b> Descriptive (what happened) → Diagnostic (why) → Predictive (what next) → Prescriptive (what to do). Start with the “Key takeaways” box on each tab, and test any recommendation small before spending on it.</li>
+      <li><b>Read the tabs in order:</b> Descriptive (what happened) → Diagnostic (why) → Predictive (what next) → Prescriptive (what to do). Start with the “Key takeaways” box on each tab, and test any recommendation small before spending on it. If you have saved an Anthropic API key, each tab also opens with a <b>Claude insight</b>. Click <b>Export PDF</b> to save the whole report, all four tabs and their insights, as one PDF (choose “Save as PDF” in the print window).</li>
     </ol>
   </details>
 
@@ -229,8 +261,11 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--ink-3);font-s
   <!-- RESULTS -->
   <section id="results" aria-live="polite">
     <div class="toolbar">
-      <div><h2>Results</h2><div class="small muted" id="resMeta"></div></div>
-      <label class="ctl">Metric to analyse <select id="target"></select></label>
+      <div><h2><span class="noprint">Results</span><span class="printonly-i">Data Analytics Report</span></h2><div class="small muted" id="resMeta"></div><div class="small printonly" id="printMeta"></div></div>
+      <div class="tools">
+        <label class="ctl">Metric to analyse <select id="target"></select></label>
+        <button class="btn" id="pdfBtn" title="Save the whole report (all four tabs and their Claude insights) as one PDF">⤓ Export PDF</button>
+      </div>
     </div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" data-tab="desc" aria-selected="true">1 · Descriptive<span class="q">What happened?</span></button>
@@ -244,7 +279,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--ink-3);font-s
     <div class="panel" id="p-pres"></div>
   </section>
 </main>
-<footer><div class="wrap">© Tic Tech Toe Labs · Data Analytics Studio. Your file stays on your device. Claude insights send summary figures only, when you ask.</div></footer>
+<footer><div class="wrap">© Tic Tech Toe Labs · Data Analytics Studio. Your file stays on your device. Claude insights send summary figures only, and only once you have saved your own key.</div></footer>
 <div id="tip"></div>
 
 <script>
@@ -1032,6 +1067,7 @@ function renderAll(){
   const t = $('#target').value || null;
   MODEL = t ? buildModel(t) : null;
   renderDescriptive(); renderDiagnostic(t); renderPredictive(t); renderPrescriptive(t);
+  aiAuto();   // only after all four tabs exist, because the insights read their findings
 }
 
 /* ---------- 1. DESCRIPTIVE ---------- */
@@ -1165,6 +1201,7 @@ function renderDiagnostic(target){
     ? `<div class="tablewrap" style="max-height:none"><table><thead><tr><th>Column</th><th class="num">Extreme values</th><th class="num">Share</th><th class="num">Normal range</th></tr></thead><tbody>${anomalies.map(({c,s})=>`<tr><td>${esc(c.name)}</td><td class="num">${s.outliers}</td><td class="num">${pct(s.outliers/s.n)}</td><td class="num">${fmt(s.fenceLo)} to ${fmt(s.fenceHi)}</td></tr>`).join('')}</tbody></table></div><div class="note">A value counts as extreme when it is more than 3 times the middle-50% spread beyond the middle half. Lopsided columns are measured in percentage terms, so genuinely large values aren’t flagged just for being large.</div>`
     : '<div class="empty">No extreme values found. Every column sits within its normal range.</div>') + `</div>`;
   $('#p-diag').innerHTML = html;
+  aiMount('diag');
   if (cc.length){
     const draw = () => { const c = colBy($('#segSel').value), g = groupMean(c, T).slice(0, 12);
       $('#segBox').innerHTML = hbars(g.map(x => ({label:x.label, value:x.mean, color: x.mean >= overall.mean ? 'var(--pos)' : 'var(--neg)', tip:`<b>${esc(x.label)}</b><br>Average ${esc(target)}: ${fmt(x.mean)}<br>${signed(x.mean-overall.mean)} vs overall<br>${x.n} rows`})), {ref: overall.mean, refLabel:`overall avg ${fmt(overall.mean)}`})
@@ -1454,6 +1491,7 @@ function renderPredictive(target){
     html += `<div id="seasonBox"></div></div>`;
   } else html += `<div class="grid g2" style="margin-top:16px"><div id="seasonBox"></div></div>`;
   $('#p-pred').innerHTML = html;
+  aiMount('pred');
   if (MODEL && !MODEL.error && MODEL.catEffects.length){
     const drawCE = () => { const ce = MODEL.catEffects.find(c => c.col === $('#ceSel').value);
       $('#ceBase').textContent = ce.base;
@@ -1606,7 +1644,7 @@ function renderPrescriptive(target){
   html += `</div>`;
   $('#p-pres').innerHTML = html;
   aiMount('pres');
-  $('#goalSel').onchange = () => { GOAL[target] = $('#goalSel').value; renderPrescriptive(target); };
+  $('#goalSel').onchange = () => { GOAL[target] = $('#goalSel').value; renderPrescriptive(target); aiAuto(); };
   if (M && (sl.length || sc.length)){
     const inputs = [...document.querySelectorAll('#p-pres input[type=range]')], sels = [...document.querySelectorAll('#p-pres select[data-c]')];
     const update = () => {
@@ -1634,13 +1672,17 @@ const AI = {
   model: 'claude-opus-5-5',
   sdkUrl: 'https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.20.0/+esm',
   keyName: 'das.anthropicKey',
-  key: null, sdk: null, out: {}, busy: {}, ctx: ''
+  key: null, sdk: null, out: {}, busy: {}, ctx: '',
+  queued: new Set(), gen: 0, parallel: 2   // auto-run writes two insights at a time, to stay clear of rate limits
 };
+const AI_KINDS = ['desc', 'diag', 'pred', 'pres'];
+const AI_TITLE = {desc: 'what it means', diag: 'why it happened', pred: 'what to expect', pres: 'action plan'};
 try { AI.key = localStorage.getItem(AI.keyName); } catch(e) {}
 try { AI.ctx = sessionStorage.getItem('das.aiContext') || ''; } catch(e) {}
 
 const aiTxt = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g, ' ').trim(); };
 const aiRound = v => ok(v) ? +(+v).toPrecision(4) : null;
+const aiStep = ms => ms < 1.5*864e5 ? 'day' : ms < 10*864e5 ? 'week' : ms < 45*864e5 ? 'month' : ms < 120*864e5 ? 'quarter' : 'year';
 const aiKey = kind => `${kind}|${DATA?.fname}|${DATA?.type}|${$('#target')?.value}|${kind === 'pres' ? (GOAL[$('#target').value] || defaultGoal($('#target').value)) : ''}`;
 
 /* Everything Claude sees. Aggregates only: no row is sent. */
@@ -1657,7 +1699,20 @@ function aiFacts(kind){
       return [c.name, {count:s.n, mean:aiRound(s.mean), median:aiRound(s.median), sd:aiRound(s.sd), min:aiRound(s.min), p25:aiRound(s.q1), p75:aiRound(s.q3), max:aiRound(s.max), total: isRateCol(c.name) ? null : aiRound(s.sum), missing:c.missing}]; })),
   };
   if (target){ const T = colBy(target);
-    f.metric_by_category = Object.fromEntries(cc.map(c => [c.name, groupMean(c, T).slice(0, 15).map(g => ({value:String(g.label), rows:g.n, [`avg_${target}`]:aiRound(g.mean), [`total_${target}`]: isRateCol(target) ? undefined : aiRound(g.sum)}))])); }
+    f.metric_by_category = Object.fromEntries(cc.map(c => [c.name, groupMean(c, T).slice(0, 15).map(g => ({value:String(g.label), rows:g.n, [`avg_${target}`]:aiRound(g.mean), [`total_${target}`]: isRateCol(target) ? undefined : aiRound(g.sum)}))]));
+    f.simple_correlation_with_metric = nc.filter(c => c.name !== target).map(c => ({column:c.name, r:aiRound(corr(c.values, T.values))}))
+      .filter(x => x.r != null).sort((a,b) => Math.abs(b.r) - Math.abs(a.r)).slice(0, 10); }
+  const tr = M?.trend;
+  if (tr){ const {F, ts, end, h} = tr, last = ts.series[ts.series.length-1], first = F.fc[0];
+    f.forecast = {
+      period: ts.dated ? aiStep(ts.stepMs) : 'row', combined_per_date_as: $('#aggSel')?.value || null, history_periods: ts.series.length,
+      last_actual: {period:last.x, value:aiRound(last.y)},
+      trend_per_period: aiRound(F.fit.b), trend_t_stat: aiRound(F.fit.t),
+      repeating_pattern: F.season ? {kind:F.season.label, highest:F.season.bestNames, lowest:F.season.worstNames} : null,
+      fit_explains_share_of_ups_and_downs: aiRound(Math.max(0, F.r2)), periods_ahead: h,
+      next_period: {period:first.x, value:aiRound(first.y), likely_range:[aiRound(first.lo), aiRound(first.hi)]},
+      final_period: {period:end.x, value:aiRound(end.y), likely_range:[aiRound(end.lo), aiRound(end.hi)]}
+    }; }
   const grab = sel => [...document.querySelectorAll(sel)].map(li => li.textContent.replace(/\s+/g,' ').trim()).filter(Boolean);
   f.findings_already_shown = {
     descriptive: grab('#p-desc .takeaways li'), diagnostic: grab('#p-diag .takeaways li'), predictive: grab('#p-pred .takeaways li'),
@@ -1697,6 +1752,23 @@ Two or three sentences: the single most important thing the owner should know.
 ### Worth a closer look
 2 or 3 bullets on surprises, risks or data gaps worth checking.
 Keep it under 350 words.`,
+  diag: `Write the diagnostic insight: why the metric came out the way it did.
+### The main reasons
+3 to 5 bullets, strongest evidence first. For each: the driver or group, how big its effect is (cite the figure), and how strong the evidence is.
+### Less important than it looks
+1 or 2 bullets on links that look big in the simple correlations or category averages but shrink once other factors are allowed for, or on columns left out because they are results rather than levers.
+### Rows to check
+1 or 2 bullets on the unusual or breakout rows: what they most likely mean and what to check. Leave this section out if there are none.
+Keep it under 350 words.`,
+  pred: `Write the predictive insight: what is likely to happen next to the metric.
+### The outlook
+Two or three sentences: where the metric is heading over the forecast period, with the projected figure and its likely range.
+### What shapes the forecast
+3 or 4 bullets: the trend, any weekly or yearly pattern, and the drivers that would move the numbers most.
+### How far to trust it
+2 or 3 bullets on how accurate the model and forecast are, and what could make the forecast wrong.
+If there is no forecast in the figures, say so in one sentence and focus on what the model can predict.
+Keep it under 350 words.`,
   pres: `Write the prescriptive plan: what the owner should do next to reach their goal for the metric.
 ### Top 3 actions
 A numbered list. For each: the action, why (cite the figures), how to test it small (what to change, for how long, and what result counts as success), and the likely size of the gain as a range.
@@ -1723,22 +1795,25 @@ function aiMd(md){   // small, safe Markdown renderer: everything is escaped fir
   close(); return html;
 }
 
+const aiIdle = kind => AI.queued.has(kind) ? 'Queued: Claude writes two insights at a time, so this one starts shortly.'
+  : AI.key ? 'Sends summary figures (no rows) to Claude. Takes about 20–60 seconds.'
+  : 'Save your key and Claude writes an insight for all four tabs automatically, about $0.15–0.25 per analysis.';
 function aiCard(kind){
-  const title = kind === 'desc' ? 'Claude insights · what it means' : 'Claude insights · action plan';
+  const title = 'Claude insights · ' + AI_TITLE[kind];
   const prev = AI.out[aiKey(kind)];
   return `<div class="card ai" id="ai-${kind}">
-    <div class="aihead"><h3>✦ ${title}</h3><span class="small muted">Optional. Written by Claude from the figures on these tabs.</span></div>
+    <div class="aihead"><h3>✦ ${title}</h3><span class="small muted">Optional. Written by Claude from the figures in this report.</span></div>
     <div class="aikey" ${AI.key ? 'style="display:none"' : ''}>
       <input type="password" placeholder="Paste your Anthropic API key (sk-ant-…)" autocomplete="off" spellcheck="false" aria-label="Anthropic API key">
       <label class="small"><input type="checkbox" class="airemember" checked> Remember on this device</label>
       <button class="btn aisave">Save key</button>
       <div class="note" style="flex-basis:100%;margin-top:0">Your key is kept only in this browser and sent only to Anthropic. Get one at console.anthropic.com. Use this on your own device only.</div>
     </div>
-    <div class="aictx"><textarea placeholder="Optional business context, e.g. “We ran a 20% promo in week 3” or “Target is leads under $20”. Claude will take it into account."></textarea></div>
+    <div class="aictx"><textarea placeholder="Optional business context, e.g. “We ran a 20% promo in week 3” or “Target is leads under $20”. Shared by all four tabs: click Regenerate after typing it."></textarea></div>
     <div class="aibtns">
       <button class="btn primary aigo" ${AI.key ? '' : 'disabled'}>✦ ${prev ? 'Regenerate' : 'Generate insights'}</button>
       <button class="btn aistop" style="display:none">Stop</button>
-      <span class="aistatus">${prev ? esc(prev.status) : 'Sends summary figures (no rows) to Claude. Takes about 20–60 seconds.'}</span>
+      <span class="aistatus">${prev ? esc(prev.status) : aiIdle(kind)}</span>
       <button class="btn link aiforget" ${AI.key ? '' : 'style="display:none"'}>Change or forget key</button>
     </div>
     <div class="aierr" role="alert"></div>
@@ -1754,7 +1829,7 @@ function aiWire(kind){
   q('.aisave').onclick = () => { const k = q('input[type=password]').value.trim();
     if (!/^sk-ant-/.test(k)) { q('.aierr').textContent = 'That doesn’t look like an Anthropic API key (it should start with sk-ant-).'; return; }
     AI.key = k; try { if (q('.airemember').checked) localStorage.setItem(AI.keyName, k); else localStorage.removeItem(AI.keyName); } catch(_){}
-    aiRefreshKeyUi(true); };
+    aiRefreshKeyUi(true); aiAuto(); };
   q('.aiforget').onclick = () => { AI.key = null; try { localStorage.removeItem(AI.keyName); } catch(_){} aiRefreshKeyUi(true); };
   q('.aigo').onclick = () => aiRun(kind);
   if (AI.busy[kind]) aiRefreshBusy(kind);
@@ -1772,19 +1847,25 @@ function aiRefreshBusy(kind){
   const b = $('#ai-' + kind); if (!b) return; const job = AI.busy[kind];
   b.querySelector('.aigo').disabled = !!job || !AI.key;
   b.querySelector('.aistop').style.display = job ? '' : 'none';
+  b.classList.toggle('running', !!job);
   if (job){ b.querySelector('.aistatus').textContent = job.status; b.querySelector('.aiout').innerHTML = aiMd(job.text); b.querySelector('.aierr').textContent = ''; }
 }
 
 async function aiRun(kind){
   if (!AI.key || AI.busy[kind]) return;
+  AI.queued.delete(kind);
   const key = aiKey(kind), t0 = Date.now();
   const job = AI.busy[kind] = {text:'', status:'Loading…', stream:null, key};
-  const set = st => { job.status = st; const b = $('#ai-' + kind); if (b) b.querySelector('.aistatus').textContent = st; };
-  const showErr = m => { const b = $('#ai-' + kind); if (b) b.querySelector('.aierr').textContent = m; };
+  // A job goes stale when the metric or goal changes while it runs: it must then leave the new card alone.
+  const live = () => job.key === aiKey(kind) && (!AI.busy[kind] || AI.busy[kind] === job);
+  const card = () => live() ? $('#ai-' + kind) : null;
+  const set = st => { job.status = st; const b = card(); if (b) b.querySelector('.aistatus').textContent = st; };
+  const showErr = m => { const b = card(); if (b) b.querySelector('.aierr').textContent = m; };
   aiRefreshBusy(kind);
   const tick = setInterval(() => { if (!job.text) set(`Claude is thinking… ${Math.round((Date.now()-t0)/1000)}s`); }, 1000);
   try {
     if (!AI.sdk) AI.sdk = (await import(AI.sdkUrl)).default;
+    if (!live()) return;   // the metric or goal changed while the library loaded
     const Anthropic = AI.sdk;
     const client = new Anthropic({apiKey: AI.key, dangerouslyAllowBrowser: true});
     const facts = aiFacts(kind);
@@ -1797,7 +1878,7 @@ async function aiRun(kind){
       betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
       system: AI_SYSTEM, messages: [{role: 'user', content: user}]
     });
-    stream.on('text', (_d, snap) => { job.text = snap; set('Writing…'); const b = $('#ai-' + kind); if (b) b.querySelector('.aiout').innerHTML = aiMd(snap); });
+    stream.on('text', (_d, snap) => { job.text = snap; set('Writing…'); const b = card(); if (b) b.querySelector('.aiout').innerHTML = aiMd(snap); });
     const msg = await stream.finalMessage();
     const text = msg.content.filter(b => b.type === 'text').map(b => b.text).join('');
     const u = msg.usage || {}, cost = ((u.input_tokens||0)*4 + (u.output_tokens||0)*20) / 1e6;
@@ -1819,15 +1900,37 @@ async function aiRun(kind){
     else if (!A) m = 'Couldn’t load the Claude library. Check your internet connection (or an ad blocker) and try again.';
     showErr(m); set(m ? 'Not generated' : 'Stopped');
   } finally {
-    clearInterval(tick); delete AI.busy[kind];
+    clearInterval(tick);
+    const b = card();
+    if (AI.busy[kind] === job) delete AI.busy[kind];
     aiRefreshBusy(kind); aiRefreshKeyUi();
-    const b = $('#ai-' + kind); if (b){ const p = AI.out[key]; b.querySelector('.aistatus').textContent = job.status; b.querySelector('.aigo').textContent = p ? '✦ Regenerate' : '✦ Generate insights';
+    if (b){ const p = AI.out[key]; b.querySelector('.aistatus').textContent = job.status; b.querySelector('.aigo').textContent = p ? '✦ Regenerate' : '✦ Generate insights';
       if (!job.text || job.text !== p?.text) b.querySelector('.aiout').innerHTML = p ? aiMd(p.text) : ''; }
   }
 }
 document.addEventListener('click', e => { const s = e.target.closest?.('.aistop'); if (!s) return; const kind = s.closest('.ai').id.slice(3); AI.busy[kind]?.stream?.abort(); });
-function aiMount(kind){ const job = AI.busy[kind]; if (job && job.key !== aiKey(kind)) job.stream?.abort();
-  const p = $(kind === 'desc' ? '#p-desc' : '#p-pres'); p.insertAdjacentHTML('afterbegin', aiCard(kind)); aiWire(kind); }
+function aiMount(kind){
+  const job = AI.busy[kind]; if (job && job.key !== aiKey(kind)){ job.stream?.abort(); delete AI.busy[kind]; }
+  $('#p-' + kind).insertAdjacentHTML('afterbegin', aiCard(kind)); aiWire(kind); }
+function aiRefreshIdle(){
+  AI_KINDS.forEach(k => { const b = $('#ai-' + k); if (b && !AI.busy[k] && !AI.out[aiKey(k)]) b.querySelector('.aistatus').textContent = aiIdle(k); }); }
+/* Writes every missing insight, two at a time. Runs after Start Analysis, a metric or goal change, and saving a key.
+   A newer call (gen) takes over the queue; finished insights are cached, so nothing is paid for twice. */
+function aiAuto(){
+  const gen = ++AI.gen; AI.queued.clear();
+  if (!AI.key){ aiRefreshIdle(); return; }
+  const todo = AI_KINDS.filter(k => $('#ai-' + k) && !AI.out[aiKey(k)] && !AI.busy[k]);
+  todo.forEach(k => AI.queued.add(k)); aiRefreshIdle();
+  const worker = async () => {
+    while (todo.length && AI.gen === gen && AI.key){
+      const k = todo.shift(); AI.queued.delete(k);
+      if ($('#ai-' + k) && !AI.out[aiKey(k)] && !AI.busy[k]) await aiRun(k);
+    }
+    if (AI.gen === gen && !AI.key){ AI.queued.clear(); aiRefreshIdle(); }
+  };
+  const running = AI_KINDS.filter(k => AI.busy[k]).length;
+  for (let i = 0; i < Math.min(todo.length, Math.max(1, AI.parallel - running)); i++) worker();
+}
 
 /* ================================================================
    Wiring
@@ -1842,6 +1945,19 @@ $('#sample').onclick = () => { $('#err').textContent = ''; $('#sheetctl').style.
 initTypeControls();
 $('#startBtn').onclick = startAnalysis;
 $('#target').onchange = renderAll;
+/* Export PDF: the browser's own print-to-PDF keeps text and charts sharp; the print styles lay out all four tabs. */
+$('#pdfBtn').onclick = () => {
+  const pending = AI_KINDS.filter(k => AI.busy[k] || AI.queued.has(k)).length;
+  if (pending && !confirm(`Claude is still writing ${pending} of the insights. Export now without ${pending > 1 ? 'them' : 'it'}?\n\nChoose Cancel to wait until ${pending > 1 ? 'they finish' : 'it finishes'}.`)) return;
+  const t = $('#target').value, plat = PLATFORMS[DATA.type] && $('#platform').value ? (PLATFORMS[DATA.type].find(p => p[0] === $('#platform').value) || [])[1] : null;
+  $('#printMeta').textContent = [TYPES[DATA.type]?.label + (plat ? ` (${plat})` : ''),
+    t ? `Metric: ${t}, goal: ${(GOAL[t] || defaultGoal(t)) === 'max' ? 'increase' : 'decrease'}` : '',
+    `Exported ${new Date().toLocaleString()}`].filter(Boolean).join(' · ');
+  const title = document.title;
+  document.title = `Data Analytics Report - ${DATA.fname.replace(/\.[^.]+$/, '')}${t ? ' - ' + t : ''}`;   // the PDF's default file name
+  window.addEventListener('afterprint', () => { document.title = title; }, {once: true});
+  window.print();
+};
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('show', p.id === 'p-' + t.dataset.tab));

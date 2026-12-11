@@ -1,5 +1,5 @@
 import json, pandas as pd, numpy as np
-r=json.load(open('res-Q3_2026_retail_sales.csv.json')); x=json.load(open('res-Q3_2026_retail_sales.xlsx.json')); t=json.load(open('truth.json'))
+r=json.load(open('res-Q3_2026_retail_sales.csv.json', encoding='utf-8')); x=json.load(open('res-Q3_2026_retail_sales.xlsx.json', encoding='utf-8')); t=json.load(open('truth.json', encoding='utf-8'))
 df=pd.read_excel('Q3_2026_retail_sales.xlsx')
 print('TARGET',r['target'],'| rows',r['n'],'| types',r['types'])
 print('\n== DESCRIPTIVE: app vs pandas (max relative error) ==')
@@ -32,4 +32,4 @@ print('\n== PRESCRIPTIVE ==')
 for a,b in zip(r['recs'],r['recText']): print('-',a,'::',b[:230])
 print('truth effect per +1SD:',{k:round(v) for k,v in t['effect_per_sd'].items()})
 print('\nTAKEAWAYS'); [print(' *',s[:220]) for s in r['takeaways']]
-print('timing',r['timing'],'big:',json.load(open('res-big_110k.csv.json'))['timing'])
+print('timing',r['timing'],'big:',json.load(open('res-big_110k.csv.json', encoding='utf-8'))['timing'])
