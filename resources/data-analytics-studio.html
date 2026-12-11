@@ -1275,9 +1275,20 @@ function buildModel(target){
     return {m, res, rsd, s2, resid: (r, v) => (tr(form, v, r) - m.predict(r))*wt(form, r),
       predict: r => form === 'log' ? Math.exp(m.predict(r))*smear : form === 'per' ? m.predict(r)*r[jExp] : m.predict(r)};
   };
+  // Noise level used to judge a row: the overall level, or its group's level when that group is naturally noisier
+  // (e.g. Search campaigns swing more than Display). Only ever loosens, so quiet groups don't get more sensitive.
+  const robustSd = a => 1.4826*quant(a.map(Math.abs).sort((x,y)=>x-y), .5);
+  const scaleFor = (res, idx, glob) => {
+    const lv = new Map();
+    for (const ci of catInfo){ const g = new Map();
+      res.forEach((e,k) => { const v = ci.col.values[idx[k]]; if (v === null) return; (g.get(v) || g.set(v, []).get(v)).push(e); });
+      g.forEach((es, v) => { if (es.length >= 30) lv.set(ci.col.name + '\u0000' + v, robustSd(es)); }); }
+    return i => { let s = glob; for (const ci of catInfo){ const r = lv.get(ci.col.name + '\u0000' + ci.col.values[i]); if (r > s) s = r; } return s; };
+  };
   const evalForm = form => {
     const f0 = fitForm(form, X, Y); if (!f0) return null;
-    let bad = new Set(); f0.res.forEach((e,i) => { if (Math.abs(e) > 5*f0.rsd) bad.add(i); });
+    const sc = scaleFor(f0.res, rowsIdx, f0.rsd);
+    let bad = new Set(); f0.res.forEach((e,i) => { if (Math.abs(e) > 5*sc(rowsIdx[i])) bad.add(i); });
     if (bad.size > X.length*(['social','email'].includes(DATA.type) ? .04 : .02)) bad = new Set();      // only rare breaks count as anomalies (posts can go viral a little more often)
     const keep = X.map((_,i)=>i).filter(i => !bad.has(i));
     let testR2 = NaN, testMAE = NaN;
@@ -1315,7 +1326,7 @@ function buildModel(target){
   const anomalies = [...best.bad].map(j => ({i: rowsIdx[j], actual: Y[j], expected: predict(X[j])}));
   // also check rows the model couldn't train on because of blank inputs: fill blanks with averages / most common value
   if (best.bad.size){
-    const used = new Set(rowsIdx);
+    const used = new Set(rowsIdx), sc = scaleFor(best.fin.res, best.keep.map(k => rowsIdx[k]), best.fin.rsd);
     for (let i=0;i<n;i++){
       if (used.has(i) || DATA.dup[i] || !ok(y[i]) || (best.form === 'log' && y[i] <= 0)) continue;
       const row = [...base];
@@ -1324,7 +1335,7 @@ function buildModel(target){
         else if (f.kind === 'season' && dc.values[i]) row[j] = season.key(dc.values[i]) === f.q ? 1 : 0; });
       for (const ci of catInfo){ const j = ci.idx.get(ci.col.values[i]); if (j !== undefined) row[j] = 1; }
       if (best.form === 'per' && !(row[jExp] > 0)) continue;
-      if (Math.abs(best.fin.resid(row, y[i])) > 5*best.fin.rsd) anomalies.push({i, actual: y[i], expected: predict(row), filled: true});
+      if (Math.abs(best.fin.resid(row, y[i])) > 5*sc(i)) anomalies.push({i, actual: y[i], expected: predict(row), filled: true});
     }
   }
   anomalies
