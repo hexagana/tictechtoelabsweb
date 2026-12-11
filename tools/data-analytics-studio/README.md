@@ -206,13 +206,13 @@ What `ai/ai.js` checks: the cards appear only on Descriptive and Prescriptive. T
   - GA4: Email > Paid Search > … > Organic Social; 24-day forecast with average daily error 11.0% and 22 of 24 days in band.
 - **Retail Q3:** Revenue model explains 84% on unseen rows, 15/15 anomalies, 25 duplicates, weekly pattern Sat & Sun high.
 - **Ops:** Operating_Cost model explains 98%, 6/6 unit typos caught, yearly pattern with Dec high.
-- **Claude insights:** all mocked checks pass. ⚠️ Not yet tested against the live API with a real key: the first real click is the true end-to-end test. jsDelivr's `+esm` build of the SDK also couldn't be fetched from the sandbox, so check the browser console on the first real use.
+- **Claude insights:** all mocked checks pass. **Live test passed on 11 December 2026:** with a real key on the live page, the SDK loaded from jsDelivr's `+esm` build and both the Descriptive and Prescriptive cards generated.
 
 ---
 
 ## 10. Known limitations and ideas for next steps
 
-- **First real-key test of Claude insights.** If the jsDelivr `+esm` import fails in the browser, switch `AI.sdkUrl` to `https://esm.sh/@anthropic-ai/sdk@1.20.0`.
+- If the jsDelivr `+esm` import of the SDK ever stops working in the browser, switch `AI.sdkUrl` to `https://esm.sh/@anthropic-ai/sdk@1.20.0`.
 - The page is public. Anyone with the link can use it with *their own* key; no one can use the owner's key.
 - One target metric at a time, and one table per sheet.
 - The model is linear (with log and rate forms). It shows association, not causation, and the page says so.
