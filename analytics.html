@@ -182,6 +182,8 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--ink-3);font-s
    ================================================================ */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mn = a => { let m = Infinity; for (const v of a) if (v < m) m = v; return m; };
+const mx = a => { let m = -Infinity; for (const v of a) if (v > m) m = v; return m; };
 const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 const ok = v => v !== null && v !== undefined && Number.isFinite(v);
 function fmt(v, d){
@@ -396,10 +398,10 @@ function histogram(vals, color='var(--series-1)'){
   const W = 520;
   const v = vals.filter(ok); if (v.length < 2) return '<div class="empty">Not enough values to chart.</div>';
   const H = 260, m = {l:52, r:12, t:10, b:34};
-  const lo = Math.min(...v), hi = Math.max(...v);
+  const lo = mn(v), hi = mx(v);
   const bins = clamp(Math.ceil(Math.sqrt(v.length)), 6, 30), bw = (hi-lo)/bins || 1;
   const counts = Array(bins).fill(0); v.forEach(x => counts[Math.min(bins-1, Math.floor((x-lo)/bw))]++);
-  const yt = niceTicks(0, Math.max(...counts), 4), ymax = yt[yt.length-1];
+  const yt = niceTicks(0, mx(counts), 4), ymax = yt[yt.length-1];
   const sx = scale(lo, lo+bw*bins, m.l, W-m.r), sy = scale(0, ymax, H-m.b, m.t);
   let g = yt.map(t => `<line x1="${m.l}" x2="${W-m.r}" y1="${sy(t)}" y2="${sy(t)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${sy(t)+4}" text-anchor="end">${fmt(t)}</text>`).join('');
   counts.forEach((c,i) => {
@@ -418,7 +420,7 @@ function hbars(items, {ref, refLabel, domain, valueFmt=fmt} = {}){
   if (!items.length) return '<div class="empty">Nothing to chart.</div>';
   const rowH = 30, m = {l:130, r:70, t:refLabel?22:8, b:26}, H = m.t + m.b + items.length*rowH;
   const vals = items.map(d=>d.value).concat(ref ?? []);
-  let lo = domain ? domain[0] : Math.min(0, ...vals), hi = domain ? domain[1] : Math.max(0, ...vals);
+  let lo = domain ? domain[0] : mn([0, ...vals]), hi = domain ? domain[1] : mx([0, ...vals]);
   const ticks = domain ? niceTicks(lo, hi, 4) : niceTicks(lo, hi, 5);
   lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length-1]);
   if (!domain && lo < 0) lo -= (hi-lo)*.15;  // room for negative value labels
@@ -465,7 +467,7 @@ function lineChart(id, actual, fitted, forecast, xLabel){
   const W = 1100;
   const H = 300, m = {l:58, r:16, t:12, b:34};
   const all = [...actual.map(d=>d.y), ...forecast.flatMap(d=>[d.lo,d.hi])].filter(ok);
-  const yt = niceTicks(Math.min(...all), Math.max(...all), 5);
+  const yt = niceTicks(mn(all), mx(all), 5);
   const N = actual.length + forecast.length;
   const sx = scale(0, N-1, m.l, W-m.r), sy = scale(yt[0], yt[yt.length-1], H-m.b, m.t);
   let g = yt.map(t => `<line x1="${m.l}" x2="${W-m.r}" y1="${sy(t)}" y2="${sy(t)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${sy(t)+4}" text-anchor="end">${fmt(t)}</text>`).join('');
@@ -512,7 +514,7 @@ function scatter(points, xl, yl){
   const W = 520;
   const H = 300, m = {l:58, r:16, t:12, b:40};
   const xsAll = points.map(p=>p.x), ysAll = points.map(p=>p.y);
-  const lo = Math.min(...xsAll, ...ysAll), hi = Math.max(...xsAll, ...ysAll);
+  const lo = mn([...xsAll, ...ysAll]), hi = mx([...xsAll, ...ysAll]);
   const t = niceTicks(lo, hi, 5), sx = scale(t[0], t[t.length-1], m.l, W-m.r), sy = scale(t[0], t[t.length-1], H-m.b, m.t);
   let g = t.map(v => `<line x1="${m.l}" x2="${W-m.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${sy(v)+4}" text-anchor="end">${fmt(v)}</text><text x="${sx(v)}" y="${H-m.b+16}" text-anchor="middle">${fmt(v)}</text>`).join('');
   g += `<line x1="${sx(t[0])}" y1="${sy(t[0])}" x2="${sx(t[t.length-1])}" y2="${sy(t[t.length-1])}" stroke="var(--ink-4)" stroke-dasharray="5 4"/>`;
@@ -584,7 +586,7 @@ function renderDescriptive(){
     ${tile('Rows', n.toLocaleString(), 'records in the file')}
     ${tile('Columns', cols.length, `${nc.length} numeric · ${cc.length} category${dc?' · 1+ date':''}`)}
     ${tile('Missing cells', pct(missing/cells), `${missing.toLocaleString()} of ${cells.toLocaleString()}`)}
-    ${dc ? (()=>{ const d = dc.values.filter(Boolean).map(Number); return tile('Date range', `${Math.round((Math.max(...d)-Math.min(...d))/864e5)} days`, `${fdate(new Date(Math.min(...d)))} → ${fdate(new Date(Math.max(...d)))}`); })()
+    ${dc ? (()=>{ const d = dc.values.filter(Boolean).map(Number); return tile('Date range', `${Math.round((mx(d)-mn(d))/864e5)} days`, `${fdate(new Date(mn(d)))} → ${fdate(new Date(mx(d)))}`); })()
          : tile('Duplicate rows', (()=>{ const s = new Set(DATA.rows.map(r=>JSON.stringify(r))); return (n - s.size).toLocaleString(); })(), 'exact repeats')}
   </div>`;
 
@@ -695,7 +697,7 @@ function buildModel(target){
   if (!model) return {error: 'The model could not be fitted. Some columns may be exact copies of each other.'};
   const yhat = X.map(model.predict), fitR2 = r2(y, yhat);
   const mae = y.reduce((s,v,i)=>s+Math.abs(v-yhat[i]),0)/y.length;
-  const ranges = preds.map((c,j) => { const col = X.map(r=>r[j]); return {min: Math.min(...col), max: Math.max(...col)}; });
+  const ranges = preds.map((c,j) => { const col = X.map(r=>r[j]); return {min: mn(col), max: mx(col)}; });
   return {target, preds, model, fitR2, testR2, testMAE, mae, y, yhat, n: X.length, ranges};
 }
 function timeSeries(target, agg){
