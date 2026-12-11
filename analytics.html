@@ -38,6 +38,11 @@ h3{font-size:15px;font-weight:600;margin:0 0 10px}
 .small{font-size:13px}
 .mono{font-family:"JetBrains Mono",monospace}
 
+.rules{margin-bottom:16px;border-left:4px solid var(--accent)}
+.rules ol{margin:8px 0 0;padding-left:22px;columns:2;column-gap:36px}
+.rules li{margin:0 0 8px;break-inside:avoid}
+.rules .okline{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--grid)}
+@media (max-width:860px){.rules ol{columns:1}}
 /* upload */
 .steps{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:stretch}
 .drop{display:block;border:2px dashed #cfc8b6;border-radius:var(--radius);padding:28px;text-align:center;background:#fffdf8;transition:.15s;cursor:pointer}
@@ -127,6 +132,21 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--ink-3);font-s
 <main class="wrap">
   <h1>Data Analytics Studio</h1>
   <p class="lede">Load a CSV or Excel file and get four kinds of analysis: <b>descriptive</b> (what happened), <b>diagnostic</b> (why it happened), <b>predictive</b> (what will happen) and <b>prescriptive</b> (what to do about it). Everything runs inside your browser, so your file is never uploaded to a server.</p>
+
+  <!-- FILE RULES -->
+  <section class="card rules" aria-labelledby="rulesTitle">
+    <h3 id="rulesTitle" style="margin:0">Before you upload: your file must follow these 6 rules</h3>
+    <div class="small muted">The analysis is only reliable when the file is laid out this way.</div>
+    <ol>
+      <li><b>One header row at the top.</b> Give every column a clear name. No title rows above it.</li>
+      <li><b>One record per row.</b> No subtotal rows, grand-total rows or blank spacer rows.</li>
+      <li><b>One table per sheet.</b> No side notes or second tables next to the data.</li>
+      <li><b>No merged cells.</b></li>
+      <li><b>One kind of value per column.</b> For example, don’t mix “12 kg” and “5 boxes” in the same column.</li>
+      <li><b>Descriptive column names.</b> Use “Marketing_Spend”, not “Col7” or “MS”.</li>
+    </ol>
+    <div class="small muted okline">No need to clean these up, the system handles them: different date formats, “$” and “%” signs, “N/A” entries, inconsistent capitals, duplicate rows and typing errors.</div>
+  </section>
 
   <!-- STEP 1 + 2 -->
   <section class="steps">
