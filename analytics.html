@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Analytics Studio · Tic Tech Toe Labs</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<!-- SheetJS: reads .xlsx / .xls / .csv files in the browser. Nothing is uploaded anywhere. -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{
+  --paper:#f6f3ec; --card:#ffffff; --ink:#191919; --ink-2:#444; --ink-3:#666; --ink-4:#999;
+  --line:#e4dfd3; --grid:#ece8de; --accent:#ff5a1f; --accent-soft:#fff0e8;
+  --series-1:#257de0; --series-2:#f47230; --pos:#257de0; --neg:#ec4647; --mid:#efefef;
+  --good:#0a8a2a; --warn:#b26b00; --crit:#c62828;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:#fffdf8}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:Gloock,Georgia,serif;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
+.back{font-size:14px;color:var(--ink-3);text-decoration:none}
+.back:hover{color:var(--ink)}
+h1{font-family:Gloock,Georgia,serif;font-weight:400;font-size:40px;line-height:1.1;margin:36px 0 8px}
+h2{font-family:Gloock,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 4px}
+h3{font-size:15px;font-weight:600;margin:0 0 10px}
+.lede{color:var(--ink-3);max-width:720px;margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.muted{color:var(--ink-3)}
+.small{font-size:13px}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* upload */
+.steps{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:stretch}
+.drop{display:block;border:2px dashed #cfc8b6;border-radius:var(--radius);padding:28px;text-align:center;background:#fffdf8;transition:.15s;cursor:pointer}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop strong{display:block;font-size:17px;margin-bottom:4px}
+.btn{font:inherit;font-weight:600;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:10px 20px;cursor:pointer;transition:.12s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 3px 0 var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover:not(:disabled){box-shadow:0 3px 0 #b33a0c}
+.btn.big{font-size:17px;padding:16px 30px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.link{border:none;background:none;padding:0;color:var(--ink-3);text-decoration:underline;font-weight:500}
+.start{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;min-width:240px}
+.fileinfo{margin-top:16px;display:none}
+.fileinfo.show{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:#faf8f3}
+.chip b{font-weight:600}
+.chip.numeric{border-color:#b6d5f8;background:#eef5fe}
+.chip.date{border-color:#c9e8c9;background:#f0f9f0}
+.err{color:var(--crit);margin-top:10px;font-weight:500}
+select,input[type=number]{font:inherit;font-size:14px;padding:6px 10px;border:1px solid #cfc8b6;border-radius:8px;background:#fff}
+label.ctl{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2)}
+
+/* table */
+.tablewrap{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--grid);text-align:left;white-space:nowrap}
+th{background:#faf8f3;font-weight:600;position:sticky;top:0;z-index:1}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* results */
+#results{display:none;margin:32px 0 60px}
+#results.show{display:block}
+.toolbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tab{font:inherit;font-weight:600;background:none;border:none;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;color:var(--ink-3)}
+.tab .q{display:block;font-weight:400;font-size:12px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.panel{display:none}
+.panel.show{display:block}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:1fr 1fr}
+@media (max-width:860px){.g4{grid-template-columns:1fr 1fr}.g2,.steps{grid-template-columns:1fr}}
+.tile .k{font-size:13px;color:var(--ink-3)}
+.tile .v{font-family:Gloock,Georgia,serif;font-size:32px;line-height:1.2}
+.tile .s{font-size:12px;color:var(--ink-3)}
+.takeaways{background:#fffdf8;border-left:4px solid var(--accent)}
+.takeaways ul{margin:0;padding-left:20px}
+.takeaways li{margin:4px 0}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:Inter,system-ui,sans-serif;fill:var(--ink-3);font-size:11px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legend i.sq{height:10px;width:10px}
+.empty{padding:30px;text-align:center;color:var(--ink-3)}
+.rec{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--grid)}
+.rec:first-child{border-top:none}
+.rec .ico{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
+.rec .ico.hi{background:var(--crit)}.rec .ico.md{background:var(--warn)}.rec .ico.lo{background:var(--good)}
+.rec .t{font-weight:600}
+.badge{font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.badge.hi{background:#fdeaea;color:var(--crit)}.badge.md{background:#fff3df;color:var(--warn)}.badge.lo{background:#e8f6eb;color:var(--good)}
+.slider{display:grid;grid-template-columns:minmax(120px,180px) 1fr 90px;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.slider input{width:100%;accent-color:var(--accent)}
+.sim-out{font-family:Gloock,Georgia,serif;font-size:40px;line-height:1.1}
+.delta.up{color:var(--good)}.delta.down{color:var(--crit)}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:12px;line-height:1.45;padding:7px 10px;border-radius:6px;opacity:0;transition:opacity .08s;z-index:50;max-width:280px}
+#tip b{font-weight:600}
+.note{font-size:12px;color:var(--ink-3);margin-top:8px}
+.spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:none}
+.busy .spin{display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--ink-3);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="dot"></span>Tic Tech Toe Labs</a>
+    <a class="back" href="index.html">← Back to site</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Data Analytics Studio</h1>
+  <p class="lede">Load a CSV or Excel file and get four kinds of analysis: <b>descriptive</b> (what happened), <b>diagnostic</b> (why it happened), <b>predictive</b> (what will happen) and <b>prescriptive</b> (what to do about it). Everything runs inside your browser, so your file is never uploaded to a server.</p>
+
+  <!-- STEP 1 + 2 -->
+  <section class="steps">
+    <div class="card">
+      <h3>Step 1 · Load your data</h3>
+      <label class="drop" id="drop" for="file">
+        <strong>📂 Click to choose a file, or drag it here</strong>
+        <span class="muted small">Accepts .csv, .xlsx, .xls. Use one header row with one record per row.</span>
+      </label>
+      <input type="file" id="file" accept=".csv,.xlsx,.xls,.tsv,.txt" hidden>
+      <div style="margin-top:10px" class="small muted">No file handy? <button class="btn link" id="sample">Load sample sales data</button></div>
+      <div id="err" class="err" role="alert"></div>
+      <div class="fileinfo" id="fileinfo">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div><b id="fname"></b> <span class="muted small" id="fmeta"></span></div>
+          <label class="ctl" id="sheetctl" style="display:none">Sheet <select id="sheet"></select></label>
+        </div>
+        <div class="chips" id="colchips"></div>
+        <div class="tablewrap" style="margin-top:12px;max-height:220px" id="preview"></div>
+      </div>
+    </div>
+    <div class="card start">
+      <h3 style="margin:0">Step 2 · Analyse</h3>
+      <button class="btn primary big" id="startBtn" disabled><span class="spin"></span>▶ Start Analysis</button>
+      <span class="small muted" id="startHint">Load a file first</span>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" aria-live="polite">
+    <div class="toolbar">
+      <div><h2>Results</h2><div class="small muted" id="resMeta"></div></div>
+      <label class="ctl">Metric to analyse <select id="target"></select></label>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="desc" aria-selected="true">1 · Descriptive<span class="q">What happened?</span></button>
+      <button class="tab" role="tab" data-tab="diag" aria-selected="false">2 · Diagnostic<span class="q">Why did it happen?</span></button>
+      <button class="tab" role="tab" data-tab="pred" aria-selected="false">3 · Predictive<span class="q">What will happen?</span></button>
+      <button class="tab" role="tab" data-tab="pres" aria-selected="false">4 · Prescriptive<span class="q">What should we do?</span></button>
+    </div>
+    <div class="panel show" id="p-desc"></div>
+    <div class="panel" id="p-diag"></div>
+    <div class="panel" id="p-pred"></div>
+    <div class="panel" id="p-pres"></div>
+  </section>
+</main>
+<footer><div class="wrap">© Tic Tech Toe Labs · Data Analytics Studio. Your data stays on your device.</div></footer>
+<div id="tip"></div>
+
+<script>
+/* ================================================================
+   Helpers
+   ================================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const ok = v => v !== null && v !== undefined && Number.isFinite(v);
+function fmt(v, d){
+  if (!ok(v)) return '—';
+  const a = Math.abs(v);
+  if (a >= 1e9) return (v/1e9).toFixed(2)+'B';
+  if (a >= 1e6) return (v/1e6).toFixed(2)+'M';
+  if (a >= 1e5) return (v/1e3).toFixed(1)+'K';
+  if (Number.isInteger(v)) return v.toLocaleString();
+  return v.toLocaleString(undefined, {maximumFractionDigits: d ?? (a < 1 ? 3 : a < 100 ? 2 : 1)});
+}
+const pct = (v, d=1) => ok(v) ? (v*100).toFixed(d)+'%' : '—';
+const signed = v => (v > 0 ? '+' : '') + fmt(v);
+const fdate = d => d instanceof Date && !isNaN(d) ? d.toISOString().slice(0,10) : '—';
+const short = (s, n=16) => { s = String(s); return s.length > n ? s.slice(0, n-1)+'…' : s; };
+
+/* ---------- stats ---------- */
+function quant(sorted, p){ if(!sorted.length) return NaN; const i=(sorted.length-1)*p, lo=Math.floor(i), hi=Math.ceil(i); return sorted[lo]+(sorted[hi]-sorted[lo])*(i-lo); }
+function describe(arr){
+  const v = arr.filter(ok).sort((a,b)=>a-b), n = v.length;
+  if (!n) return {n:0};
+  const mean = v.reduce((a,b)=>a+b,0)/n;
+  const sd = n>1 ? Math.sqrt(v.reduce((a,b)=>a+(b-mean)**2,0)/(n-1)) : 0;
+  const skew = sd>0 && n>2 ? v.reduce((a,b)=>a+((b-mean)/sd)**3,0)/n : 0;
+  const q1=quant(v,.25), q3=quant(v,.75), iqr=q3-q1;
+  const outliers = v.filter(x => x < q1-1.5*iqr || x > q3+1.5*iqr).length;
+  return {n, mean, sd, min:v[0], max:v[n-1], median:quant(v,.5), q1, q3, iqr, skew, sum:mean*n, outliers, sorted:v};
+}
+function corr(a, b){
+  let n=0,sa=0,sb=0,saa=0,sbb=0,sab=0;
+  for (let i=0;i<a.length;i++){ const x=a[i], y=b[i]; if(!ok(x)||!ok(y)) continue; n++; sa+=x; sb+=y; saa+=x*x; sbb+=y*y; sab+=x*y; }
+  if (n < 3) return NaN;
+  const cov = sab - sa*sb/n, va = saa - sa*sa/n, vb = sbb - sb*sb/n;
+  return va>0 && vb>0 ? cov/Math.sqrt(va*vb) : NaN;
+}
+function solve(A, b){
+  const n=b.length, M=A.map((r,i)=>[...r, b[i]]);
+  for (let c=0;c<n;c++){
+    let p=c; for (let r=c+1;r<n;r++) if (Math.abs(M[r][c])>Math.abs(M[p][c])) p=r;
+    [M[c],M[p]]=[M[p],M[c]];
+    if (Math.abs(M[c][c])<1e-12) return null;
+    for (let r=0;r<n;r++){ if(r===c) continue; const f=M[r][c]/M[c][c]; for (let k=c;k<=n;k++) M[r][k]-=f*M[c][k]; }
+  }
+  return M.map((r,i)=>r[n]/r[i]);
+}
+/* OLS on standardised predictors: coef[j] = change in y for a 1-SD change in x_j */
+function fitOLS(X, y){
+  const k = X[0].length, n = X.length;
+  const mu = Array(k).fill(0), sd = Array(k).fill(0);
+  for (const r of X) r.forEach((v,j)=>mu[j]+=v/n);
+  for (const r of X) r.forEach((v,j)=>sd[j]+=(v-mu[j])**2/(n-1||1));
+  for (let j=0;j<k;j++) sd[j] = Math.sqrt(sd[j]) || 1;
+  const p = k+1, A = Array.from({length:p},()=>Array(p).fill(0)), c = Array(p).fill(0);
+  for (let i=0;i<n;i++){
+    const z = [1, ...X[i].map((v,j)=>(v-mu[j])/sd[j])];
+    for (let a=0;a<p;a++){ c[a]+=z[a]*y[i]; for (let b=0;b<p;b++) A[a][b]+=z[a]*z[b]; }
+  }
+  for (let a=1;a<p;a++) A[a][a] += 1e-6*n;  // tiny ridge for stability
+  const beta = solve(A, c);
+  if (!beta) return null;
+  const predict = row => beta[0] + row.reduce((s,v,j)=>s+beta[j+1]*(v-mu[j])/sd[j], 0);
+  return {beta, mu, sd, predict};
+}
+function r2(y, yhat){ const m=y.reduce((a,b)=>a+b,0)/y.length; let ssr=0,sst=0; y.forEach((v,i)=>{ssr+=(v-yhat[i])**2; sst+=(v-m)**2;}); return sst>0 ? 1-ssr/sst : NaN; }
+function linFit(xs, ys){
+  const n=xs.length, mx=xs.reduce((a,b)=>a+b,0)/n, my=ys.reduce((a,b)=>a+b,0)/n;
+  let sxy=0,sxx=0; xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my); sxx+=(x-mx)**2;});
+  const b = sxx>0 ? sxy/sxx : 0, a = my - b*mx;
+  const res = ys.map((y,i)=>y-(a+b*xs[i]));
+  const s = Math.sqrt(res.reduce((t,r)=>t+r*r,0)/Math.max(1,n-2));
+  return {a, b, s, mx, sxx, n};
+}
+
+/* ================================================================
+   Loading & profiling
+   ================================================================ */
+let WB = null, DATA = null;
+const DATE_RE = /^\s*(\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}|\d{1,2}\s+[A-Za-z]{3,9}\s+\d{2,4}|[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{2,4})/;
+function toNum(v){
+  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+  if (typeof v === 'boolean') return v ? 1 : 0;
+  if (typeof v !== 'string') return null;
+  const s = v.trim().replace(/[,$€£¥\s]/g,'');
+  if (!s) return null;
+  const isPct = s.endsWith('%');
+  const n = Number(isPct ? s.slice(0,-1) : s.replace(/^\((.*)\)$/,'-$1'));
+  return Number.isFinite(n) ? (isPct ? n/100 : n) : null;
+}
+function toDate(v){
+  if (v instanceof Date) return isNaN(v) ? null : v;
+  if (typeof v === 'string' && DATE_RE.test(v)){ const d = new Date(v); return isNaN(d) ? null : d; }
+  return null;
+}
+function profile(name, raw){
+  const filled = raw.filter(v => v !== null && v !== undefined && String(v).trim() !== '');
+  const nums = filled.map(toNum), numOK = nums.filter(v=>v!==null).length;
+  const dates = filled.map(toDate), dateOK = dates.filter(Boolean).length;
+  const m = filled.length;
+  let type = 'category';
+  if (!m) type = 'empty';
+  else if (dateOK/m >= .8) type = 'date';
+  else if (numOK/m >= .8) type = 'numeric';
+  let values;
+  if (type === 'numeric') values = raw.map(toNum);
+  else if (type === 'date') values = raw.map(toDate);
+  else values = raw.map(v => (v === null || v === undefined || String(v).trim()==='') ? null : String(v).trim());
+  const unique = new Set(values.filter(v=>v!==null).map(v => v instanceof Date ? +v : v)).size;
+  // an all-unique integer column named like an ID is an identifier, not a measure
+  if (type === 'numeric' && unique === m && /(^|_|\s)(id|no|number|#|code)$/i.test(name)) type = 'id';
+  if (type === 'category' && unique === m && m > 30) type = 'id';
+  return {name, type, values, missing: raw.length - m, unique};
+}
+function loadRows(rows, fname){
+  for (const k in GOAL) delete GOAL[k];
+  if (!rows.length) throw new Error('That sheet has no data rows.');
+  const names = [...new Set(rows.flatMap(r => Object.keys(r)))].filter(n => !/^__EMPTY/.test(n));
+  if (!names.length) throw new Error('No column headers found. Put headers in the first row.');
+  const cols = names.map(n => profile(n, rows.map(r => r[n])));
+  DATA = {fname, rows, cols, n: rows.length};
+  renderFileInfo();
+  $('#startBtn').disabled = false;
+  $('#startHint').textContent = `${rows.length.toLocaleString()} rows ready`;
+  $('#results').classList.remove('show');
+}
+async function handleFile(file){
+  $('#err').textContent = '';
+  try {
+    const ext = file.name.split('.').pop().toLowerCase();
+    if (!['csv','xlsx','xls','tsv','txt'].includes(ext)) throw new Error('Please choose a .csv, .xlsx or .xls file.');
+    if (typeof XLSX === 'undefined') throw new Error('The spreadsheet reader could not load. Check your internet connection and refresh.');
+    const buf = await file.arrayBuffer();
+    WB = ['csv','tsv','txt'].includes(ext)
+      ? XLSX.read(new TextDecoder().decode(buf), {type:'string', cellDates:true})
+      : XLSX.read(buf, {type:'array', cellDates:true});
+    const sel = $('#sheet');
+    sel.innerHTML = WB.SheetNames.map(n => `<option>${esc(n)}</option>`).join('');
+    $('#sheetctl').style.display = WB.SheetNames.length > 1 ? '' : 'none';
+    loadSheet(WB.SheetNames[0], file.name);
+  } catch (e) { fail(e); }
+}
+function loadSheet(name, fname){
+  const rows = XLSX.utils.sheet_to_json(WB.Sheets[name], {defval:null, raw:true});
+  loadRows(rows, fname || DATA?.fname);
+}
+function fail(e){
+  $('#err').textContent = '⚠ ' + (e.message || e);
+  $('#startBtn').disabled = true; $('#startHint').textContent = 'Load a file first';
+}
+function renderFileInfo(){
+  const {fname, cols, n, rows} = DATA;
+  $('#fileinfo').classList.add('show');
+  $('#fname').textContent = fname;
+  $('#fmeta').textContent = `· ${n.toLocaleString()} rows · ${cols.length} columns`;
+  const label = {numeric:'number', date:'date', category:'category', id:'identifier', empty:'empty'};
+  $('#colchips').innerHTML = cols.map(c => `<span class="chip ${c.type}"><b>${esc(c.name)}</b> · ${label[c.type]}</span>`).join('');
+  const head = cols.map(c => `<th class="${c.type==='numeric'?'num':''}">${esc(c.name)}</th>`).join('');
+  const body = rows.slice(0, 8).map((_, i) => '<tr>' + cols.map(c => {
+    const v = c.values[i];
+    return `<td class="${c.type==='numeric'?'num':''}">${c.type==='numeric' ? fmt(v) : c.type==='date' ? fdate(v) : esc(v ?? '')}</td>`;
+  }).join('') + '</tr>').join('');
+  $('#preview').innerHTML = `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+/* ---------- sample data (synthetic) ---------- */
+function sampleRows(){
+  let seed = 42; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+  const gauss = () => Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(2*Math.PI*rnd());
+  const regions = {North:1.15, South:.9, East:1.0, West:.8}, rows = [];
+  const start = new Date(Date.UTC(2025,0,6));
+  for (let w=0; w<52; w++){
+    const d = new Date(start.getTime() + w*7*864e5);
+    for (const [region, lift] of Object.entries(regions)){
+      const spend = Math.round(2000 + rnd()*6000), discount = Math.round(rnd()*25), price = +(40 + rnd()*20).toFixed(2);
+      const visits = Math.round(spend*0.9 + 1500 + gauss()*400);
+      const channel = rnd() < .55 ? 'Online' : 'Retail';
+      const sales = Math.round(lift*(9000 + 1.6*spend + 260*discount - 120*price + 0.8*visits + w*55 + (channel==='Online'?1200:0)) + gauss()*1500);
+      rows.push({Week: d, Region: region, Channel: channel, Marketing_Spend: spend, Discount_Pct: discount, Avg_Price: price, Website_Visits: visits, Sales: sales});
+    }
+  }
+  return rows;
+}
+
+/* ================================================================
+   Chart primitives (SVG, with hover tooltips)
+   ================================================================ */
+function niceTicks(lo, hi, count=5){
+  if (!ok(lo)||!ok(hi)) return [0,1];
+  if (lo === hi){ lo -= Math.abs(lo)*.1 || 1; hi += Math.abs(hi)*.1 || 1; }
+  const step0 = (hi-lo)/count, mag = 10**Math.floor(Math.log10(step0)), e = step0/mag;
+  const step = (e>=7.5?10:e>=3.5?5:e>=1.5?2:1)*mag, out = [];
+  for (let v = Math.floor(lo/step)*step; v <= Math.ceil(hi/step)*step + step/2; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+const scale = (d0,d1,r0,r1) => v => r0 + (v-d0)/(d1-d0 || 1)*(r1-r0);
+function vbar(x, y0, y1, w, r=4){ // vertical bar, rounded at the data end
+  const up = y1 <= y0, h = Math.abs(y0-y1); r = Math.min(r, w/2, h);
+  if (h < .5) return '';
+  return up
+    ? `M${x},${y0}V${y1+r}Q${x},${y1} ${x+r},${y1}H${x+w-r}Q${x+w},${y1} ${x+w},${y1+r}V${y0}Z`
+    : `M${x},${y0}V${y1-r}Q${x},${y1} ${x+r},${y1}H${x+w-r}Q${x+w},${y1} ${x+w},${y1-r}V${y0}Z`;
+}
+function hbar(x0, x1, y, h, r=4){
+  const w = Math.abs(x1-x0); r = Math.min(r, h/2, w);
+  if (w < .5) return '';
+  return x1 >= x0
+    ? `M${x0},${y}H${x1-r}Q${x1},${y} ${x1},${y+r}V${y+h-r}Q${x1},${y+h} ${x1-r},${y+h}H${x0}Z`
+    : `M${x0},${y}H${x1+r}Q${x1},${y} ${x1},${y+r}V${y+h-r}Q${x1},${y+h} ${x1+r},${y+h}H${x0}Z`;
+}
+const tipAttr = html => `data-tip="${esc(html)}"`;
+
+function histogram(vals, color='var(--series-1)'){
+  const W = 520;
+  const v = vals.filter(ok); if (v.length < 2) return '<div class="empty">Not enough values to chart.</div>';
+  const H = 260, m = {l:52, r:12, t:10, b:34};
+  const lo = Math.min(...v), hi = Math.max(...v);
+  const bins = clamp(Math.ceil(Math.sqrt(v.length)), 6, 30), bw = (hi-lo)/bins || 1;
+  const counts = Array(bins).fill(0); v.forEach(x => counts[Math.min(bins-1, Math.floor((x-lo)/bw))]++);
+  const yt = niceTicks(0, Math.max(...counts), 4), ymax = yt[yt.length-1];
+  const sx = scale(lo, lo+bw*bins, m.l, W-m.r), sy = scale(0, ymax, H-m.b, m.t);
+  let g = yt.map(t => `<line x1="${m.l}" x2="${W-m.r}" y1="${sy(t)}" y2="${sy(t)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${sy(t)+4}" text-anchor="end">${fmt(t)}</text>`).join('');
+  counts.forEach((c,i) => {
+    const x0 = sx(lo+i*bw)+1, x1 = sx(lo+(i+1)*bw)-1;
+    g += `<path d="${vbar(x0, sy(0), sy(c), x1-x0)}" fill="${color}"/>`;
+    g += `<rect x="${x0-1}" y="${m.t}" width="${x1-x0+2}" height="${H-m.b-m.t}" fill="transparent" ${tipAttr(`<b>${fmt(lo+i*bw)} – ${fmt(lo+(i+1)*bw)}</b><br>${c} rows (${pct(c/v.length)})`)}/>`;
+  });
+  niceTicks(lo, hi, 6).filter(t => t>=lo && t<=hi).forEach(t => g += `<text x="${sx(t)}" y="${H-m.b+18}" text-anchor="middle">${fmt(t)}</text>`);
+  g += `<line x1="${m.l}" x2="${W-m.r}" y1="${sy(0)}" y2="${sy(0)}" stroke="#bbb"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Histogram">${g}</svg>`;
+}
+
+/* horizontal bars; items {label, value, color?, tip?}; optional reference line */
+function hbars(items, {ref, refLabel, domain, valueFmt=fmt} = {}){
+  const W = 520;
+  if (!items.length) return '<div class="empty">Nothing to chart.</div>';
+  const rowH = 30, m = {l:130, r:70, t:refLabel?22:8, b:26}, H = m.t + m.b + items.length*rowH;
+  const vals = items.map(d=>d.value).concat(ref ?? []);
+  let lo = domain ? domain[0] : Math.min(0, ...vals), hi = domain ? domain[1] : Math.max(0, ...vals);
+  const ticks = domain ? niceTicks(lo, hi, 4) : niceTicks(lo, hi, 5);
+  lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length-1]);
+  if (!domain && lo < 0) lo -= (hi-lo)*.15;  // room for negative value labels
+  const sx = scale(lo, hi, m.l, W-m.r);
+  let g = ticks.map(t => `<line x1="${sx(t)}" x2="${sx(t)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--grid)"/><text x="${sx(t)}" y="${H-m.b+16}" text-anchor="middle">${valueFmt(t)}</text>`).join('');
+  items.forEach((d,i) => {
+    const y = m.t + i*rowH + 5, h = rowH-10;
+    g += `<text x="${m.l-10}" y="${y+h/2+4}" text-anchor="end" style="fill:var(--ink-2);font-size:12px">${esc(short(d.label, 18))}</text>`;
+    g += `<path d="${hbar(sx(0), sx(d.value), y, h)}" fill="${d.color || 'var(--series-1)'}"/>`;
+    const tx = d.value >= 0 ? Math.max(sx(d.value), sx(0)) + 6 : Math.min(sx(d.value), sx(0)) - 6;
+    g += `<text x="${tx}" y="${y+h/2+4}" text-anchor="${d.value>=0?'start':'end'}" style="fill:var(--ink);font-size:12px">${valueFmt(d.value)}</text>`;
+    g += `<rect x="0" y="${y-4}" width="${W}" height="${rowH}" fill="transparent" ${tipAttr(d.tip || `<b>${esc(d.label)}</b><br>${valueFmt(d.value)}`)}/>`;
+  });
+  g += `<line x1="${sx(0)}" x2="${sx(0)}" y1="${m.t}" y2="${H-m.b}" stroke="#999"/>`;
+  if (ok(ref)) g += `<line x1="${sx(ref)}" x2="${sx(ref)}" y1="${m.t-4}" y2="${H-m.b}" stroke="var(--ink)" stroke-dasharray="4 3"/><text x="${sx(ref)}" y="${m.t-8}" text-anchor="middle" style="fill:var(--ink);font-size:11px">${esc(refLabel||'')}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart">${g}</svg>`;
+}
+
+function divColor(r){ // diverging: red (-1) ← gray (0) → blue (+1)
+  if (!ok(r)) return '#f5f5f5';
+  const mix = (a,b,t) => '#'+[0,2,4].map(i=>Math.round(parseInt(a.substr(i+1,2),16)*(1-t)+parseInt(b.substr(i+1,2),16)*t).toString(16).padStart(2,'0')).join('');
+  return r >= 0 ? mix('#efefef', '#1b64be', Math.min(1, r)) : mix('#efefef', '#d12f30', Math.min(1, -r));
+}
+function heatmap(cols, M){
+  const n = cols.length, cell = Math.min(52, Math.floor(540/n)), L = 140, T = 16;
+  const Wd = L + n*cell + 10, H = T + n*cell + 120;
+  let g = '';
+  cols.forEach((c,i) => {
+    g += `<text x="${L-8}" y="${T+i*cell+cell/2+4}" text-anchor="end" style="fill:var(--ink-2);font-size:11px">${esc(short(c,20))}</text>`;
+    const x = L+i*cell+cell/2, y = T+n*cell+8;
+    g += `<text transform="translate(${x},${y}) rotate(-45)" text-anchor="end" style="fill:var(--ink-2);font-size:11px">${esc(short(c,20))}</text>`;
+    cols.forEach((d,j) => {
+      const r = M[i][j], fill = divColor(r), dark = ok(r) && Math.abs(r) > .55;
+      g += `<rect x="${L+j*cell+1}" y="${T+i*cell+1}" width="${cell-2}" height="${cell-2}" rx="3" fill="${fill}" ${tipAttr(`<b>${esc(c)}</b> vs <b>${esc(d)}</b><br>r = ${ok(r)?r.toFixed(2):'n/a'} (${strength(r)})`)}/>`;
+      if (cell >= 30) g += `<text x="${L+j*cell+cell/2}" y="${T+i*cell+cell/2+4}" text-anchor="middle" style="pointer-events:none;font-size:${cell>=44?11:9}px;fill:${dark?'#fff':'#333'}">${ok(r)?r.toFixed(2):''}</text>`;
+    });
+  });
+  return `<svg viewBox="0 0 ${Math.max(Wd, 420)} ${H}" style="max-width:${Math.max(Wd,420)}px" role="img" aria-label="Correlation heatmap">${g}</svg>`;
+}
+
+/* line chart with optional forecast band; hover crosshair */
+let LINE_STATE = {};
+function lineChart(id, actual, fitted, forecast, xLabel){
+  const W = 1100;
+  const H = 300, m = {l:58, r:16, t:12, b:34};
+  const all = [...actual.map(d=>d.y), ...forecast.flatMap(d=>[d.lo,d.hi])].filter(ok);
+  const yt = niceTicks(Math.min(...all), Math.max(...all), 5);
+  const N = actual.length + forecast.length;
+  const sx = scale(0, N-1, m.l, W-m.r), sy = scale(yt[0], yt[yt.length-1], H-m.b, m.t);
+  let g = yt.map(t => `<line x1="${m.l}" x2="${W-m.r}" y1="${sy(t)}" y2="${sy(t)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${sy(t)+4}" text-anchor="end">${fmt(t)}</text>`).join('');
+  const pts = (arr, off, key='y') => arr.map((d,i) => `${sx(i+off).toFixed(1)},${sy(d[key]).toFixed(1)}`).join(' ');
+  if (forecast.length){
+    const last = actual[actual.length-1];
+    const band = [{x:last.x, lo:last.y, hi:last.y}, ...forecast];
+    const top = band.map((d,i)=>`${sx(actual.length-1+i)},${sy(d.hi)}`).join(' ');
+    const bot = band.map((d,i)=>`${sx(actual.length-1+i)},${sy(d.lo)}`).reverse().join(' ');
+    g += `<polygon points="${top} ${bot}" fill="var(--series-2)" opacity=".15"/>`;
+    g += `<line x1="${sx(actual.length-1)}" x2="${sx(actual.length-1)}" y1="${m.t}" y2="${H-m.b}" stroke="#ccc" stroke-dasharray="3 3"/>`;
+    g += `<text x="${sx(actual.length-1)+6}" y="${m.t+10}" style="font-size:11px">forecast →</text>`;
+  }
+  if (fitted) g += `<polyline points="${pts(fitted,0)}" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  g += `<polyline points="${pts(actual,0)}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>`;
+  if (forecast.length) g += `<polyline points="${sx(actual.length-1)},${sy(actual[actual.length-1].y)} ${pts(forecast, actual.length)}" fill="none" stroke="var(--series-2)" stroke-width="2" stroke-dasharray="6 4"/>`;
+  // x labels
+  const step = Math.max(1, Math.ceil(N/7));
+  const xs = [...actual, ...forecast];
+  for (let i=0;i<N;i+=step) g += `<text x="${sx(i)}" y="${H-m.b+18}" text-anchor="middle">${esc(xs[i].x)}</text>`;
+  g += `<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="#bbb"/>`;
+  g += `<g class="hover" style="display:none"><line class="hx" y1="${m.t}" y2="${H-m.b}" stroke="#555"/><circle class="hd" r="5" fill="#fff" stroke-width="2"/></g>`;
+  g += `<rect class="overlay" x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent"/>`;
+  LINE_STATE[id] = {actual, forecast, sx, sy, N, xLabel};
+  return `<svg id="${id}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Trend and forecast">${g}</svg>`;
+}
+function bindLine(id){
+  const svg = document.getElementById(id); if (!svg) return;
+  const st = LINE_STATE[id], hov = svg.querySelector('.hover'), hx = svg.querySelector('.hx'), hd = svg.querySelector('.hd');
+  const ov = svg.querySelector('.overlay');
+  ov.addEventListener('mousemove', e => {
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const i = clamp(Math.round((p.x - st.sx(0)) / (st.sx(1) - st.sx(0))), 0, st.N-1);
+    const isF = i >= st.actual.length, d = isF ? st.forecast[i - st.actual.length] : st.actual[i];
+    hov.style.display = ''; hx.setAttribute('x1', st.sx(i)); hx.setAttribute('x2', st.sx(i));
+    hd.setAttribute('cx', st.sx(i)); hd.setAttribute('cy', st.sy(d.y)); hd.setAttribute('stroke', isF ? 'var(--series-2)' : 'var(--series-1)');
+    showTip(e, `<b>${esc(st.xLabel)}: ${esc(d.x)}</b><br>${isF ? `Forecast: ${fmt(d.y)}<br>Likely range: ${fmt(d.lo)} – ${fmt(d.hi)}` : `Actual: ${fmt(d.y)}`}`);
+  });
+  ov.addEventListener('mouseleave', () => { hov.style.display = 'none'; hideTip(); });
+}
+
+function scatter(points, xl, yl){
+  const W = 520;
+  const H = 300, m = {l:58, r:16, t:12, b:40};
+  const xsAll = points.map(p=>p.x), ysAll = points.map(p=>p.y);
+  const lo = Math.min(...xsAll, ...ysAll), hi = Math.max(...xsAll, ...ysAll);
+  const t = niceTicks(lo, hi, 5), sx = scale(t[0], t[t.length-1], m.l, W-m.r), sy = scale(t[0], t[t.length-1], H-m.b, m.t);
+  let g = t.map(v => `<line x1="${m.l}" x2="${W-m.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${sy(v)+4}" text-anchor="end">${fmt(v)}</text><text x="${sx(v)}" y="${H-m.b+16}" text-anchor="middle">${fmt(v)}</text>`).join('');
+  g += `<line x1="${sx(t[0])}" y1="${sy(t[0])}" x2="${sx(t[t.length-1])}" y2="${sy(t[t.length-1])}" stroke="var(--ink-4)" stroke-dasharray="5 4"/>`;
+  const show = points.length > 1500 ? points.filter((_,i)=>i % Math.ceil(points.length/1500) === 0) : points;
+  show.forEach(p => g += `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="4" fill="var(--series-1)" fill-opacity=".55" stroke="#fff" stroke-width="1" ${tipAttr(`${esc(xl)}: <b>${fmt(p.x)}</b><br>${esc(yl)}: <b>${fmt(p.y)}</b><br>Error: ${signed(p.y-p.x)}`)}/>`);
+  g += `<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle" style="fill:var(--ink-2)">${esc(xl)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Actual vs predicted">${g}</svg>`;
+}
+
+/* tooltip */
+const tip = $('#tip');
+function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1;
+  const r = tip.getBoundingClientRect(); let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  tip.style.left = x+'px'; tip.style.top = y+'px'; }
+function hideTip(){ tip.style.opacity = 0; }
+document.addEventListener('mousemove', e => {
+  if (e.target.closest?.('.overlay')) return;
+  const el = e.target.closest?.('[data-tip]');
+  el ? showTip(e, el.getAttribute('data-tip')) : hideTip();
+});
+
+/* ================================================================
+   Analysis
+   ================================================================ */
+const numCols = () => DATA.cols.filter(c => c.type === 'numeric');
+const catCols = () => DATA.cols.filter(c => c.type === 'category' && c.unique >= 2 && c.unique <= 40);
+const dateCol = () => DATA.cols.find(c => c.type === 'date');
+const colBy = name => DATA.cols.find(c => c.name === name);
+const strength = r => !ok(r) ? 'n/a' : Math.abs(r) >= .7 ? 'strong' : Math.abs(r) >= .4 ? 'moderate' : Math.abs(r) >= .2 ? 'weak' : 'very weak';
+const card = (title, body, extra='') => `<div class="card chart">${title ? `<div class="chart-head"><h3>${title}</h3>${extra}</div>` : ''}${body}</div>`;
+const takeaways = items => `<div class="card takeaways"><h3>Key takeaways</h3><ul>${items.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+const tile = (k, v, s='') => `<div class="card tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+
+function pickTarget(){
+  const nc = numCols(); if (!nc.length) return null;
+  for (const k of ['sales','revenue','profit','income','amount','total','score','value','cost','price']){
+    const hit = nc.find(c => c.name.toLowerCase().includes(k)); if (hit) return hit.name;
+  }
+  return nc[nc.length-1].name;
+}
+function startAnalysis(){
+  const btn = $('#startBtn'); btn.classList.add('busy'); btn.disabled = true;
+  setTimeout(() => {
+    try {
+      const nc = numCols();
+      $('#target').innerHTML = nc.length ? nc.map(c => `<option>${esc(c.name)}</option>`).join('') : '<option value="">(no numeric columns)</option>';
+      if (nc.length) $('#target').value = pickTarget();
+      $('#resMeta').textContent = `${DATA.fname} · ${DATA.n.toLocaleString()} rows · analysed ${new Date().toLocaleString()}`;
+      renderAll();
+      $('#results').classList.add('show');
+      $('#results').scrollIntoView({behavior:'smooth'});
+    } catch (e) { console.error(e); fail(e); }
+    btn.classList.remove('busy'); btn.disabled = false;
+  }, 30);
+}
+function renderAll(){
+  const t = $('#target').value || null;
+  renderDescriptive(); renderDiagnostic(t); renderPredictive(t); renderPrescriptive(t);
+}
+
+/* ---------- 1. DESCRIPTIVE ---------- */
+function renderDescriptive(){
+  const {cols, n} = DATA, nc = numCols(), cc = catCols(), dc = dateCol();
+  const missing = cols.reduce((a,c)=>a+c.missing,0), cells = n*cols.length;
+  const st = Object.fromEntries(nc.map(c => [c.name, describe(c.values)]));
+  let html = `<div class="grid g4">
+    ${tile('Rows', n.toLocaleString(), 'records in the file')}
+    ${tile('Columns', cols.length, `${nc.length} numeric · ${cc.length} category${dc?' · 1+ date':''}`)}
+    ${tile('Missing cells', pct(missing/cells), `${missing.toLocaleString()} of ${cells.toLocaleString()}`)}
+    ${dc ? (()=>{ const d = dc.values.filter(Boolean).map(Number); return tile('Date range', `${Math.round((Math.max(...d)-Math.min(...d))/864e5)} days`, `${fdate(new Date(Math.min(...d)))} → ${fdate(new Date(Math.max(...d)))}`); })()
+         : tile('Duplicate rows', (()=>{ const s = new Set(DATA.rows.map(r=>JSON.stringify(r))); return (n - s.size).toLocaleString(); })(), 'exact repeats')}
+  </div>`;
+
+  // takeaways
+  const tk = [];
+  const target = $('#target').value;
+  if (target && st[target]) { const s = st[target]; tk.push(`<b>${esc(target)}</b> totals <b>${fmt(s.sum)}</b> across ${s.n.toLocaleString()} rows, averaging <b>${fmt(s.mean)}</b> (typical range ${fmt(s.q1)} – ${fmt(s.q3)}).`); }
+  const skewed = nc.filter(c => Math.abs(st[c.name].skew) > 1);
+  if (skewed.length) tk.push(`${skewed.map(c=>`<b>${esc(c.name)}</b>`).join(', ')} ${skewed.length>1?'are':'is'} lopsided (skewed), so the median is a fairer "typical" value than the average.`);
+  const vary = nc.filter(c => st[c.name].mean && st[c.name].sd/Math.abs(st[c.name].mean) > .5);
+  if (vary.length) tk.push(`High variability in ${vary.slice(0,3).map(c=>`<b>${esc(c.name)}</b>`).join(', ')} (spread is more than half the average).`);
+  const miss = cols.filter(c => c.missing/n > .05);
+  if (miss.length) tk.push(`Missing data in ${miss.map(c=>`<b>${esc(c.name)}</b> (${pct(c.missing/n,0)})`).join(', ')}.`);
+  if (cc[0]) { const counts = countBy(cc[0]); tk.push(`Most common <b>${esc(cc[0].name)}</b>: <b>${esc(counts[0][0])}</b> (${pct(counts[0][1]/n)} of rows).`); }
+  if (!tk.length) tk.push('The data looks clean and evenly spread.');
+  html += `<div style="margin-top:16px">${takeaways(tk)}</div>`;
+
+  // summary table
+  if (nc.length){
+    const rowsHtml = nc.map(c => { const s = st[c.name]; return `<tr><td><b>${esc(c.name)}</b></td><td class="num">${s.n.toLocaleString()}</td><td class="num">${fmt(s.mean)}</td><td class="num">${fmt(s.median)}</td><td class="num">${fmt(s.sd)}</td><td class="num">${fmt(s.min)}</td><td class="num">${fmt(s.q1)}</td><td class="num">${fmt(s.q3)}</td><td class="num">${fmt(s.max)}</td><td class="num">${fmt(s.sum)}</td><td class="num">${c.missing}</td></tr>`; }).join('');
+    html += `<div style="margin-top:16px">${card('Summary statistics', `<div class="tablewrap"><table><thead><tr><th>Column</th><th class="num">Count</th><th class="num">Average</th><th class="num">Median</th><th class="num">Std dev</th><th class="num">Min</th><th class="num">25th pct</th><th class="num">75th pct</th><th class="num">Max</th><th class="num">Total</th><th class="num">Missing</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`)}</div>`;
+  }
+  html += `<div class="grid g2" style="margin-top:16px">`;
+  if (nc.length) html += card('Distribution', `<div id="histBox"></div><div class="note">Each bar counts the rows that fall in that value range.</div>`, `<select id="histSel">${nc.map(c=>`<option ${c.name===target?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`);
+  if (cc.length) html += card('Category breakdown', `<div id="catBox"></div>`, `<select id="catSel">${cc.map(c=>`<option>${esc(c.name)}</option>`).join('')}</select>`);
+  html += `</div>`;
+  if (!nc.length && !cc.length) html += '<div class="card empty">No numeric or category columns were found to summarise.</div>';
+  $('#p-desc').innerHTML = html;
+  const drawHist = () => $('#histBox').innerHTML = histogram(colBy($('#histSel').value).values);
+  const drawCat = () => { const c = colBy($('#catSel').value), counts = countBy(c).slice(0,12);
+    $('#catBox').innerHTML = hbars(counts.map(([k,v]) => ({label:k, value:v, tip:`<b>${esc(k)}</b><br>${v.toLocaleString()} rows (${pct(v/n)})`})))
+      + (c.unique > 12 ? `<div class="note">Showing the top 12 of ${c.unique} values.</div>` : ''); };
+  if (nc.length){ drawHist(); $('#histSel').onchange = drawHist; }
+  if (cc.length){ drawCat(); $('#catSel').onchange = drawCat; }
+}
+function countBy(c){ const m = new Map(); c.values.forEach(v => { if (v !== null) m.set(v, (m.get(v)||0)+1); }); return [...m].sort((a,b)=>b[1]-a[1]); }
+function groupMean(cat, target){
+  const m = new Map();
+  cat.values.forEach((k,i) => { const y = target.values[i]; if (k === null || !ok(y)) return; const g = m.get(k) || {s:0,n:0}; g.s += y; g.n++; m.set(k, g); });
+  return [...m].map(([k,g]) => ({label:k, mean:g.s/g.n, n:g.n, sum:g.s})).sort((a,b)=>b.mean-a.mean);
+}
+function needTarget(el){ $(el).innerHTML = '<div class="card empty">This analysis needs at least one numeric column (for example sales, cost or score). None was found in this file.</div>'; }
+
+/* ---------- 2. DIAGNOSTIC ---------- */
+function renderDiagnostic(target){
+  if (!target) return needTarget('#p-diag');
+  const T = colBy(target), nc = numCols(), cc = catCols(), overall = describe(T.values);
+  const drivers = nc.filter(c => c.name !== target).map(c => ({name:c.name, r:corr(c.values, T.values)})).filter(d => ok(d.r)).sort((a,b)=>Math.abs(b.r)-Math.abs(a.r));
+  // best explaining category: largest spread of group means, weighted
+  const segs = cc.map(c => { const g = groupMean(c, T).filter(x=>x.n>=2); const spread = g.length>1 ? g[0].mean - g[g.length-1].mean : 0; return {c, g, spread}; }).sort((a,b)=>b.spread-a.spread);
+  const tk = [];
+  if (drivers[0]) tk.push(`<b>${esc(target)}</b> moves most closely with <b>${esc(drivers[0].name)}</b> (${strength(drivers[0].r)} ${drivers[0].r>0?'positive':'negative'} link, r = ${drivers[0].r.toFixed(2)}): when ${esc(drivers[0].name)} goes up, ${esc(target)} tends to go ${drivers[0].r>0?'up':'down'}.`);
+  const neg = drivers.find(d => d.r < -.2); if (neg && neg !== drivers[0]) tk.push(`<b>${esc(neg.name)}</b> works against ${esc(target)} (r = ${neg.r.toFixed(2)}).`);
+  if (segs[0] && segs[0].spread > 0){ const s = segs[0]; const top = s.g[0], bot = s.g[s.g.length-1];
+    tk.push(`By <b>${esc(s.c.name)}</b>, <b>${esc(top.label)}</b> averages ${fmt(top.mean)} against ${fmt(bot.mean)} for <b>${esc(bot.label)}</b>, a gap of ${pct((top.mean-bot.mean)/Math.abs(bot.mean||1),0)}.`); }
+  if (overall.outliers) tk.push(`${overall.outliers} unusual value${overall.outliers>1?'s':''} in ${esc(target)} ${overall.outliers>1?'sit':'sits'} far outside the normal range. Check whether ${overall.outliers>1?'they are errors or real one-off events':'it is an error or a real one-off event'}.`);
+  tk.push(`<span class="muted">A link between two columns shows they move together. It does not prove that one causes the other.</span>`);
+
+  let html = takeaways(tk);
+  html += `<div class="grid g2" style="margin-top:16px">`;
+  html += card(`What moves with ${esc(target)}?`, drivers.length
+    ? hbars(drivers.slice(0,12).map(d => ({label:d.name, value:d.r, color: d.r>=0 ? 'var(--pos)' : 'var(--neg)', tip:`<b>${esc(d.name)}</b><br>r = ${d.r.toFixed(2)} · ${strength(d.r)} ${d.r>=0?'positive':'negative'}`})), {domain:[-1,1], valueFmt:v=>v.toFixed(2)})
+      + `<div class="legend" style="margin-top:6px"><span><i class="sq" style="background:var(--pos)"></i>moves the same way</span><span><i class="sq" style="background:var(--neg)"></i>moves the opposite way</span></div>`
+    : '<div class="empty">Add more numeric columns to see what moves with this metric.</div>');
+  html += card(`${esc(target)} by segment`, cc.length ? `<div id="segBox"></div>` : '<div class="empty">No category columns (such as region or product) to compare.</div>',
+    cc.length ? `<select id="segSel">${segs.map(s=>`<option>${esc(s.c.name)}</option>`).join('')}</select>` : '');
+  html += `</div>`;
+  if (nc.length >= 2){
+    const hc = nc.slice(0, 12), M = hc.map(a => hc.map(b => a === b ? 1 : corr(a.values, b.values)));
+    const pairs = []; hc.forEach((a,i)=>hc.forEach((b,j)=>{ if (j>i && ok(M[i][j])) pairs.push({a:a.name,b:b.name,r:M[i][j]}); }));
+    pairs.sort((x,y)=>Math.abs(y.r)-Math.abs(x.r));
+    html += `<div class="grid g2" style="margin-top:16px">`;
+    html += card('Correlation map', heatmap(hc.map(c=>c.name), M) + `<div class="legend" style="margin-top:4px"><span><i class="sq" style="background:#d12f30"></i>−1 opposite</span><span><i class="sq" style="background:#efefef;border:1px solid #ddd"></i>0 no link</span><span><i class="sq" style="background:#1b64be"></i>+1 together</span></div>` + (nc.length>12?'<div class="note">Showing the first 12 numeric columns.</div>':''));
+    html += card('Strongest relationships', `<div class="tablewrap" style="max-height:none"><table><thead><tr><th>Column A</th><th>Column B</th><th class="num">r</th><th>Strength</th></tr></thead><tbody>${pairs.slice(0,10).map(p=>`<tr><td>${esc(p.a)}</td><td>${esc(p.b)}</td><td class="num">${p.r.toFixed(2)}</td><td>${strength(p.r)} ${p.r>=0?'positive':'negative'}</td></tr>`).join('')}</tbody></table></div>`);
+    html += `</div>`;
+  }
+  // anomalies
+  const anomalies = nc.map(c => ({c, s: describe(c.values)})).filter(x => x.s.outliers);
+  html += `<div style="margin-top:16px">` + card('Unusual values (outliers)', anomalies.length
+    ? `<div class="tablewrap" style="max-height:none"><table><thead><tr><th>Column</th><th class="num">Outliers</th><th class="num">Share</th><th class="num">Normal range</th></tr></thead><tbody>${anomalies.map(({c,s})=>`<tr><td>${esc(c.name)}</td><td class="num">${s.outliers}</td><td class="num">${pct(s.outliers/s.n)}</td><td class="num">${fmt(s.q1-1.5*s.iqr)} to ${fmt(s.q3+1.5*s.iqr)}</td></tr>`).join('')}</tbody></table></div><div class="note">Normal range uses the 1.5 × IQR rule: anything further than 1.5 times the middle-50% spread from the middle half counts as an outlier.</div>`
+    : '<div class="empty">No outliers found. Values sit within normal ranges.</div>') + `</div>`;
+  $('#p-diag').innerHTML = html;
+  if (cc.length){
+    const draw = () => { const c = colBy($('#segSel').value), g = groupMean(c, T).slice(0, 12);
+      $('#segBox').innerHTML = hbars(g.map(x => ({label:x.label, value:x.mean, color: x.mean >= overall.mean ? 'var(--pos)' : 'var(--neg)', tip:`<b>${esc(x.label)}</b><br>Average ${esc(target)}: ${fmt(x.mean)}<br>${signed(x.mean-overall.mean)} vs overall<br>${x.n} rows`})), {ref: overall.mean, refLabel:`overall avg ${fmt(overall.mean)}`})
+        + `<div class="legend" style="margin-top:6px"><span><i class="sq" style="background:var(--pos)"></i>above overall average</span><span><i class="sq" style="background:var(--neg)"></i>below</span></div>`; };
+    draw(); $('#segSel').onchange = draw;
+  }
+}
+
+/* ---------- 3. PREDICTIVE ---------- */
+let MODEL = null;
+function buildModel(target){
+  const T = colBy(target);
+  const preds = numCols().filter(c => c.name !== target && c.values.filter(ok).length >= DATA.n*.5)
+    .map(c => ({c, r: Math.abs(corr(c.values, T.values))})).filter(x => ok(x.r)).sort((a,b)=>b.r-a.r).slice(0, 8).map(x => x.c);
+  if (!preds.length) return {error: 'Predicting this metric needs at least one other numeric column.'};
+  const X = [], y = [];
+  for (let i=0;i<DATA.n;i++){ const row = preds.map(c => c.values[i]); if (row.every(ok) && ok(T.values[i])){ X.push(row); y.push(T.values[i]); } }
+  if (X.length < preds.length + 10) return {error: `Only ${X.length} complete rows. At least ${preds.length+10} are needed to build a reliable model.`};
+  // hold out the last 20% to test accuracy on rows the model hasn't seen
+  let testR2 = NaN, testMAE = NaN;
+  if (X.length >= 40){
+    const cut = Math.floor(X.length*.8), m = fitOLS(X.slice(0,cut), y.slice(0,cut));
+    if (m){ const yt = y.slice(cut), ph = X.slice(cut).map(m.predict); testR2 = r2(yt, ph); testMAE = yt.reduce((s,v,i)=>s+Math.abs(v-ph[i]),0)/yt.length; }
+  }
+  const model = fitOLS(X, y);
+  if (!model) return {error: 'The model could not be fitted. Some columns may be exact copies of each other.'};
+  const yhat = X.map(model.predict), fitR2 = r2(y, yhat);
+  const mae = y.reduce((s,v,i)=>s+Math.abs(v-yhat[i]),0)/y.length;
+  const ranges = preds.map((c,j) => { const col = X.map(r=>r[j]); return {min: Math.min(...col), max: Math.max(...col)}; });
+  return {target, preds, model, fitR2, testR2, testMAE, mae, y, yhat, n: X.length, ranges};
+}
+function timeSeries(target, agg){
+  const T = colBy(target), dc = dateCol();
+  if (dc){
+    const m = new Map();
+    dc.values.forEach((d,i) => { const y = T.values[i]; if (!d || !ok(y)) return; const k = +d; const g = m.get(k) || {s:0,n:0}; g.s += y; g.n++; m.set(k,g); });
+    const keys = [...m.keys()].sort((a,b)=>a-b);
+    const series = keys.map(k => ({t:k, x: fdate(new Date(k)), y: agg === 'avg' ? m.get(k).s/m.get(k).n : m.get(k).s}));
+    const gaps = keys.slice(1).map((k,i)=>k-keys[i]).sort((a,b)=>a-b), stepMs = gaps.length ? gaps[Math.floor(gaps.length/2)] : 864e5;
+    return {series, dated:true, stepMs, multi: keys.length < T.values.filter(ok).length, label: dc.name};
+  }
+  return {series: T.values.map((y,i)=>({x: String(i+1), y})).filter(d=>ok(d.y)), dated:false, label:'Row'};
+}
+function forecast(ts, h){
+  const s = ts.series, xs = s.map((_,i)=>i), ys = s.map(d=>d.y), f = linFit(xs, ys);
+  const fitted = s.map((d,i) => ({x:d.x, y:f.a + f.b*i}));
+  const fc = Array.from({length:h}, (_,k) => {
+    const i = s.length + k, yv = f.a + f.b*i, se = f.s*Math.sqrt(1 + 1/f.n + (i-f.mx)**2/(f.sxx||1));
+    const x = ts.dated ? fdate(new Date(s[s.length-1].t + ts.stepMs*(k+1))) : String(i+1);
+    return {x, y: yv, lo: yv - 1.96*se, hi: yv + 1.96*se};
+  });
+  return {fit:f, fitted, fc, r2: r2(ys, fitted.map(d=>d.y))};
+}
+function renderPredictive(target){
+  if (!target) return needTarget('#p-pred');
+  MODEL = buildModel(target);
+  const dc = dateCol();
+  const draw = () => {
+    const agg = $('#aggSel')?.value || 'sum';
+    const ts = timeSeries(target, agg);
+    if (ts.series.length < 6){ $('#fcBox').innerHTML = '<div class="empty">At least 6 data points are needed to show a trend.</div>'; return null; }
+    const h = clamp(Math.round(ts.series.length*.2), 3, 24), F = forecast(ts, h);
+    $('#fcBox').innerHTML = lineChart('fcChart', ts.series, F.fitted, F.fc, ts.label);
+    bindLine('fcChart');
+    const last = ts.series[ts.series.length-1].y, end = F.fc[F.fc.length-1];
+    $('#fcNote').innerHTML = `Trend: <b>${signed(F.fit.b)}</b> per ${ts.dated ? 'period' : 'row'}. Over the next ${h} periods, ${esc(target)} is projected to reach about <b>${fmt(end.y)}</b> (likely range ${fmt(end.lo)} – ${fmt(end.hi)}). The trend line explains ${pct(Math.max(0,F.r2),0)} of the ups and downs.`;
+    return {F, ts, last, end, h};
+  };
+  const tk = [];
+  if (!MODEL.error){
+    const acc = ok(MODEL.testR2) ? MODEL.testR2 : MODEL.fitR2;
+    tk.push(`A prediction model using ${MODEL.preds.length} input${MODEL.preds.length>1?'s':''} explains <b>${pct(Math.max(0,acc),0)}</b> of the variation in ${esc(target)}${ok(MODEL.testR2) ? ' on rows it had not seen before' : ''}. ${acc >= .7 ? 'That is a <b>strong</b> model.' : acc >= .4 ? 'That is a <b>moderate</b> model, useful for direction but not exact numbers.' : 'That is a <b>weak</b> model. Other factors not in this file matter a lot.'}`);
+    tk.push(`Predictions are typically off by about <b>±${fmt(ok(MODEL.testMAE)?MODEL.testMAE:MODEL.mae)}</b>.`);
+  } else tk.push(MODEL.error);
+  let html = `<div id="predTk"></div>`;
+  html += `<div style="margin-top:16px">` + card(`${esc(target)} over ${dc ? 'time' : 'row order'} + forecast`,
+    `<div class="legend" style="margin-bottom:6px"><span><i style="background:var(--series-1)"></i>Actual</span><span><i style="background:#9a9a9a"></i>Trend line</span><span><i style="background:var(--series-2)"></i>Forecast</span><span><i class="sq" style="background:var(--series-2);opacity:.25"></i>95% likely range</span></div><div id="fcBox"></div><div class="note" id="fcNote"></div>`,
+    dc ? `<label class="ctl">Combine rows per date <select id="aggSel"><option value="sum">Total</option><option value="avg">Average</option></select></label>` : '') + `</div>`;
+  if (!MODEL.error){
+    const pts = MODEL.y.map((y,i)=>({x: MODEL.yhat[i], y}));
+    const coefRows = MODEL.preds.map((c,j)=>({c, b: MODEL.model.beta[j+1]})).sort((a,b)=>Math.abs(b.b)-Math.abs(a.b));
+    html += `<div class="grid g2" style="margin-top:16px">`;
+    html += card('Actual vs predicted', scatter(pts, `Predicted ${target}`, `Actual ${target}`) + `<div class="note">Dots near the dashed diagonal are accurate predictions.</div>`);
+    html += card('What the model relies on', hbars(coefRows.map(r => ({label:r.c.name, value:r.b, color: r.b>=0?'var(--pos)':'var(--neg)', tip:`<b>${esc(r.c.name)}</b><br>Raising it by one typical step (${fmt(MODEL.model.sd[MODEL.preds.indexOf(r.c)])}) changes ${esc(target)} by ${signed(r.b)}, with the other inputs held steady`}))) + `<div class="note">Bar = change in ${esc(target)} when that input rises by one standard deviation, with the other inputs held steady.</div>`);
+    html += `</div>`;
+  }
+  $('#p-pred').innerHTML = html;
+  const run = () => { const r = draw(); const extra = [];
+    if (r){ const dir = r.F.fit.b > 0 ? 'upward' : 'downward'; extra.push(`The overall trend is <b>${dir}</b>: about ${signed(r.F.fit.b)} per period.`); }
+    $('#predTk').innerHTML = takeaways([...extra, ...tk]); MODEL.trend = r; };
+  run(); if ($('#aggSel')) $('#aggSel').onchange = () => { run(); renderPrescriptive(target); };
+}
+
+/* ---------- 4. PRESCRIPTIVE ---------- */
+const GOAL = {};
+function renderPrescriptive(target){
+  if (!target) return needTarget('#p-pres');
+  const goalSel = GOAL[target] || (/cost|expense|churn|defect|error|complaint|loss|time|delay/i.test(target) ? 'min' : 'max');
+  const up = goalSel === 'max', T = colBy(target), overall = describe(T.values), recs = [];
+  const want = up ? 'raise' : 'lower';
+  // 1. levers from the model
+  if (MODEL && !MODEL.error){
+    const levers = MODEL.preds.map((c,j)=>({c, b: MODEL.model.beta[j+1], sd: MODEL.model.sd[j]})).sort((a,b)=>Math.abs(b.b)-Math.abs(a.b));
+    levers.slice(0,3).forEach((l,i) => {
+      if (Math.abs(l.b) < overall.sd*.05) return;
+      const helpful = (l.b > 0) === up, act = helpful ? 'Increase' : 'Reduce';
+      recs.push({p: i===0 ? 'hi' : 'md', t: `${act} ${esc(l.c.name)}`, d: `This is the #${i+1} lever in the model. A ${helpful?'rise':'cut'} of ${fmt(l.sd)} (one typical step) is linked to a <b>${signed(Math.abs(l.b) * (up?1:-1))}</b> change in ${esc(target)}, which ${want}s it. Test this with a small pilot before rolling it out.`});
+    });
+  }
+  // 2. segments
+  const segs = catCols().map(c => ({c, g: groupMean(c, T).filter(x=>x.n>=3)})).filter(s=>s.g.length>1)
+    .map(s => ({...s, spread: s.g[0].mean - s.g[s.g.length-1].mean})).sort((a,b)=>b.spread-a.spread);
+  if (segs[0]){
+    const s = segs[0], best = up ? s.g[0] : s.g[s.g.length-1], worst = up ? s.g[s.g.length-1] : s.g[0];
+    recs.push({p:'hi', t:`Copy what works in ${esc(s.c.name)} "${esc(best.label)}"`, d:`"${esc(best.label)}" leads with an average ${esc(target)} of <b>${fmt(best.mean)}</b>, against ${fmt(overall.mean)} overall. Find out what that segment does differently and apply it to "${esc(worst.label)}" (${fmt(worst.mean)}). Closing half of that gap would be worth about <b>${fmt(Math.abs(best.mean-worst.mean)/2 * worst.n)}</b> in total across its ${worst.n} rows.`});
+    if (segs[1]){ const s2 = segs[1], b2 = up ? s2.g[0] : s2.g[s2.g.length-1];
+      recs.push({p:'md', t:`Prioritise ${esc(s2.c.name)} "${esc(b2.label)}"`, d:`It averages ${fmt(b2.mean)} ${esc(target)}, the best within ${esc(s2.c.name)}. Put more resources or attention here.`}); }
+  }
+  // 3. trend
+  const tr = MODEL?.trend;
+  if (tr){ const goingRight = (tr.F.fit.b > 0) === up;
+    recs.push({p: goingRight ? 'lo' : 'hi', t: goingRight ? 'Keep the current momentum' : `Act now: the trend is moving the wrong way`,
+      d: goingRight ? `${esc(target)} is trending the right way (${signed(tr.F.fit.b)} per period). Keep current strategies in place and track the forecast range so you notice early if it stalls.`
+                    : `At the current rate, ${esc(target)} is heading towards ${fmt(tr.end.y)} over ${tr.h} periods. Set a review checkpoint and use the levers above to reverse it.`}); }
+  // 4. data quality
+  const miss = DATA.cols.filter(c => c.missing/DATA.n > .1), outl = describe(T.values).outliers;
+  if (miss.length || outl) recs.push({p:'lo', t:'Improve data quality', d:`${miss.length ? `Fill in the gaps in ${miss.map(c=>esc(c.name)).join(', ')} (over 10% missing). ` : ''}${outl ? `Review the ${outl} unusual ${esc(target)} values. ` : ''}Cleaner data gives more reliable predictions and recommendations.`});
+  if (!recs.length) recs.push({p:'lo', t:'Collect more drivers', d:`This file has too few related columns to recommend actions for ${esc(target)}. Add columns that may influence it, such as spend, price, channel or region.`});
+
+  const pname = {hi:'High priority', md:'Medium', lo:'Ongoing'};
+  let html = `<div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><div><h3 style="margin:0">Your goal</h3><span class="small muted">Recommendations are ranked for this goal.</span></div>
+    <label class="ctl"><select id="goalSel"><option value="max" ${up?'selected':''}>Increase ${esc(target)}</option><option value="min" ${!up?'selected':''}>Decrease ${esc(target)}</option></select></label></div>`;
+  html += `<div class="grid g2" style="margin-top:16px;align-items:start">`;
+  html += card('Recommended actions', recs.map((r,i)=>`<div class="rec"><div class="ico ${r.p}">${i+1}</div><div><div class="t">${r.t}<span class="badge ${r.p}">${pname[r.p]}</span></div><div class="small" style="color:var(--ink-2);margin-top:2px">${r.d}</div></div></div>`).join('')
+    + `<div class="note">These recommendations come from patterns in your data. Confirm them with a small test before committing budget.</div>`);
+  if (MODEL && !MODEL.error){
+    const base = MODEL.model.mu, baseline = MODEL.model.predict(base);
+    html += card('What-if simulator', `<p class="small muted" style="margin-top:0">Move the sliders to see how ${esc(target)} would likely respond. Every slider starts at its average value.</p>
+      <div class="sim-out" id="simOut">${fmt(baseline)}</div><div class="small" id="simDelta">Baseline prediction</div>
+      <div style="margin-top:12px">${MODEL.preds.slice(0,6).map((c,j)=>{ const r = MODEL.ranges[j], st = (r.max-r.min)/100 || 1;
+        return `<div class="slider"><label for="s${j}">${esc(short(c.name,24))}</label><input type="range" id="s${j}" data-j="${j}" min="${r.min}" max="${r.max}" step="${st}" value="${base[j]}"><span class="mono small" id="sv${j}">${fmt(base[j])}</span></div>`; }).join('')}</div>
+      <button class="btn" id="simReset" style="margin-top:8px">Reset</button>
+      <button class="btn primary" id="simBest" style="margin-top:8px">Show best mix</button>
+      <div class="note">The simulator only covers values that appear in your data. Predictions outside that range are unreliable.</div>`);
+  }
+  html += `</div>`;
+  $('#p-pres').innerHTML = html;
+  $('#goalSel').onchange = () => { GOAL[target] = $('#goalSel').value; renderPrescriptive(target); };
+  if (MODEL && !MODEL.error){
+    const base = MODEL.model.mu, baseline = MODEL.model.predict(base), inputs = [...document.querySelectorAll('#p-pres input[type=range]')];
+    const update = () => {
+      const row = [...base]; inputs.forEach(inp => { const j = +inp.dataset.j; row[j] = +inp.value; $('#sv'+j).textContent = fmt(+inp.value); });
+      const v = MODEL.model.predict(row), d = v - baseline, good = up ? d > 0 : d < 0;
+      $('#simOut').textContent = fmt(v);
+      $('#simDelta').innerHTML = Math.abs(d) < 1e-9 ? 'Baseline prediction' : `<span class="delta ${good?'up':'down'}">${signed(d)} (${pct(d/Math.abs(baseline||1))})</span> vs baseline of ${fmt(baseline)}`;
+    };
+    inputs.forEach(i => i.oninput = update);
+    $('#simReset').onclick = () => { inputs.forEach(i => i.value = base[+i.dataset.j]); update(); };
+    $('#simBest').onclick = () => { inputs.forEach(i => { const j = +i.dataset.j, b = MODEL.model.beta[j+1]; i.value = ((b > 0) === up) ? MODEL.ranges[j].max : MODEL.ranges[j].min; }); update(); };
+  }
+}
+
+/* ================================================================
+   Wiring
+   ================================================================ */
+const fileInput = $('#file'), drop = $('#drop');
+fileInput.onchange = () => fileInput.files[0] && handleFile(fileInput.files[0]);
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => e.dataTransfer.files[0] && handleFile(e.dataTransfer.files[0]));
+$('#sheet').onchange = () => { try { loadSheet($('#sheet').value); } catch(e){ fail(e); } };
+$('#sample').onclick = () => { $('#err').textContent = ''; $('#sheetctl').style.display = 'none'; loadRows(sampleRows(), 'sample-sales-data (synthetic)'); };
+$('#startBtn').onclick = startAnalysis;
+$('#target').onchange = renderAll;
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('show', p.id === 'p-' + t.dataset.tab));
+});
+</script>
+</body>
+</html>
