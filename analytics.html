@@ -209,8 +209,11 @@ function describe(arr){
   const sd = n>1 ? Math.sqrt(v.reduce((a,b)=>a+(b-mean)**2,0)/(n-1)) : 0;
   const skew = sd>0 && n>2 ? v.reduce((a,b)=>a+((b-mean)/sd)**3,0)/n : 0;
   const q1=quant(v,.25), q3=quant(v,.75), iqr=q3-q1;
-  const outliers = v.filter(x => x < q1-1.5*iqr || x > q3+1.5*iqr).length;
-  return {n, mean, sd, min:v[0], max:v[n-1], median:quant(v,.5), q1, q3, iqr, skew, sum:mean*n, outliers, sorted:v};
+  // extreme values: beyond 3 x IQR; for positive, lopsided data the fence is measured on a log scale
+  let fenceLo = q1-3*iqr, fenceHi = q3+3*iqr;
+  if (v[0] > 0 && skew > 1){ const l1 = Math.log(q1), l3 = Math.log(q3), li = l3-l1; fenceLo = Math.exp(l1-3*li); fenceHi = Math.exp(l3+3*li); }
+  const outliers = v.filter(x => x < fenceLo || x > fenceHi).length;
+  return {n, mean, sd, min:v[0], max:v[n-1], median:quant(v,.5), q1, q3, iqr, skew, sum:mean*n, outliers, fenceLo, fenceHi, sorted:v};
 }
 function corr(a, b){
   let n=0,sa=0,sb=0,saa=0,sbb=0,sab=0;
@@ -239,8 +242,9 @@ function fitOLS(X, y){
   const p = k+1, A = Array.from({length:p},()=>Array(p).fill(0)), c = Array(p).fill(0);
   for (let i=0;i<n;i++){
     const z = [1, ...X[i].map((v,j)=>(v-mu[j])/sd[j])];
-    for (let a=0;a<p;a++){ c[a]+=z[a]*y[i]; for (let b=0;b<p;b++) A[a][b]+=z[a]*z[b]; }
+    for (let a=0;a<p;a++){ const za=z[a]; if (za===0) continue; c[a]+=za*y[i]; const Aa=A[a]; for (let b=a;b<p;b++) Aa[b]+=za*z[b]; }
   }
+  for (let a=0;a<p;a++) for (let b=0;b<a;b++) A[a][b]=A[b][a];
   for (let a=1;a<p;a++) A[a][a] += 1e-6*n;  // tiny ridge for stability
   const beta = solve(A, c);
   if (!beta) return null;
@@ -273,9 +277,20 @@ function toNum(v){
   return Number.isFinite(n) ? (isPct ? n/100 : n) : null;
 }
 function toDate(v){
-  if (v instanceof Date) return isNaN(v) ? null : v;
-  if (typeof v === 'string' && DATE_RE.test(v)){ const d = new Date(v); return isNaN(d) ? null : d; }
-  return null;
+  let d = null;
+  if (v instanceof Date) d = v;
+  else if (typeof v === 'string' && DATE_RE.test(v)){
+    const iso = v.trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (iso) return new Date(Date.UTC(+iso[1], iso[2]-1, +iso[3]));
+    d = new Date(v);
+  }
+  if (!d || isNaN(d)) return null;
+  // store the wall-clock date/time as UTC so it never shifts with the viewer's time zone;
+  // snap values within 2h of midnight (spreadsheet time-zone rounding) to the nearest day
+  let ms = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds());
+  const r = ((ms % 864e5) + 864e5) % 864e5;
+  if (r < 72e5 || r > 864e5-72e5) ms = Math.round(ms/864e5)*864e5;
+  return new Date(ms);
 }
 function profile(name, raw){
   const filled = raw.filter(v => v !== null && v !== undefined && String(v).trim() !== '');
@@ -302,7 +317,9 @@ function loadRows(rows, fname){
   const names = [...new Set(rows.flatMap(r => Object.keys(r)))].filter(n => !/^__EMPTY/.test(n));
   if (!names.length) throw new Error('No column headers found. Put headers in the first row.');
   const cols = names.map(n => profile(n, rows.map(r => r[n])));
-  DATA = {fname, rows, cols, n: rows.length};
+  const seen = new Set(), dup = new Uint8Array(rows.length);
+  rows.forEach((r,i) => { const key = JSON.stringify(names.map(n => r[n])); if (seen.has(key)) dup[i] = 1; else seen.add(key); });
+  DATA = {fname, rows, cols, n: rows.length, dup, dupCount: dup.reduce((a,b)=>a+b,0)};
   renderFileInfo();
   $('#startBtn').disabled = false;
   $('#startHint').textContent = `${rows.length.toLocaleString()} rows ready`;
@@ -352,9 +369,9 @@ function sampleRows(){
   let seed = 42; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
   const gauss = () => Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(2*Math.PI*rnd());
   const regions = {North:1.15, South:.9, East:1.0, West:.8}, rows = [];
-  const start = new Date(Date.UTC(2025,0,6));
+  const start = new Date(2025,0,6);
   for (let w=0; w<52; w++){
-    const d = new Date(start.getTime() + w*7*864e5);
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w*7);
     for (const [region, lift] of Object.entries(regions)){
       const spend = Math.round(2000 + rnd()*6000), discount = Math.round(rnd()*25), price = +(40 + rnd()*20).toFixed(2);
       const visits = Math.round(spend*0.9 + 1500 + gauss()*400);
@@ -574,6 +591,7 @@ function startAnalysis(){
 }
 function renderAll(){
   const t = $('#target').value || null;
+  MODEL = t ? buildModel(t) : null;
   renderDescriptive(); renderDiagnostic(t); renderPredictive(t); renderPrescriptive(t);
 }
 
@@ -583,11 +601,10 @@ function renderDescriptive(){
   const missing = cols.reduce((a,c)=>a+c.missing,0), cells = n*cols.length;
   const st = Object.fromEntries(nc.map(c => [c.name, describe(c.values)]));
   let html = `<div class="grid g4">
-    ${tile('Rows', n.toLocaleString(), 'records in the file')}
+    ${tile('Rows', n.toLocaleString(), dc ? (()=>{ const d = dc.values.filter(Boolean).map(Number); return `${fdate(new Date(mn(d)))} → ${fdate(new Date(mx(d)))} (${Math.round((mx(d)-mn(d))/864e5)+1} days)`; })() : 'records in the file')}
     ${tile('Columns', cols.length, `${nc.length} numeric · ${cc.length} category${dc?' · 1+ date':''}`)}
     ${tile('Missing cells', pct(missing/cells), `${missing.toLocaleString()} of ${cells.toLocaleString()}`)}
-    ${dc ? (()=>{ const d = dc.values.filter(Boolean).map(Number); return tile('Date range', `${Math.round((mx(d)-mn(d))/864e5)} days`, `${fdate(new Date(mn(d)))} → ${fdate(new Date(mx(d)))}`); })()
-         : tile('Duplicate rows', (()=>{ const s = new Set(DATA.rows.map(r=>JSON.stringify(r))); return (n - s.size).toLocaleString(); })(), 'exact repeats')}
+    ${tile('Duplicate rows', DATA.dupCount.toLocaleString(), DATA.dupCount ? 'exact repeats, excluded from models' : 'none found')}
   </div>`;
 
   // takeaways
@@ -601,6 +618,7 @@ function renderDescriptive(){
   const miss = cols.filter(c => c.missing/n > .05);
   if (miss.length) tk.push(`Missing data in ${miss.map(c=>`<b>${esc(c.name)}</b> (${pct(c.missing/n,0)})`).join(', ')}.`);
   if (cc[0]) { const counts = countBy(cc[0]); tk.push(`Most common <b>${esc(cc[0].name)}</b>: <b>${esc(counts[0][0])}</b> (${pct(counts[0][1]/n)} of rows).`); }
+  if (DATA.dupCount) tk.push(`<b>${DATA.dupCount}</b> row${DATA.dupCount>1?'s are':' is'} an exact duplicate of an earlier row. They inflate totals here, and the Predictive and Prescriptive tabs ignore them.`);
   if (!tk.length) tk.push('The data looks clean and evenly spread.');
   html += `<div style="margin-top:16px">${takeaways(tk)}</div>`;
 
@@ -642,7 +660,9 @@ function renderDiagnostic(target){
   const neg = drivers.find(d => d.r < -.2); if (neg && neg !== drivers[0]) tk.push(`<b>${esc(neg.name)}</b> works against ${esc(target)} (r = ${neg.r.toFixed(2)}).`);
   if (segs[0] && segs[0].spread > 0){ const s = segs[0]; const top = s.g[0], bot = s.g[s.g.length-1];
     tk.push(`By <b>${esc(s.c.name)}</b>, <b>${esc(top.label)}</b> averages ${fmt(top.mean)} against ${fmt(bot.mean)} for <b>${esc(bot.label)}</b>, a gap of ${pct((top.mean-bot.mean)/Math.abs(bot.mean||1),0)}.`); }
-  if (overall.outliers) tk.push(`${overall.outliers} unusual value${overall.outliers>1?'s':''} in ${esc(target)} ${overall.outliers>1?'sit':'sits'} far outside the normal range. Check whether ${overall.outliers>1?'they are errors or real one-off events':'it is an error or a real one-off event'}.`);
+  const AN = MODEL && !MODEL.error ? MODEL.anomalies : [];
+  if (AN.length) tk.push(`<b>${AN.length} row${AN.length>1?'s don’t':' doesn’t'} fit the pattern</b>: ${esc(target)} is far from what ${AN.length>1?'their':'its'} drivers predict (e.g. spreadsheet row ${AN[0].i+2} shows ${fmt(AN[0].actual)} where about ${fmt(AN[0].expected)} was expected). These are likely typing errors. See the list below.`);
+  else if (overall.outliers) tk.push(`${overall.outliers} extreme value${overall.outliers>1?'s':''} in ${esc(target)} ${overall.outliers>1?'sit':'sits'} far outside the normal range. Check whether ${overall.outliers>1?'they are errors or real one-off events':'it is an error or a real one-off event'}.`);
   tk.push(`<span class="muted">A link between two columns shows they move together. It does not prove that one causes the other.</span>`);
 
   let html = takeaways(tk);
@@ -665,9 +685,13 @@ function renderDiagnostic(target){
   }
   // anomalies
   const anomalies = nc.map(c => ({c, s: describe(c.values)})).filter(x => x.s.outliers);
-  html += `<div style="margin-top:16px">` + card('Unusual values (outliers)', anomalies.length
-    ? `<div class="tablewrap" style="max-height:none"><table><thead><tr><th>Column</th><th class="num">Outliers</th><th class="num">Share</th><th class="num">Normal range</th></tr></thead><tbody>${anomalies.map(({c,s})=>`<tr><td>${esc(c.name)}</td><td class="num">${s.outliers}</td><td class="num">${pct(s.outliers/s.n)}</td><td class="num">${fmt(s.q1-1.5*s.iqr)} to ${fmt(s.q3+1.5*s.iqr)}</td></tr>`).join('')}</tbody></table></div><div class="note">Normal range uses the 1.5 × IQR rule: anything further than 1.5 times the middle-50% spread from the middle half counts as an outlier.</div>`
-    : '<div class="empty">No outliers found. Values sit within normal ranges.</div>') + `</div>`;
+  if (AN.length){
+    const show = cc.slice(0, 2), dcol = dateCol();
+    html += `<div style="margin-top:16px">` + card(`Rows that don’t fit the pattern (${AN.length})`, `<div class="tablewrap"><table><thead><tr><th class="num">Spreadsheet row</th>${dcol?`<th>${esc(dcol.name)}</th>`:''}${show.map(c=>`<th>${esc(c.name)}</th>`).join('')}<th class="num">Actual ${esc(target)}</th><th class="num">Expected</th><th class="num">Actual ÷ expected</th></tr></thead><tbody>${AN.slice(0,50).map(a=>`<tr><td class="num">${a.i+2}</td>${dcol?`<td>${fdate(dcol.values[a.i])}</td>`:''}${show.map(c=>`<td>${esc(c.values[a.i] ?? '')}</td>`).join('')}<td class="num">${fmt(a.actual)}</td><td class="num">${fmt(a.expected)}</td><td class="num">${(a.actual/(a.expected||1)).toFixed(1)}×${a.filled?' *':''}</td></tr>`).join('')}</tbody></table></div><div class="note">"Expected" is what the prediction model says the row should be, given its other columns. Row numbers match your spreadsheet (headers on row 1). These rows are left out of the model and forecast.${AN.some(a=>a.filled)?' * This row has blank inputs, so they were filled with typical values to estimate it.':''}</div>`) + `</div>`;
+  }
+  html += `<div style="margin-top:16px">` + card('Extreme values by column', anomalies.length
+    ? `<div class="tablewrap" style="max-height:none"><table><thead><tr><th>Column</th><th class="num">Extreme values</th><th class="num">Share</th><th class="num">Normal range</th></tr></thead><tbody>${anomalies.map(({c,s})=>`<tr><td>${esc(c.name)}</td><td class="num">${s.outliers}</td><td class="num">${pct(s.outliers/s.n)}</td><td class="num">${fmt(s.fenceLo)} to ${fmt(s.fenceHi)}</td></tr>`).join('')}</tbody></table></div><div class="note">A value counts as extreme when it is more than 3 times the middle-50% spread beyond the middle half. Lopsided columns are measured in percentage terms, so genuinely large values aren’t flagged just for being large.</div>`
+    : '<div class="empty">No extreme values found. Every column sits within its normal range.</div>') + `</div>`;
   $('#p-diag').innerHTML = html;
   if (cc.length){
     const draw = () => { const c = colBy($('#segSel').value), g = groupMean(c, T).slice(0, 12);
@@ -679,52 +703,178 @@ function renderDiagnostic(target){
 
 /* ---------- 3. PREDICTIVE ---------- */
 let MODEL = null;
-function buildModel(target){
-  const T = colBy(target);
-  const preds = numCols().filter(c => c.name !== target && c.values.filter(ok).length >= DATA.n*.5)
-    .map(c => ({c, r: Math.abs(corr(c.values, T.values))})).filter(x => ok(x.r)).sort((a,b)=>b.r-a.r).slice(0, 8).map(x => x.c);
-  if (!preds.length) return {error: 'Predicting this metric needs at least one other numeric column.'};
-  const X = [], y = [];
-  for (let i=0;i<DATA.n;i++){ const row = preds.map(c => c.values[i]); if (row.every(ok) && ok(T.values[i])){ X.push(row); y.push(T.values[i]); } }
-  if (X.length < preds.length + 10) return {error: `Only ${X.length} complete rows. At least ${preds.length+10} are needed to build a reliable model.`};
-  // hold out the last 20% to test accuracy on rows the model hasn't seen
-  let testR2 = NaN, testMAE = NaN;
-  if (X.length >= 40){
-    const cut = Math.floor(X.length*.8), m = fitOLS(X.slice(0,cut), y.slice(0,cut));
-    if (m){ const yt = y.slice(cut), ph = X.slice(cut).map(m.predict); testR2 = r2(yt, ph); testMAE = yt.reduce((s,v,i)=>s+Math.abs(v-ph[i]),0)/yt.length; }
+// Columns whose names say they are an outcome (not something you set directly)
+const OUTCOME_RE = /(^|[_\s-])(units?|qty|quantity|volume|count|orders?|sold|transactions?)([_\s-]|$)/i;
+const LEVER_RE = /price|cost|rate|pct|percent|discount|spend|budget|fee/i;
+function ratioSpread(y, f, n){ // robust spread of y / f(i); near 0 means y is (almost) proportional to f
+  const r = [];
+  for (let i=0;i<n;i++){ const a = y[i], d = f(i); if (ok(a) && ok(d) && a !== 0 && d !== 0) r.push(a/d); }
+  if (r.length < 20) return Infinity;
+  r.sort((a,b)=>a-b); const med = quant(r,.5);
+  const dev = r.map(v=>Math.abs(v-med)).sort((a,b)=>a-b);
+  return quant(dev,.5) / Math.abs(med || 1);
+}
+/* Fix 2: find columns the metric is calculated from (e.g. Revenue = Units x Price). They would "predict" it perfectly but are not real levers. */
+function findLeaks(T){
+  const y = T.values, n = DATA.n, out = new Map();
+  const nc = numCols().filter(c => c.name !== T.name).slice(0, 15);
+  for (const c of nc){
+    if (Math.abs(corr(c.values, y)) > .98 || ratioSpread(y, i => c.values[i], n) < .03) out.set(c.name, `${T.name} is almost an exact copy of it`);
   }
-  const model = fitOLS(X, y);
-  if (!model) return {error: 'The model could not be fitted. Some columns may be exact copies of each other.'};
-  const yhat = X.map(model.predict), fitR2 = r2(y, yhat);
-  const mae = y.reduce((s,v,i)=>s+Math.abs(v-yhat[i]),0)/y.length;
-  const ranges = preds.map((c,j) => { const col = X.map(r=>r[j]); return {min: mn(col), max: mx(col)}; });
-  return {target, preds, model, fitR2, testR2, testMAE, mae, y, yhat, n: X.length, ranges};
+  const isOutcome = c => OUTCOME_RE.test(c.name) && !LEVER_RE.test(c.name);
+  for (let a=0;a<nc.length;a++) for (let b=a+1;b<nc.length;b++){
+    const A = nc[a], B = nc[b];
+    if (out.has(A.name) || out.has(B.name)) continue;
+    if (ratioSpread(y, i => A.values[i]*B.values[i], n) < .15){
+      const pick = isOutcome(A) && !isOutcome(B) ? A : isOutcome(B) && !isOutcome(A) ? B
+                 : (Math.abs(corr(A.values, y)) >= Math.abs(corr(B.values, y)) ? A : B);
+      out.set(pick.name, `${T.name} is calculated from it (${T.name} ≈ ${A.name} × ${B.name})`);
+    }
+  }
+  return [...out].map(([name, why]) => ({name, why}));
+}
+/* Fixes 1 & 3: the model uses numeric AND category columns, plus a time trend so seasonal coincidences
+   (e.g. temperature falling while sales rise) are not mistaken for causes. Tries an additive and a
+   multiplicative (log) form and keeps whichever predicts unseen rows better. Rows that badly break the
+   pattern are set aside as anomalies. */
+function buildModel(target){
+  const T = colBy(target), n = DATA.n, y = T.values, dc = dateCol();
+  const leaks = findLeaks(T), leakSet = new Set(leaks.map(l => l.name));
+  const nums = numCols().filter(c => c.name !== target && !leakSet.has(c.name) && c.values.filter(ok).length >= n*.5)
+    .map(c => ({c, r: Math.abs(corr(c.values, y))})).filter(x => ok(x.r)).sort((a,b)=>b.r-a.r).slice(0, 10).map(x => x.c);
+  const cats = catCols().filter(c => c.unique <= 20 && c.values.filter(v => v !== null).length >= n*.5).slice(0, 6);
+  const feats = [];
+  nums.forEach(c => feats.push({kind:'num', col:c, name:c.name}));
+  const catInfo = cats.map(c => {
+    const levels = countBy(c).map(x => x[0]), idx = new Map();
+    levels.slice(1).forEach(l => { idx.set(l, feats.length); feats.push({kind:'dummy', col:c, level:l, name:`${c.name} = ${l}`}); });
+    return {col:c, base:levels[0], levels, idx};
+  });
+  let t0 = null;
+  if (dc){ t0 = mn(dc.values.filter(Boolean).map(Number)); feats.push({kind:'time', name:'Time trend'}); }
+  if (!feats.length) return {error: 'Predicting this metric needs at least one other numeric or category column.', leaks};
+  const k = feats.length, rowsIdx = [], X = [], Y = [];
+  for (let i=0;i<n;i++){
+    if (DATA.dup[i] || !ok(y[i])) continue;
+    const row = new Array(k).fill(0); let good = true;
+    for (let j=0;j<k && good;j++){ const f = feats[j];
+      if (f.kind === 'num'){ const v = f.col.values[i]; if (!ok(v)) good = false; else row[j] = v; }
+      else if (f.kind === 'time'){ const d = dc.values[i]; if (!d) good = false; else row[j] = (+d - t0)/864e5; } }
+    for (const ci of catInfo){ if (!good) break; const v = ci.col.values[i]; if (v === null){ good = false; break; } const j = ci.idx.get(v); if (j !== undefined) row[j] = 1; }
+    if (!good) continue;
+    rowsIdx.push(i); X.push(row); Y.push(y[i]);
+  }
+  if (X.length < k + 10) return {error: `Only ${X.length} complete rows. At least ${k+10} are needed to build a reliable model.`, leaks};
+  const fitForm = (form, Xs, Ys) => {
+    const tY = form === 'log' ? Ys.map(Math.log) : Ys, m = fitOLS(Xs, tY);
+    if (!m) return null;
+    const res = Xs.map((r,i) => tY[i] - m.predict(r));
+    const absr = res.map(Math.abs).sort((a,b)=>a-b), rsd = 1.4826*quant(absr, .5) || 1e-9;
+    const smear = form === 'log' ? res.reduce((s,e)=>s+Math.exp(e),0)/res.length : 0;
+    return {m, res, rsd, predict: r => form === 'log' ? Math.exp(m.predict(r))*smear : m.predict(r)};
+  };
+  const evalForm = form => {
+    const f0 = fitForm(form, X, Y); if (!f0) return null;
+    let bad = new Set(); f0.res.forEach((e,i) => { if (Math.abs(e) > 5*f0.rsd) bad.add(i); });
+    if (bad.size > X.length*.02) bad = new Set();      // only rare breaks count as anomalies
+    const keep = X.map((_,i)=>i).filter(i => !bad.has(i));
+    let testR2 = NaN, testMAE = NaN;
+    if (keep.length >= 40){   // hold out the last 20% to score accuracy on rows the model hasn't seen
+      const cut = Math.floor(keep.length*.8), tr = keep.slice(0, cut), te = keep.slice(cut);
+      const ft = fitForm(form, tr.map(i=>X[i]), tr.map(i=>Y[i]));
+      if (ft){ const yt = te.map(i=>Y[i]), ph = te.map(i=>ft.predict(X[i])); testR2 = r2(yt, ph); testMAE = yt.reduce((s,v,j)=>s+Math.abs(v-ph[j]),0)/yt.length; }
+    }
+    const fin = fitForm(form, keep.map(i=>X[i]), keep.map(i=>Y[i]));
+    return fin ? {form, fin, bad, keep, testR2, testMAE} : null;
+  };
+  const forms = ['linear']; if (Y.every(v => v > 0) && describe(Y).skew > .5) forms.push('log');
+  const cands = forms.map(evalForm).filter(Boolean);
+  if (!cands.length) return {error: 'The model could not be fitted. Some columns may be exact copies of each other.', leaks};
+  const score = c => ok(c.testR2) ? c.testR2 : -Infinity;
+  cands.sort((a,b) => score(b) - score(a));
+  const best = cands[0], predict = best.fin.predict;
+  const Xk = best.keep.map(i=>X[i]), Yk = best.keep.map(i=>Y[i]), yhat = Xk.map(predict);
+  const colStat = j => { const v = Xk.map(r=>r[j]); const d = describe(v); return {mean:d.mean, sd:d.sd, min:d.min, max:d.max}; };
+  const base = feats.map((f,j) => f.kind === 'dummy' ? 0 : colStat(j).mean);
+  const p0 = predict(base);
+  const effects = feats.map((f,j) => ({f,j})).filter(x => x.f.kind === 'num').map(({f,j}) => {
+    const s = colStat(j), r = [...base]; r[j] += s.sd; return {name:f.name, j, sd:s.sd, min:s.min, max:s.max, mean:s.mean, effect: predict(r) - p0};
+  }).sort((a,b)=>Math.abs(b.effect)-Math.abs(a.effect));
+  const catEffects = catInfo.map(ci => {
+    const levels = ci.levels.map(l => { const j = ci.idx.get(l); if (j === undefined) return {level:l, effect:0};
+      const r = [...base]; r[j] = 1; return {level:l, j, effect: predict(r) - p0}; }).sort((a,b)=>b.effect-a.effect);
+    return {col:ci.col.name, base:ci.base, idx:ci.idx, levels, spread: levels[0].effect - levels[levels.length-1].effect};
+  }).sort((a,b)=>b.spread-a.spread);
+  const anomalies = [...best.bad].map(j => ({i: rowsIdx[j], actual: Y[j], expected: predict(X[j])}));
+  // also check rows the model couldn't train on because of blank inputs: fill blanks with averages / most common value
+  if (best.bad.size){
+    const used = new Set(rowsIdx), tf = v => best.form === 'log' ? Math.log(v) : v;
+    for (let i=0;i<n;i++){
+      if (used.has(i) || DATA.dup[i] || !ok(y[i]) || (best.form === 'log' && y[i] <= 0)) continue;
+      const row = [...base];
+      feats.forEach((f,j) => { if (f.kind === 'num' && ok(f.col.values[i])) row[j] = f.col.values[i];
+        else if (f.kind === 'time' && dc.values[i]) row[j] = (+dc.values[i] - t0)/864e5; });
+      for (const ci of catInfo){ const j = ci.idx.get(ci.col.values[i]); if (j !== undefined) row[j] = 1; }
+      if (Math.abs(tf(y[i]) - best.fin.m.predict(row)) > 5*best.fin.rsd) anomalies.push({i, actual: y[i], expected: predict(row), filled: true});
+    }
+  }
+  anomalies
+    .sort((a,b) => Math.abs(b.actual-b.expected)/Math.abs(b.expected||1) - Math.abs(a.actual-a.expected)/Math.abs(a.expected||1));
+  return {target, feats, form: best.form, predict, base, p0, effects, catEffects, leaks, anomalies,
+    anomalySet: new Set(anomalies.map(a=>a.i)), fitR2: r2(Yk, yhat), testR2: best.testR2, testMAE: best.testMAE,
+    mae: Yk.reduce((s,v,i)=>s+Math.abs(v-yhat[i]),0)/Yk.length, Yk, yhat, n: Xk.length,
+    nNum: nums.length, nCat: cats.length, hasTime: !!dc, tried: cands.map(c => ({form:c.form, testR2:c.testR2}))};
 }
 function timeSeries(target, agg){
-  const T = colBy(target), dc = dateCol();
+  const T = colBy(target), dc = dateCol(), skip = i => DATA.dup[i] || (MODEL?.anomalySet && MODEL.target === target && MODEL.anomalySet.has(i));
   if (dc){
     const m = new Map();
-    dc.values.forEach((d,i) => { const y = T.values[i]; if (!d || !ok(y)) return; const k = +d; const g = m.get(k) || {s:0,n:0}; g.s += y; g.n++; m.set(k,g); });
+    dc.values.forEach((d,i) => { const y = T.values[i]; if (!d || !ok(y) || skip(i)) return; const k = +d; const g = m.get(k) || {s:0,n:0}; g.s += y; g.n++; m.set(k,g); });
     const keys = [...m.keys()].sort((a,b)=>a-b);
     const series = keys.map(k => ({t:k, x: fdate(new Date(k)), y: agg === 'avg' ? m.get(k).s/m.get(k).n : m.get(k).s}));
     const gaps = keys.slice(1).map((k,i)=>k-keys[i]).sort((a,b)=>a-b), stepMs = gaps.length ? gaps[Math.floor(gaps.length/2)] : 864e5;
-    return {series, dated:true, stepMs, multi: keys.length < T.values.filter(ok).length, label: dc.name};
+    return {series, dated:true, stepMs, label: dc.name};
   }
-  return {series: T.values.map((y,i)=>({x: String(i+1), y})).filter(d=>ok(d.y)), dated:false, label:'Row'};
+  return {series: T.values.map((y,i)=>({x: String(i+1), y, i})).filter(d => ok(d.y) && !skip(d.i)), dated:false, label:'Row'};
 }
+/* Fix 4: trend + seasonal pattern (day of week for daily data, month of year for monthly data) */
+const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function forecast(ts, h){
-  const s = ts.series, xs = s.map((_,i)=>i), ys = s.map(d=>d.y), f = linFit(xs, ys);
-  const fitted = s.map((d,i) => ({x:d.x, y:f.a + f.b*i}));
+  const s = ts.series, n = s.length;
+  let period = 0, keyOf = null, names = null, label = '';
+  if (ts.dated){ const day = ts.stepMs/864e5;
+    if (Math.abs(day-1) < .01 && n >= 21){ period = 7; keyOf = t => new Date(t).getUTCDay(); names = DAYS; label = 'weekly'; }
+    else if (day >= 27 && day <= 32 && n >= 24){ period = 12; keyOf = t => new Date(t).getUTCMonth(); names = MONTHS; label = 'yearly'; } }
+  const design = (i, t, seas) => { const r = [1, i]; if (seas){ const key = keyOf(t); for (let q=1;q<period;q++) r.push(key === q ? 1 : 0); } return r; };
+  const fitD = seas => {
+    const rows = s.map((d,i) => design(i, d.t, seas)), p = rows[0].length;
+    const A = Array.from({length:p}, () => Array(p).fill(0)), b = Array(p).fill(0);
+    rows.forEach((r,i) => { for (let a=0;a<p;a++){ b[a] += r[a]*s[i].y; for (let c=0;c<p;c++) A[a][c] += r[a]*r[c]; } });
+    for (let a=2;a<p;a++) A[a][a] += 1e-9;
+    const beta = solve(A, b); if (!beta) return null;
+    const fitted = rows.map(r => r.reduce((t,v,j)=>t+v*beta[j], 0));
+    const ssr = fitted.reduce((t,f,i)=>t+(s[i].y-f)**2, 0);
+    return {beta, fitted, p, seas, sd: Math.sqrt(ssr/Math.max(1, n-p))};
+  };
+  let M = fitD(false);
+  if (period){ const sm = fitD(true); if (sm && sm.sd < M.sd*.9) M = sm; }   // keep the pattern only if it clearly helps
+  const mi = (n-1)/2, sxx = s.reduce((t,_,i)=>t+(i-mi)**2, 0);
   const fc = Array.from({length:h}, (_,k) => {
-    const i = s.length + k, yv = f.a + f.b*i, se = f.s*Math.sqrt(1 + 1/f.n + (i-f.mx)**2/(f.sxx||1));
-    const x = ts.dated ? fdate(new Date(s[s.length-1].t + ts.stepMs*(k+1))) : String(i+1);
-    return {x, y: yv, lo: yv - 1.96*se, hi: yv + 1.96*se};
+    const i = n + k, t = ts.dated ? s[n-1].t + ts.stepMs*(k+1) : null, r = design(i, t, M.seas);
+    const yv = r.reduce((a,v,j)=>a+v*M.beta[j], 0), se = M.sd*Math.sqrt(1 + M.p/n + (i-mi)**2/(sxx||1));
+    return {x: ts.dated ? fdate(new Date(t)) : String(i+1), y: yv, lo: yv - 1.96*se, hi: yv + 1.96*se};
   });
-  return {fit:f, fitted, fc, r2: r2(ys, fitted.map(d=>d.y))};
+  let season = null;
+  if (M.seas){ const eff = Array(period).fill(0); for (let q=1;q<period;q++) eff[q] = M.beta[1+q];
+    const avg = eff.reduce((a,b)=>a+b,0)/period, rel = eff.map(e => e - avg);
+    const order = rel.map((v,q)=>q).sort((a,b)=>rel[b]-rel[a]);
+    const near = (q0, sign) => order.filter(q => sign*rel[q] > 0 && Math.abs(rel[q]-rel[q0]) <= .1*Math.abs(rel[q0])).sort((a,b)=>period===7 ? (a+6)%7-(b+6)%7 : a-b).map(q => names[q]).join(' & ');
+    season = {label, names, rel, best: order[0], worst: order[order.length-1], bestNames: near(order[0], 1) || names[order[0]], worstNames: near(order[order.length-1], -1) || names[order[order.length-1]], avg: s.reduce((t,d)=>t+d.y,0)/n}; }
+  return {fit:{b: M.beta[1]}, fitted: s.map((d,i)=>({x:d.x, y:M.fitted[i]})), fc, r2: r2(s.map(d=>d.y), M.fitted), season};
 }
+const formName = f => f === 'log' ? 'multiplicative (effects scale in percentages)' : 'additive (effects add up in fixed amounts)';
 function renderPredictive(target){
   if (!target) return needTarget('#p-pred');
-  MODEL = buildModel(target);
   const dc = dateCol();
   const draw = () => {
     const agg = $('#aggSel')?.value || 'sum';
@@ -733,32 +883,47 @@ function renderPredictive(target){
     const h = clamp(Math.round(ts.series.length*.2), 3, 24), F = forecast(ts, h);
     $('#fcBox').innerHTML = lineChart('fcChart', ts.series, F.fitted, F.fc, ts.label);
     bindLine('fcChart');
-    const last = ts.series[ts.series.length-1].y, end = F.fc[F.fc.length-1];
-    $('#fcNote').innerHTML = `Trend: <b>${signed(F.fit.b)}</b> per ${ts.dated ? 'period' : 'row'}. Over the next ${h} periods, ${esc(target)} is projected to reach about <b>${fmt(end.y)}</b> (likely range ${fmt(end.lo)} – ${fmt(end.hi)}). The trend line explains ${pct(Math.max(0,F.r2),0)} of the ups and downs.`;
-    return {F, ts, last, end, h};
+    const end = F.fc[F.fc.length-1], total = F.fc.reduce((t,d)=>t+d.y,0);
+    $('#fcNote').innerHTML = `Over the next ${h} periods, ${esc(target)} is projected to total about <b>${fmt(total)}</b>, with the last period at about <b>${fmt(end.y)}</b> (likely range ${fmt(end.lo)} – ${fmt(end.hi)}). The model line explains ${pct(Math.max(0,F.r2),0)} of the ups and downs${F.season ? ` using the trend plus the ${F.season.label} pattern` : ''}.`;
+    $('#seasonBox').innerHTML = F.season ? card(`${F.season.label === 'weekly' ? 'Day-of-week' : 'Month-of-year'} pattern`, hbars(F.season.rel.map((v,q)=>({label:F.season.names[q], value:v, color: v>=0?'var(--pos)':'var(--neg)', tip:`<b>${F.season.names[q]}</b><br>${signed(v)} vs an average ${F.season.label==='weekly'?'day':'month'} (${pct(v/Math.abs(F.season.avg||1))})`}))) + `<div class="note">How far each ${F.season.label==='weekly'?'day':'month'} usually sits above or below average, after removing the trend.</div>`) : '';
+    return {F, ts, end, h};
   };
-  const tk = [];
-  if (!MODEL.error){
-    const acc = ok(MODEL.testR2) ? MODEL.testR2 : MODEL.fitR2;
-    tk.push(`A prediction model using ${MODEL.preds.length} input${MODEL.preds.length>1?'s':''} explains <b>${pct(Math.max(0,acc),0)}</b> of the variation in ${esc(target)}${ok(MODEL.testR2) ? ' on rows it had not seen before' : ''}. ${acc >= .7 ? 'That is a <b>strong</b> model.' : acc >= .4 ? 'That is a <b>moderate</b> model, useful for direction but not exact numbers.' : 'That is a <b>weak</b> model. Other factors not in this file matter a lot.'}`);
-    tk.push(`Predictions are typically off by about <b>±${fmt(ok(MODEL.testMAE)?MODEL.testMAE:MODEL.mae)}</b>.`);
-  } else tk.push(MODEL.error);
   let html = `<div id="predTk"></div>`;
   html += `<div style="margin-top:16px">` + card(`${esc(target)} over ${dc ? 'time' : 'row order'} + forecast`,
-    `<div class="legend" style="margin-bottom:6px"><span><i style="background:var(--series-1)"></i>Actual</span><span><i style="background:#9a9a9a"></i>Trend line</span><span><i style="background:var(--series-2)"></i>Forecast</span><span><i class="sq" style="background:var(--series-2);opacity:.25"></i>95% likely range</span></div><div id="fcBox"></div><div class="note" id="fcNote"></div>`,
+    `<div class="legend" style="margin-bottom:6px"><span><i style="background:var(--series-1)"></i>Actual</span><span><i style="background:#9a9a9a"></i>Model fit</span><span><i style="background:var(--series-2)"></i>Forecast</span><span><i class="sq" style="background:var(--series-2);opacity:.25"></i>95% likely range</span></div><div id="fcBox"></div><div class="note" id="fcNote"></div>`,
     dc ? `<label class="ctl">Combine rows per date <select id="aggSel"><option value="sum">Total</option><option value="avg">Average</option></select></label>` : '') + `</div>`;
-  if (!MODEL.error){
-    const pts = MODEL.y.map((y,i)=>({x: MODEL.yhat[i], y}));
-    const coefRows = MODEL.preds.map((c,j)=>({c, b: MODEL.model.beta[j+1]})).sort((a,b)=>Math.abs(b.b)-Math.abs(a.b));
+  if (MODEL && !MODEL.error){
+    const pts = MODEL.Yk.map((y,i)=>({x: MODEL.yhat[i], y}));
     html += `<div class="grid g2" style="margin-top:16px">`;
     html += card('Actual vs predicted', scatter(pts, `Predicted ${target}`, `Actual ${target}`) + `<div class="note">Dots near the dashed diagonal are accurate predictions.</div>`);
-    html += card('What the model relies on', hbars(coefRows.map(r => ({label:r.c.name, value:r.b, color: r.b>=0?'var(--pos)':'var(--neg)', tip:`<b>${esc(r.c.name)}</b><br>Raising it by one typical step (${fmt(MODEL.model.sd[MODEL.preds.indexOf(r.c)])}) changes ${esc(target)} by ${signed(r.b)}, with the other inputs held steady`}))) + `<div class="note">Bar = change in ${esc(target)} when that input rises by one standard deviation, with the other inputs held steady.</div>`);
-    html += `</div>`;
-  }
+    html += card('What the model relies on', MODEL.effects.length ? hbars(MODEL.effects.map(e => ({label:e.name, value:e.effect, color: e.effect>=0?'var(--pos)':'var(--neg)', tip:`<b>${esc(e.name)}</b><br>Raising it by one typical step (${fmt(e.sd)}) changes ${esc(target)} by ${signed(e.effect)}, with everything else held steady`}))) + `<div class="note">Bar = change in ${esc(target)} when that input rises by one typical step (one standard deviation), with every other input, category and the time trend held steady.</div>` : '<div class="empty">No numeric inputs. The model uses categories only.</div>');
+    html += `</div><div class="grid g2" style="margin-top:16px">`;
+    html += MODEL.catEffects.length ? card('Category effects', `<div id="ceBox"></div><div class="note">Difference vs "<span id="ceBase"></span>" (the most common value), with every other input held steady.</div>`, `<select id="ceSel">${MODEL.catEffects.map(c=>`<option>${esc(c.col)}</option>`).join('')}</select>`) : '';
+    html += `<div id="seasonBox"></div></div>`;
+  } else html += `<div class="grid g2" style="margin-top:16px"><div id="seasonBox"></div></div>`;
   $('#p-pred').innerHTML = html;
-  const run = () => { const r = draw(); const extra = [];
-    if (r){ const dir = r.F.fit.b > 0 ? 'upward' : 'downward'; extra.push(`The overall trend is <b>${dir}</b>: about ${signed(r.F.fit.b)} per period.`); }
-    $('#predTk').innerHTML = takeaways([...extra, ...tk]); MODEL.trend = r; };
+  if (MODEL && !MODEL.error && MODEL.catEffects.length){
+    const drawCE = () => { const ce = MODEL.catEffects.find(c => c.col === $('#ceSel').value);
+      $('#ceBase').textContent = ce.base;
+      $('#ceBox').innerHTML = hbars(ce.levels.slice(0, 12).map(l => ({label:l.level, value:l.effect, color: l.effect>=0?'var(--pos)':'var(--neg)', tip:`<b>${esc(ce.col)} = ${esc(l.level)}</b><br>${signed(l.effect)} vs ${esc(ce.base)}`}))); };
+    drawCE(); $('#ceSel').onchange = drawCE;
+  }
+  const run = () => {
+    const r = draw(), tk = [];
+    if (r){ tk.push(`The overall trend is <b>${r.F.fit.b > 0 ? 'upward' : 'downward'}</b>: about ${signed(r.F.fit.b)} per period.`);
+      if (r.F.season){ const S = r.F.season, unit = S.label === 'weekly' ? 'day' : 'month';
+        tk.push(`There is a clear ${S.label} pattern. <b>${S.bestNames}</b> ${S.bestNames.includes('&')?'are the strongest '+unit+'s':'is the strongest '+unit} (about ${signed(S.rel[S.best])} vs an average ${unit}) and <b>${S.worstNames}</b> ${S.worstNames.includes('&')?'the weakest':'the weakest'} (${signed(S.rel[S.worst])}). The forecast includes this pattern.`); } }
+    if (MODEL && !MODEL.error){
+      const acc = ok(MODEL.testR2) ? MODEL.testR2 : MODEL.fitR2;
+      const parts = [`${MODEL.nNum} numeric input${MODEL.nNum===1?'':'s'}`]; if (MODEL.nCat) parts.push(`${MODEL.nCat} category column${MODEL.nCat===1?'':'s'}`); if (MODEL.hasTime) parts.push('the time trend');
+      tk.push(`The prediction model uses ${parts.join(', ')} and explains <b>${pct(Math.max(0,acc),0)}</b> of the variation in ${esc(target)}${ok(MODEL.testR2) ? ' on rows it had not seen before' : ''}. ${acc >= .7 ? 'That is a <b>strong</b> model.' : acc >= .4 ? 'That is a <b>moderate</b> model, useful for direction but not exact numbers.' : 'That is a <b>weak</b> model. Other factors not in this file matter a lot.'}`);
+      tk.push(`Predictions are typically off by about <b>±${fmt(ok(MODEL.testMAE)?MODEL.testMAE:MODEL.mae)}</b> per row. The best fit was ${formName(MODEL.form)}.`);
+      MODEL.leaks.forEach(l => tk.push(`<b>${esc(l.name)}</b> was left out because ${esc(l.why)}. It would predict perfectly but it is a result, not a lever.`));
+      if (MODEL.anomalies.length) tk.push(`${MODEL.anomalies.length} row${MODEL.anomalies.length>1?'s':''} that badly break the pattern ${MODEL.anomalies.length>1?'were':'was'} set aside so ${MODEL.anomalies.length>1?'they don’t':'it doesn’t'} distort the model or forecast (listed in the Diagnostic tab).`);
+    } else if (MODEL?.error) tk.push(MODEL.error);
+    if (DATA.dupCount) tk.push(`${DATA.dupCount} duplicate row${DATA.dupCount>1?'s were':' was'} ignored.`);
+    $('#predTk').innerHTML = takeaways(tk); if (MODEL) MODEL.trend = r;
+  };
   run(); if ($('#aggSel')) $('#aggSel').onchange = () => { run(); renderPrescriptive(target); };
 }
 
@@ -768,17 +933,17 @@ function renderPrescriptive(target){
   if (!target) return needTarget('#p-pres');
   const goalSel = GOAL[target] || (/cost|expense|churn|defect|error|complaint|loss|time|delay/i.test(target) ? 'min' : 'max');
   const up = goalSel === 'max', T = colBy(target), overall = describe(T.values), recs = [];
-  const want = up ? 'raise' : 'lower';
-  // 1. levers from the model
-  if (MODEL && !MODEL.error){
-    const levers = MODEL.preds.map((c,j)=>({c, b: MODEL.model.beta[j+1], sd: MODEL.model.sd[j]})).sort((a,b)=>Math.abs(b.b)-Math.abs(a.b));
-    levers.slice(0,3).forEach((l,i) => {
-      if (Math.abs(l.b) < overall.sd*.05) return;
-      const helpful = (l.b > 0) === up, act = helpful ? 'Increase' : 'Reduce';
-      recs.push({p: i===0 ? 'hi' : 'md', t: `${act} ${esc(l.c.name)}`, d: `This is the #${i+1} lever in the model. A ${helpful?'rise':'cut'} of ${fmt(l.sd)} (one typical step) is linked to a <b>${signed(Math.abs(l.b) * (up?1:-1))}</b> change in ${esc(target)}, which ${want}s it. Test this with a small pilot before rolling it out.`});
+  const want = up ? 'raise' : 'lower', M = MODEL && !MODEL.error ? MODEL : null;
+  // 1. levers: model effects with everything else (categories, time) held steady
+  if (M){
+    M.effects.filter(e => Math.abs(e.effect) >= .03*Math.abs(M.p0)).slice(0, 3).forEach((l,i) => {
+      const helpful = (l.effect > 0) === up, act = helpful ? 'Increase' : 'Reduce';
+      recs.push({p: i===0 ? 'hi' : 'md', t: `${act} ${esc(l.name)}`, d: `Lever #${i+1}. A ${helpful?'rise':'cut'} of ${fmt(l.sd)} (one typical step) is linked to a <b>${signed(Math.abs(l.effect)*(up?1:-1))}</b> change in ${esc(target)} per row (${pct(Math.abs(l.effect)/Math.abs(M.p0||1),0)}), which ${want}s it. This holds after allowing for ${M.nCat ? 'category differences, ' : ''}other inputs${M.hasTime ? ' and the time trend' : ''}. Test it with a small pilot before rolling it out.`});
     });
+    const weak = M.effects.filter(e => Math.abs(e.effect) < .03*Math.abs(M.p0)).map(e => esc(e.name));
+    if (weak.length) recs.push({p:'lo', t:`Don’t rely on ${weak.slice(0,3).join(', ')}`, d:`Once other factors are allowed for, ${weak.length>1?'these have':'this has'} little effect on ${esc(target)} (under 3% for a typical change). Spending effort here is unlikely to pay off.`});
   }
-  // 2. segments
+  // 2. segments (raw averages, which are what actually happened)
   const segs = catCols().map(c => ({c, g: groupMean(c, T).filter(x=>x.n>=3)})).filter(s=>s.g.length>1)
     .map(s => ({...s, spread: s.g[0].mean - s.g[s.g.length-1].mean})).sort((a,b)=>b.spread-a.spread);
   if (segs[0]){
@@ -787,15 +952,22 @@ function renderPrescriptive(target){
     if (segs[1]){ const s2 = segs[1], b2 = up ? s2.g[0] : s2.g[s2.g.length-1];
       recs.push({p:'md', t:`Prioritise ${esc(s2.c.name)} "${esc(b2.label)}"`, d:`It averages ${fmt(b2.mean)} ${esc(target)}, the best within ${esc(s2.c.name)}. Put more resources or attention here.`}); }
   }
-  // 3. trend
-  const tr = MODEL?.trend;
+  // 3. trend + timing
+  const tr = M?.trend;
   if (tr){ const goingRight = (tr.F.fit.b > 0) === up;
     recs.push({p: goingRight ? 'lo' : 'hi', t: goingRight ? 'Keep the current momentum' : `Act now: the trend is moving the wrong way`,
       d: goingRight ? `${esc(target)} is trending the right way (${signed(tr.F.fit.b)} per period). Keep current strategies in place and track the forecast range so you notice early if it stalls.`
-                    : `At the current rate, ${esc(target)} is heading towards ${fmt(tr.end.y)} over ${tr.h} periods. Set a review checkpoint and use the levers above to reverse it.`}); }
+                    : `At the current rate, ${esc(target)} is heading towards ${fmt(tr.end.y)} per period within ${tr.h} periods. Set a review checkpoint and use the levers above to reverse it.`});
+    const S = tr.F.season;
+    if (S){ const unit = S.label === 'weekly' ? 'day' : 'month', hi = up ? S.bestNames : S.worstNames, lo = up ? S.worstNames : S.bestNames;
+      recs.push({p:'md', t:`Plan around the ${S.label} pattern`, d:`${hi} ${hi.includes('&')?'are':'is'} the best for ${esc(target)} and ${lo} the worst (a ${fmt(Math.abs(S.rel[S.best]-S.rel[S.worst]))} swing between the best and worst ${unit}). Match staffing, stock and promotions to this pattern, and use ${lo} for low-cost tests.`}); }
+  }
   // 4. data quality
-  const miss = DATA.cols.filter(c => c.missing/DATA.n > .1), outl = describe(T.values).outliers;
-  if (miss.length || outl) recs.push({p:'lo', t:'Improve data quality', d:`${miss.length ? `Fill in the gaps in ${miss.map(c=>esc(c.name)).join(', ')} (over 10% missing). ` : ''}${outl ? `Review the ${outl} unusual ${esc(target)} values. ` : ''}Cleaner data gives more reliable predictions and recommendations.`});
+  const miss = DATA.cols.filter(c => c.missing/DATA.n > .02), an = M ? M.anomalies.length : 0, dup = DATA.dupCount;
+  if (miss.length || an || dup) recs.push({p: an || dup ? 'md' : 'lo', t:'Fix data quality issues', d:[
+    an ? `Check the ${an} row${an>1?'s':''} flagged in the Diagnostic tab: their ${esc(target)} is far from what their drivers predict, which usually means a typing error.` : '',
+    dup ? `Remove ${dup} duplicate row${dup>1?'s':''}, which inflate totals.` : '',
+    miss.length ? `Fill in the gaps in ${miss.map(c=>`${esc(c.name)} (${pct(c.missing/DATA.n,0)} missing)`).join(', ')}.` : ''].filter(Boolean).join(' ')});
   if (!recs.length) recs.push({p:'lo', t:'Collect more drivers', d:`This file has too few related columns to recommend actions for ${esc(target)}. Add columns that may influence it, such as spend, price, channel or region.`});
 
   const pname = {hi:'High priority', md:'Medium', lo:'Ongoing'};
@@ -804,12 +976,13 @@ function renderPrescriptive(target){
   html += `<div class="grid g2" style="margin-top:16px;align-items:start">`;
   html += card('Recommended actions', recs.map((r,i)=>`<div class="rec"><div class="ico ${r.p}">${i+1}</div><div><div class="t">${r.t}<span class="badge ${r.p}">${pname[r.p]}</span></div><div class="small" style="color:var(--ink-2);margin-top:2px">${r.d}</div></div></div>`).join('')
     + `<div class="note">These recommendations come from patterns in your data. Confirm them with a small test before committing budget.</div>`);
-  if (MODEL && !MODEL.error){
-    const base = MODEL.model.mu, baseline = MODEL.model.predict(base);
-    html += card('What-if simulator', `<p class="small muted" style="margin-top:0">Move the sliders to see how ${esc(target)} would likely respond. Every slider starts at its average value.</p>
-      <div class="sim-out" id="simOut">${fmt(baseline)}</div><div class="small" id="simDelta">Baseline prediction</div>
-      <div style="margin-top:12px">${MODEL.preds.slice(0,6).map((c,j)=>{ const r = MODEL.ranges[j], st = (r.max-r.min)/100 || 1;
-        return `<div class="slider"><label for="s${j}">${esc(short(c.name,24))}</label><input type="range" id="s${j}" data-j="${j}" min="${r.min}" max="${r.max}" step="${st}" value="${base[j]}"><span class="mono small" id="sv${j}">${fmt(base[j])}</span></div>`; }).join('')}</div>
+  const sl = M ? M.effects.slice(0, 6) : [], sc = M ? M.catEffects.slice(0, 3) : [];
+  if (M && (sl.length || sc.length)){
+    html += card('What-if simulator', `<p class="small muted" style="margin-top:0">Change the inputs to see how ${esc(target)} per row would likely respond. Sliders start at their average value and categories at their most common value.</p>
+      <div class="sim-out" id="simOut">${fmt(M.p0)}</div><div class="small" id="simDelta">Baseline prediction</div>
+      <div style="margin-top:12px">${sl.map(e => { const st = (e.max-e.min)/100 || 1;
+        return `<div class="slider"><label for="s${e.j}">${esc(short(e.name,24))}</label><input type="range" id="s${e.j}" data-j="${e.j}" min="${e.min}" max="${e.max}" step="${st}" value="${e.mean}"><span class="mono small" id="sv${e.j}">${fmt(e.mean)}</span></div>`; }).join('')}
+      ${sc.map((c,ci) => `<div class="slider"><label for="sc${ci}">${esc(short(c.col,24))}</label><select id="sc${ci}" data-c="${ci}">${c.levels.map(l=>`<option ${l.level===c.base?'selected':''}>${esc(l.level)}</option>`).join('')}</select><span></span></div>`).join('')}</div>
       <button class="btn" id="simReset" style="margin-top:8px">Reset</button>
       <button class="btn primary" id="simBest" style="margin-top:8px">Show best mix</button>
       <div class="note">The simulator only covers values that appear in your data. Predictions outside that range are unreliable.</div>`);
@@ -817,17 +990,22 @@ function renderPrescriptive(target){
   html += `</div>`;
   $('#p-pres').innerHTML = html;
   $('#goalSel').onchange = () => { GOAL[target] = $('#goalSel').value; renderPrescriptive(target); };
-  if (MODEL && !MODEL.error){
-    const base = MODEL.model.mu, baseline = MODEL.model.predict(base), inputs = [...document.querySelectorAll('#p-pres input[type=range]')];
+  if (M && (sl.length || sc.length)){
+    const inputs = [...document.querySelectorAll('#p-pres input[type=range]')], sels = [...document.querySelectorAll('#p-pres select[data-c]')];
     const update = () => {
-      const row = [...base]; inputs.forEach(inp => { const j = +inp.dataset.j; row[j] = +inp.value; $('#sv'+j).textContent = fmt(+inp.value); });
-      const v = MODEL.model.predict(row), d = v - baseline, good = up ? d > 0 : d < 0;
+      const row = [...M.base];
+      inputs.forEach(inp => { const j = +inp.dataset.j; row[j] = +inp.value; $('#sv'+j).textContent = fmt(+inp.value); });
+      sels.forEach(s => { const c = sc[+s.dataset.c]; c.idx.forEach(j => row[j] = 0); const j = c.idx.get(s.value); if (j !== undefined) row[j] = 1; });
+      const v = M.predict(row), d = v - M.p0, good = up ? d > 0 : d < 0;
       $('#simOut').textContent = fmt(v);
-      $('#simDelta').innerHTML = Math.abs(d) < 1e-9 ? 'Baseline prediction' : `<span class="delta ${good?'up':'down'}">${signed(d)} (${pct(d/Math.abs(baseline||1))})</span> vs baseline of ${fmt(baseline)}`;
+      $('#simDelta').innerHTML = Math.abs(d) < 1e-9 ? 'Baseline prediction' : `<span class="delta ${good?'up':'down'}">${signed(d)} (${pct(d/Math.abs(M.p0||1))})</span> vs baseline of ${fmt(M.p0)}`;
     };
-    inputs.forEach(i => i.oninput = update);
-    $('#simReset').onclick = () => { inputs.forEach(i => i.value = base[+i.dataset.j]); update(); };
-    $('#simBest').onclick = () => { inputs.forEach(i => { const j = +i.dataset.j, b = MODEL.model.beta[j+1]; i.value = ((b > 0) === up) ? MODEL.ranges[j].max : MODEL.ranges[j].min; }); update(); };
+    inputs.forEach(i => i.oninput = update); sels.forEach(s => s.onchange = update);
+    $('#simReset').onclick = () => { inputs.forEach(i => { const e = sl.find(x => x.j === +i.dataset.j); i.value = e.mean; }); sels.forEach(s => s.value = sc[+s.dataset.c].base); update(); };
+    $('#simBest').onclick = () => {
+      inputs.forEach(i => { const e = sl.find(x => x.j === +i.dataset.j); i.value = ((e.effect > 0) === up) ? e.max : e.min; });
+      sels.forEach(s => { const lv = sc[+s.dataset.c].levels; s.value = (up ? lv[0] : lv[lv.length-1]).level; });
+      update(); };
   }
 }
 
