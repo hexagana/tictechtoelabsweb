@@ -1,0 +1,126 @@
+{
+ "ig": {
+  "target_like": "Engagement rate",
+  "type_order": [
+   "IG reel",
+   "IG carousel",
+   "IG image"
+  ],
+  "best_time": "16:00\u201320:00",
+  "best_days": [
+   "Sat",
+   "Sun"
+  ],
+  "red_herring": "Duration (sec)",
+  "breakout_rows": [
+   61,
+   214,
+   217,
+   241,
+   255,
+   318
+  ]
+ },
+ "li": {
+  "type_order": [
+   "Document",
+   "Video",
+   "Image",
+   "Text"
+  ],
+  "best_days": [
+   "Tue",
+   "Wed",
+   "Thu"
+  ]
+ },
+ "meta": {
+  "aud_order": [
+   "Retargeting - Q3",
+   "Lookalike - Q3",
+   "Prospecting - Q3"
+  ],
+  "fmt_order": [
+   "Video",
+   "Carousel",
+   "Static image"
+  ],
+  "spend_on_roas": "negative",
+  "summary_rows": [
+   2
+  ]
+ },
+ "gads": {
+  "type_order": [
+   "Search",
+   "Performance Max",
+   "Display",
+   "Video"
+  ],
+  "total_rows": 5
+ },
+ "mc": {
+  "list_order": [
+   "Customers",
+   "Newsletter",
+   "Leads"
+  ],
+  "best_time": "08:00\u201312:00",
+  "best_days": [
+   "Tue",
+   "Thu"
+  ],
+  "breakout_rows": [
+   22,
+   57,
+   97
+  ]
+ },
+ "ga4": {
+  "channel_rate_order": [
+   "Email",
+   "Paid Search",
+   "Organic Search",
+   "Direct",
+   "Referral",
+   "Organic Social"
+  ],
+  "future_daily_conversions": [
+   111,
+   71,
+   53,
+   70,
+   100,
+   93,
+   92,
+   87,
+   92,
+   63,
+   54,
+   98,
+   96,
+   90,
+   90,
+   96,
+   74,
+   41,
+   87,
+   85,
+   103,
+   98,
+   88,
+   60,
+   46,
+   91,
+   98,
+   94,
+   93,
+   88,
+   72
+  ],
+  "worst_days": [
+   "Sat",
+   "Sun"
+  ]
+ }
+}

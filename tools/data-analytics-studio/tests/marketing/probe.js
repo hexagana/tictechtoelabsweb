@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const path=require('path');
+const [file,dtype,plat,expr]=process.argv.slice(2);
+(async()=>{const b=await chromium.launch();const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+await p.route('**/xlsx.full.min.js',r=>r.fulfill({path:path.resolve(__dirname,'../node_modules/xlsx/dist/xlsx.full.min.js'),contentType:'text/javascript'}));
+await p.route(/fonts\./,r=>r.abort());
+await p.goto('file://'+require('path').resolve(__dirname,'../../../../resources/data-analytics-studio.html'));
+await p.selectOption('#dtype',dtype); if(plat) await p.selectOption('#platform',plat);
+await p.setInputFiles('#file',path.join(__dirname,file)); await p.waitForFunction(()=>!document.querySelector('#startBtn').disabled);
+await p.click('#startBtn'); await p.waitForSelector('#results.show');
+console.log(JSON.stringify(await p.evaluate(expr),null,0)); await b.close();})();

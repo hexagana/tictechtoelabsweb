@@ -1,0 +1,542 @@
+Reporting starts,Reporting ends,Campaign name,Ad name,Delivery,Results,Result indicator,Reach,Impressions,Cost per result,Amount spent (SGD),Purchases conversion value,Purchase ROAS (return on ad spend),Link clicks,CTR (link click-through rate),CPC (cost per link click) (SGD),"CPM (cost per 1,000 impressions) (SGD)"
+2026-07-01,2026-08-29,,,,2711,,1804494,4010265,,47683.2,121952.62,,48891,,,
+2026-07-01,2026-07-01,Retargeting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,3241,4322,11.92,47.67,194.43,4.08,43,0.99,1.11,11.03
+2026-07-01,2026-07-01,Retargeting - Q3,Carousel,active,6,actions:offsite_conversion.fb_pixel_purchase,8247,10996,15.75,94.51,277.41,2.94,147,1.34,0.64,8.59
+2026-07-01,2026-07-01,Retargeting - Q3,Static image,active,12,actions:offsite_conversion.fb_pixel_purchase,16407,21876,19.75,237.0,520.41,2.2,217,0.99,1.09,10.83
+2026-07-01,2026-07-01,Lookalike - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,5478,7304,15.86,111.05,310.48,2.8,70,0.96,1.59,15.2
+2026-07-01,2026-07-01,Lookalike - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,2386,3182,21.26,42.52,78.76,1.85,31,0.97,1.37,13.36
+2026-07-01,2026-07-01,Lookalike - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,2477,3303,18.22,36.45,87.18,2.39,30,0.91,1.21,11.03
+2026-07-01,2026-07-01,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,3591,4788,19.79,59.37,137.01,2.31,50,1.04,1.19,12.4
+2026-07-01,2026-07-01,Prospecting - Q3,Carousel,active,6,actions:offsite_conversion.fb_pixel_purchase,8726,11635,20.97,125.85,250.05,1.99,134,1.15,0.94,10.82
+2026-07-01,2026-07-01,Prospecting - Q3,Static image,active,10,actions:offsite_conversion.fb_pixel_purchase,14157,18877,24.02,240.17,455.74,1.9,221,1.17,1.09,12.72
+2026-07-02,2026-07-02,Retargeting - Q3,Video,active,11,actions:offsite_conversion.fb_pixel_purchase,10286,13715,14.07,154.78,501.59,3.24,166,1.21,0.93,11.29
+2026-07-02,2026-07-02,Retargeting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,2703,3604,10.93,54.66,206.75,3.78,38,1.05,1.44,15.17
+2026-07-02,2026-07-02,Retargeting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,2106,2808,6.71,26.85,175.83,6.55,43,1.53,0.62,9.56
+2026-07-02,2026-07-02,Lookalike - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,7189,9586,15.82,94.93,291.48,3.07,141,1.47,0.67,9.9
+2026-07-02,2026-07-02,Lookalike - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,8883,11845,26.63,133.15,220.57,1.66,127,1.07,1.05,11.24
+2026-07-02,2026-07-02,Lookalike - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,2797,3730,20.97,41.95,76.0,1.81,55,1.47,0.76,11.25
+2026-07-02,2026-07-02,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,2948,3931,12.61,37.82,134.96,3.57,43,1.09,0.88,9.62
+2026-07-02,2026-07-02,Prospecting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,4503,6004,20.72,62.16,118.11,1.9,66,1.1,0.94,10.35
+2026-07-02,2026-07-02,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,2000,2667,21.8,43.61,87.86,2.01,32,1.2,1.36,16.35
+2026-07-03,2026-07-03,Retargeting - Q3,Video,active,14,actions:offsite_conversion.fb_pixel_purchase,10644,14193,10.82,151.48,613.75,4.05,188,1.32,0.81,10.67
+2026-07-03,2026-07-03,Retargeting - Q3,Carousel,active,9,actions:offsite_conversion.fb_pixel_purchase,6591,8788,13.27,119.44,415.76,3.48,100,1.14,1.19,13.59
+2026-07-03,2026-07-03,Retargeting - Q3,Static image,active,7,actions:offsite_conversion.fb_pixel_purchase,6129,8172,10.98,76.84,331.82,4.32,106,1.3,0.72,9.4
+2026-07-03,2026-07-03,Lookalike - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,3213,4284,17.63,52.88,128.95,2.44,67,1.56,0.79,12.34
+2026-07-03,2026-07-03,Lookalike - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,5358,7144,24.04,96.16,201.48,2.1,102,1.43,0.94,13.46
+2026-07-03,2026-07-03,Lookalike - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,5954,7939,23.45,93.8,179.72,1.92,133,1.68,0.71,11.82
+2026-07-03,2026-07-03,Prospecting - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,5515,7354,14.65,73.25,226.2,3.09,89,1.21,0.82,9.96
+2026-07-03,2026-07-03,Prospecting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,7179,9573,26.02,130.08,210.9,1.62,108,1.13,1.2,13.59
+2026-07-03,2026-07-03,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,3042,4056,24.29,48.57,98.99,2.04,54,1.33,0.9,11.98
+2026-07-04,2026-07-04,Retargeting - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,8254,11006,21.01,126.05,266.97,2.12,92,0.84,1.37,11.45
+2026-07-04,2026-07-04,Retargeting - Q3,Carousel,active,6,actions:offsite_conversion.fb_pixel_purchase,5565,7421,14.61,87.68,264.6,3.02,117,1.58,0.75,11.81
+2026-07-04,2026-07-04,Retargeting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,1931,2575,10.42,31.27,130.55,4.17,21,0.82,1.49,12.14
+2026-07-04,2026-07-04,Lookalike - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,6615,8821,19.04,114.25,278.26,2.44,91,1.03,1.26,12.95
+2026-07-04,2026-07-04,Lookalike - Q3,Carousel,active,15,actions:offsite_conversion.fb_pixel_purchase,22338,29784,31.21,468.22,668.01,1.43,296,0.99,1.58,15.72
+2026-07-04,2026-07-04,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,4038,5385,21.8,65.39,125.97,1.93,52,0.97,1.26,12.14
+2026-07-04,2026-07-04,Prospecting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,5490,7321,26.94,107.76,199.5,1.85,74,1.01,1.46,14.72
+2026-07-04,2026-07-04,Prospecting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,4351,5802,21.58,64.75,146.6,2.26,65,1.12,1.0,11.16
+2026-07-04,2026-07-04,Prospecting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,6862,9150,26.96,80.87,140.28,1.73,97,1.06,0.83,8.84
+2026-07-05,2026-07-05,Retargeting - Q3,Video,active,11,actions:offsite_conversion.fb_pixel_purchase,5603,7471,9.4,103.43,491.87,4.76,93,1.24,1.11,13.84
+2026-07-05,2026-07-05,Retargeting - Q3,Carousel,active,6,actions:offsite_conversion.fb_pixel_purchase,5955,7941,14.59,87.52,286.67,3.28,117,1.47,0.75,11.02
+2026-07-05,2026-07-05,Retargeting - Q3,Static image,active,9,actions:offsite_conversion.fb_pixel_purchase,9578,12771,16.55,148.96,421.58,2.83,245,1.92,0.61,11.66
+2026-07-05,2026-07-05,Lookalike - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,3114,4152,14.53,43.6,133.67,3.07,51,1.23,0.85,10.5
+2026-07-05,2026-07-05,Lookalike - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,8030,10707,22.95,114.76,242.91,2.12,166,1.55,0.69,10.72
+2026-07-05,2026-07-05,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,4389,5853,23.61,70.83,150.85,2.13,64,1.09,1.11,12.1
+2026-07-05,2026-07-05,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,5530,7374,26.38,79.14,136.91,1.73,124,1.68,0.64,10.73
+2026-07-05,2026-07-05,Prospecting - Q3,Carousel,active,9,actions:offsite_conversion.fb_pixel_purchase,11048,14731,22.7,204.28,400.37,1.96,239,1.62,0.85,13.87
+2026-07-05,2026-07-05,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,4449,5933,26.99,53.98,96.21,1.78,57,0.96,0.95,9.1
+2026-07-06,2026-07-06,Retargeting - Q3,Video,active,12,actions:offsite_conversion.fb_pixel_purchase,7762,10350,10.59,127.07,530.52,4.17,104,1.0,1.22,12.28
+2026-07-06,2026-07-06,Retargeting - Q3,Carousel,active,7,actions:offsite_conversion.fb_pixel_purchase,7378,9838,14.42,100.93,321.67,3.19,150,1.52,0.67,10.26
+2026-07-06,2026-07-06,Retargeting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,2232,2976,12.49,37.47,131.25,3.5,28,0.94,1.34,12.59
+2026-07-06,2026-07-06,Lookalike - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,2620,3494,14.42,43.26,129.34,2.99,30,0.86,1.44,12.38
+2026-07-06,2026-07-06,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,3103,4138,19.83,59.5,153.94,2.59,41,0.99,1.45,14.38
+2026-07-06,2026-07-06,Lookalike - Q3,Static image,active,9,actions:offsite_conversion.fb_pixel_purchase,9388,12518,21.29,191.57,418.32,2.18,114,0.91,1.68,15.3
+2026-07-06,2026-07-06,Prospecting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,5923,7898,24.61,98.45,161.09,1.64,86,1.09,1.14,12.46
+2026-07-06,2026-07-06,Prospecting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,4889,6519,36.29,108.87,113.06,1.04,61,0.94,1.78,16.7
+2026-07-06,2026-07-06,Prospecting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,6758,9011,34.93,139.72,201.78,1.44,119,1.32,1.17,15.51
+2026-07-07,2026-07-07,Retargeting - Q3,Video,active,10,actions:offsite_conversion.fb_pixel_purchase,7021,9362,11.81,118.07,450.17,3.81,122,1.3,0.97,12.61
+2026-07-07,2026-07-07,Retargeting - Q3,Carousel,active,11,actions:offsite_conversion.fb_pixel_purchase,10533,14045,14.14,155.59,514.41,3.31,166,1.18,0.94,11.08
+2026-07-07,2026-07-07,Retargeting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,4212,5617,16.22,64.87,187.56,2.89,63,1.12,1.03,11.55
+2026-07-07,2026-07-07,Lookalike - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,4704,6273,13.99,69.97,224.83,3.21,89,1.42,0.79,11.15
+2026-07-07,2026-07-07,Lookalike - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,1923,2565,16.82,33.63,98.29,2.92,26,1.01,1.29,13.11
+2026-07-07,2026-07-07,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,3542,4723,16.69,50.07,139.99,2.8,49,1.04,1.02,10.6
+2026-07-07,2026-07-07,Prospecting - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,2496,3328,21.4,42.79,105.27,2.46,55,1.65,0.78,12.86
+2026-07-07,2026-07-07,Prospecting - Q3,Carousel,active,1,actions:offsite_conversion.fb_pixel_purchase,2154,2872,35.81,35.81,53.43,1.49,34,1.18,1.05,12.47
+2026-07-07,2026-07-07,Prospecting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,7340,9787,21.51,86.05,164.18,1.91,109,1.11,0.79,8.79
+2026-07-08,2026-07-08,Retargeting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,3843,5125,14.83,59.3,191.72,3.23,72,1.4,0.82,11.57
+2026-07-08,2026-07-08,Retargeting - Q3,Carousel,active,7,actions:offsite_conversion.fb_pixel_purchase,4352,5803,9.9,69.32,330.93,4.77,94,1.62,0.74,11.95
+2026-07-08,2026-07-08,Retargeting - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,5457,7277,16.01,96.09,249.69,2.6,64,0.88,1.5,13.2
+2026-07-08,2026-07-08,Lookalike - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,2190,2921,15.39,30.77,102.07,3.32,51,1.75,0.6,10.54
+2026-07-08,2026-07-08,Lookalike - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,4107,5476,19.4,77.61,163.68,2.11,80,1.46,0.97,14.17
+2026-07-08,2026-07-08,Lookalike - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,6867,9156,24.77,99.09,168.42,1.7,122,1.33,0.81,10.82
+2026-07-08,2026-07-08,Prospecting - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,1824,2432,14.3,28.6,88.24,3.08,26,1.07,1.1,11.76
+2026-07-08,2026-07-08,Prospecting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,5004,6673,15.9,63.6,173.02,2.72,115,1.72,0.55,9.53
+2026-07-08,2026-07-08,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,3044,4059,21.27,42.53,70.5,1.66,38,0.94,1.12,10.48
+2026-07-09,2026-07-09,Retargeting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,4442,5923,13.46,53.83,175.86,3.27,87,1.47,0.62,9.09
+2026-07-09,2026-07-09,Retargeting - Q3,Carousel,active,8,actions:offsite_conversion.fb_pixel_purchase,6043,8058,12.87,102.95,374.64,3.64,89,1.1,1.16,12.78
+2026-07-09,2026-07-09,Retargeting - Q3,Static image,active,7,actions:offsite_conversion.fb_pixel_purchase,8433,11244,16.03,112.24,302.96,2.7,122,1.09,0.92,9.98
+2026-07-09,2026-07-09,Lookalike - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,3026,4035,12.37,49.48,183.44,3.71,54,1.34,0.92,12.26
+2026-07-09,2026-07-09,Lookalike - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,4320,5760,31.84,63.68,93.41,1.47,52,0.9,1.22,11.05
+2026-07-09,2026-07-09,Lookalike - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,6854,9139,36.27,145.08,188.72,1.3,116,1.27,1.25,15.87
+2026-07-09,2026-07-09,Prospecting - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,5265,7021,20.22,101.08,213.31,2.11,100,1.42,1.01,14.4
+2026-07-09,2026-07-09,Prospecting - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,1984,2646,17.87,35.75,70.1,1.96,29,1.1,1.23,13.51
+2026-07-09,2026-07-09,Prospecting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,8697,11597,31.97,127.88,170.77,1.34,159,1.37,0.8,11.03
+2026-07-10,2026-07-10,Retargeting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,1842,2456,10.41,31.22,129.19,4.14,26,1.06,1.2,12.71
+2026-07-10,2026-07-10,Retargeting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,6597,8797,18.95,94.75,228.02,2.41,122,1.39,0.78,10.77
+2026-07-10,2026-07-10,Retargeting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,4561,6082,18.23,72.93,187.62,2.57,65,1.07,1.12,11.99
+2026-07-10,2026-07-10,Lookalike - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,7616,10155,18.21,109.25,262.13,2.4,111,1.09,0.98,10.76
+2026-07-10,2026-07-10,Lookalike - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,9492,12656,35.38,176.88,209.21,1.18,167,1.32,1.06,13.98
+2026-07-10,2026-07-10,Lookalike - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,1814,2419,17.42,34.85,95.26,2.73,29,1.2,1.2,14.41
+2026-07-10,2026-07-10,Prospecting - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,3102,4137,24.19,48.37,106.01,2.19,48,1.16,1.01,11.69
+2026-07-10,2026-07-10,Prospecting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,4059,5412,16.22,64.86,190.58,2.94,53,0.98,1.22,11.99
+2026-07-10,2026-07-10,Prospecting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,10004,13339,26.65,133.25,236.09,1.77,228,1.71,0.58,9.99
+2026-07-11,2026-07-11,Retargeting - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,3538,4718,7.95,47.72,283.16,5.93,56,1.19,0.85,10.11
+2026-07-11,2026-07-11,Retargeting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,5249,6999,22.89,91.55,179.05,1.96,120,1.71,0.76,13.08
+2026-07-11,2026-07-11,Retargeting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,1953,2605,14.97,29.94,109.04,3.64,35,1.34,0.86,11.49
+2026-07-11,2026-07-11,Lookalike - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,12344,16459,28.04,196.25,299.44,1.53,234,1.42,0.84,11.92
+2026-07-11,2026-07-11,Lookalike - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,3220,4294,19.42,38.84,97.87,2.52,67,1.56,0.58,9.05
+2026-07-11,2026-07-11,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,6596,8795,35.88,107.64,120.16,1.12,114,1.3,0.94,12.24
+2026-07-11,2026-07-11,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,6700,8934,22.51,67.52,149.23,2.21,102,1.14,0.66,7.56
+2026-07-11,2026-07-11,Prospecting - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,2797,3730,23.47,46.93,100.4,2.14,42,1.13,1.12,12.58
+2026-07-11,2026-07-11,Prospecting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,4938,6585,25.42,76.26,149.67,1.96,62,0.94,1.23,11.58
+2026-07-12,2026-07-12,Retargeting - Q3,Video,active,8,actions:offsite_conversion.fb_pixel_purchase,4332,5777,9.3,74.37,359.22,4.83,87,1.51,0.85,12.87
+2026-07-12,2026-07-12,Retargeting - Q3,Carousel,active,8,actions:offsite_conversion.fb_pixel_purchase,8043,10724,15.33,122.66,338.38,2.76,191,1.78,0.64,11.44
+2026-07-12,2026-07-12,Retargeting - Q3,Static image,active,12,actions:offsite_conversion.fb_pixel_purchase,13492,17990,15.72,188.69,523.37,2.77,188,1.05,1.0,10.49
+2026-07-12,2026-07-12,Lookalike - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,2339,3119,12.02,36.07,122.77,3.4,41,1.31,0.88,11.57
+2026-07-12,2026-07-12,Lookalike - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,4566,6089,19.73,78.92,185.65,2.35,80,1.31,0.99,12.96
+2026-07-12,2026-07-12,Lookalike - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,8932,11910,25.3,126.5,227.95,1.8,100,0.84,1.26,10.62
+2026-07-12,2026-07-12,Prospecting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,4225,5634,12.98,51.91,163.57,3.15,71,1.26,0.73,9.21
+2026-07-12,2026-07-12,Prospecting - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,4988,6651,37.79,75.58,108.65,1.44,93,1.4,0.81,11.36
+2026-07-12,2026-07-12,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,2382,3176,17.71,35.41,77.61,2.19,41,1.29,0.86,11.15
+2026-07-13,2026-07-13,Retargeting - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,2148,2864,8.61,43.03,235.02,5.46,46,1.61,0.94,15.02
+2026-07-13,2026-07-13,Retargeting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,6589,8786,17.23,86.17,246.44,2.86,132,1.5,0.65,9.81
+2026-07-13,2026-07-13,Retargeting - Q3,Static image,active,7,actions:offsite_conversion.fb_pixel_purchase,3006,4009,7.99,55.94,310.97,5.56,51,1.27,1.1,13.95
+2026-07-13,2026-07-13,Lookalike - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,11133,14845,30.66,153.3,222.01,1.45,175,1.18,0.88,10.33
+2026-07-13,2026-07-13,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,5209,6946,26.44,79.31,140.79,1.78,66,0.95,1.2,11.42
+2026-07-13,2026-07-13,Lookalike - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,2441,3255,23.48,46.96,95.45,2.03,53,1.63,0.89,14.43
+2026-07-13,2026-07-13,Prospecting - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,2295,3061,19.26,38.52,82.99,2.15,36,1.18,1.07,12.58
+2026-07-13,2026-07-13,Prospecting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,7387,9850,24.74,123.69,244.57,1.98,109,1.11,1.13,12.56
+2026-07-13,2026-07-13,Prospecting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,5658,7545,20.39,81.56,159.45,1.96,81,1.07,1.01,10.81
+2026-07-14,2026-07-14,Retargeting - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,1857,2477,5.16,25.78,214.86,8.34,31,1.25,0.83,10.41
+2026-07-14,2026-07-14,Retargeting - Q3,Carousel,active,7,actions:offsite_conversion.fb_pixel_purchase,5188,6918,13.78,96.47,306.69,3.18,77,1.11,1.25,13.95
+2026-07-14,2026-07-14,Retargeting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,3555,4740,14.16,70.79,213.18,3.01,53,1.12,1.34,14.93
+2026-07-14,2026-07-14,Lookalike - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,6888,9184,21.97,109.85,242.57,2.21,72,0.78,1.53,11.96
+2026-07-14,2026-07-14,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,3711,4948,23.79,71.37,156.62,2.19,42,0.85,1.7,14.42
+2026-07-14,2026-07-14,Lookalike - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,6747,8996,25.08,100.34,162.96,1.62,99,1.1,1.01,11.15
+2026-07-14,2026-07-14,Prospecting - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,5619,7492,22.54,112.71,212.88,1.89,88,1.17,1.28,15.04
+2026-07-14,2026-07-14,Prospecting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,3900,5201,22.26,66.79,144.64,2.17,57,1.1,1.17,12.84
+2026-07-14,2026-07-14,Prospecting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,8991,11988,25.68,128.38,245.56,1.91,177,1.48,0.73,10.71
+2026-07-15,2026-07-15,Retargeting - Q3,Video,active,11,actions:offsite_conversion.fb_pixel_purchase,7322,9763,9.34,102.7,493.41,4.8,127,1.3,0.81,10.52
+2026-07-15,2026-07-15,Retargeting - Q3,Carousel,active,7,actions:offsite_conversion.fb_pixel_purchase,7424,9899,11.83,82.82,309.98,3.74,119,1.2,0.7,8.37
+2026-07-15,2026-07-15,Retargeting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,4367,5823,14.05,70.23,223.19,3.18,73,1.25,0.96,12.06
+2026-07-15,2026-07-15,Lookalike - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,2805,3740,21.47,42.94,85.01,1.98,32,0.86,1.34,11.48
+2026-07-15,2026-07-15,Lookalike - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,6852,9137,18.45,92.23,202.66,2.2,153,1.67,0.6,10.09
+2026-07-15,2026-07-15,Lookalike - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,5131,6842,24.48,97.93,168.21,1.72,70,1.02,1.4,14.31
+2026-07-15,2026-07-15,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,5169,6892,27.26,81.78,116.51,1.42,82,1.19,1.0,11.87
+2026-07-15,2026-07-15,Prospecting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,7236,9649,28.51,114.03,181.97,1.6,99,1.03,1.15,11.82
+2026-07-15,2026-07-15,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,3945,5261,30.99,61.98,76.18,1.23,86,1.63,0.72,11.78
+2026-07-16,2026-07-16,Retargeting - Q3,Video,active,9,actions:offsite_conversion.fb_pixel_purchase,4719,6292,9.72,87.49,400.28,4.58,100,1.59,0.87,13.9
+2026-07-16,2026-07-16,Retargeting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,3332,4443,10.49,52.47,245.49,4.68,44,0.99,1.19,11.81
+2026-07-16,2026-07-16,Retargeting - Q3,Static image,active,9,actions:offsite_conversion.fb_pixel_purchase,9035,12047,15.64,140.75,419.93,2.98,158,1.31,0.89,11.68
+2026-07-16,2026-07-16,Lookalike - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,5298,7065,19.76,79.06,190.83,2.41,78,1.1,1.01,11.19
+2026-07-16,2026-07-16,Lookalike - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,4144,5526,20.73,82.93,158.34,1.91,57,1.03,1.45,15.01
+2026-07-16,2026-07-16,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,4548,6064,20.31,60.93,128.94,2.12,51,0.84,1.19,10.05
+2026-07-16,2026-07-16,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,4587,6116,28.62,85.86,117.74,1.37,66,1.08,1.3,14.04
+2026-07-16,2026-07-16,Prospecting - Q3,Carousel,active,1,actions:offsite_conversion.fb_pixel_purchase,1481,1975,23.17,23.17,37.5,1.62,24,1.22,0.97,11.73
+2026-07-16,2026-07-16,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,6488,8651,37.57,75.15,107.89,1.44,100,1.16,0.75,8.69
+2026-07-17,2026-07-17,Retargeting - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,3411,4549,7.11,49.79,331.55,6.66,50,1.1,1.0,10.95
+2026-07-17,2026-07-17,Retargeting - Q3,Carousel,active,11,actions:offsite_conversion.fb_pixel_purchase,10610,14147,14.01,154.16,511.06,3.32,177,1.25,0.87,10.9
+2026-07-17,2026-07-17,Retargeting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,2908,3878,9.09,45.44,205.78,4.53,38,0.98,1.2,11.72
+2026-07-17,2026-07-17,Lookalike - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,3108,4145,13.15,52.58,179.83,3.42,50,1.21,1.05,12.69
+2026-07-17,2026-07-17,Lookalike - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,5699,7599,22.93,114.67,240.62,2.1,103,1.36,1.11,15.09
+2026-07-17,2026-07-17,Lookalike - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,10676,14235,22.34,134.04,287.28,2.14,183,1.29,0.73,9.42
+2026-07-17,2026-07-17,Prospecting - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,7338,9785,17.52,122.66,334.97,2.73,166,1.7,0.74,12.54
+2026-07-17,2026-07-17,Prospecting - Q3,Carousel,active,8,actions:offsite_conversion.fb_pixel_purchase,17106,22808,25.96,207.7,367.63,1.77,324,1.42,0.64,9.11
+2026-07-17,2026-07-17,Prospecting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,3234,4313,16.43,49.29,113.51,2.3,56,1.3,0.88,11.43
+2026-07-18,2026-07-18,Retargeting - Q3,Video,active,11,actions:offsite_conversion.fb_pixel_purchase,5913,7885,7.92,87.1,486.57,5.59,82,1.04,1.06,11.05
+2026-07-18,2026-07-18,Retargeting - Q3,Carousel,active,9,actions:offsite_conversion.fb_pixel_purchase,5857,7810,11.61,104.5,419.89,4.02,85,1.09,1.23,13.38
+2026-07-18,2026-07-18,Retargeting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,4267,5690,16.2,64.8,199.35,3.08,83,1.46,0.78,11.39
+2026-07-18,2026-07-18,Lookalike - Q3,Video,active,13,actions:offsite_conversion.fb_pixel_purchase,16503,22004,17.42,226.52,606.79,2.68,331,1.5,0.68,10.29
+2026-07-18,2026-07-18,Lookalike - Q3,Carousel,active,7,actions:offsite_conversion.fb_pixel_purchase,11563,15418,23.82,166.74,293.46,1.76,197,1.28,0.85,10.81
+2026-07-18,2026-07-18,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,4316,5755,24.84,74.51,137.87,1.85,65,1.13,1.15,12.95
+2026-07-18,2026-07-18,Prospecting - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,2526,3369,20.28,40.56,111.64,2.75,41,1.22,0.99,12.04
+2026-07-18,2026-07-18,Prospecting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,5511,7349,24.1,96.38,196.61,2.04,86,1.17,1.12,13.11
+2026-07-18,2026-07-18,Prospecting - Q3,Static image,active,1,actions:offsite_conversion.fb_pixel_purchase,1542,2057,33.03,33.03,42.11,1.27,33,1.6,1.0,16.06
+2026-07-19,2026-07-19,Retargeting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,2285,3047,7.32,29.3,170.42,5.82,33,1.08,0.89,9.62
+2026-07-19,2026-07-19,Retargeting - Q3,Carousel,active,19,actions:offsite_conversion.fb_pixel_purchase,14120,18827,10.32,196.06,868.65,4.43,363,1.93,0.54,10.41
+2026-07-19,2026-07-19,Retargeting - Q3,Static image,active,7,actions:offsite_conversion.fb_pixel_purchase,7617,10157,16.1,112.68,302.89,2.69,111,1.09,1.02,11.09
+2026-07-19,2026-07-19,Lookalike - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,3462,4616,19.57,39.14,90.94,2.32,49,1.06,0.8,8.48
+2026-07-19,2026-07-19,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,5058,6745,26.4,79.2,152.95,1.93,77,1.14,1.03,11.74
+2026-07-19,2026-07-19,Lookalike - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,3249,4332,32.08,64.16,105.36,1.64,44,1.02,1.46,14.81
+2026-07-19,2026-07-19,Prospecting - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,6936,9248,13.51,94.58,300.65,3.18,160,1.73,0.59,10.23
+2026-07-19,2026-07-19,Prospecting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,5406,7208,26.32,105.29,179.91,1.71,86,1.19,1.22,14.61
+2026-07-19,2026-07-19,Prospecting - Q3,Static image,active,1,actions:offsite_conversion.fb_pixel_purchase,1984,2646,24.82,24.82,49.34,1.99,34,1.28,0.73,9.38
+2026-07-20,2026-07-20,Retargeting - Q3,Video,active,12,actions:offsite_conversion.fb_pixel_purchase,7664,10219,12.53,150.32,533.46,3.55,111,1.09,1.35,14.71
+2026-07-20,2026-07-20,Retargeting - Q3,Carousel,active,7,actions:offsite_conversion.fb_pixel_purchase,5484,7313,9.29,65.05,317.38,4.88,76,1.04,0.86,8.89
+2026-07-20,2026-07-20,Retargeting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,3955,5274,13.29,66.47,224.13,3.37,49,0.93,1.36,12.6
+2026-07-20,2026-07-20,Lookalike - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,5670,7560,17.06,85.3,236.33,2.77,71,0.94,1.2,11.28
+2026-07-20,2026-07-20,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,5481,7309,25.4,76.19,120.02,1.58,71,0.97,1.07,10.42
+2026-07-20,2026-07-20,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,4012,5350,23.27,69.8,131.72,1.89,52,0.97,1.34,13.05
+2026-07-20,2026-07-20,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,2004,2672,10.24,30.73,114.55,3.73,34,1.27,0.9,11.5
+2026-07-20,2026-07-20,Prospecting - Q3,Carousel,active,8,actions:offsite_conversion.fb_pixel_purchase,17589,23452,32.24,257.89,368.49,1.43,284,1.21,0.91,11.0
+2026-07-20,2026-07-20,Prospecting - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,10286,13715,26.05,156.28,253.17,1.62,157,1.14,1.0,11.39
+2026-07-21,2026-07-21,Retargeting - Q3,Video,active,11,actions:offsite_conversion.fb_pixel_purchase,4364,5819,8.63,94.92,504.33,5.31,68,1.17,1.4,16.31
+2026-07-21,2026-07-21,Retargeting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,3020,4027,12.94,64.7,234.36,3.62,56,1.39,1.16,16.07
+2026-07-21,2026-07-21,Retargeting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,2978,3971,12.79,51.15,179.17,3.5,34,0.86,1.5,12.88
+2026-07-21,2026-07-21,Lookalike - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,3474,4632,21.24,63.72,120.64,1.89,52,1.12,1.23,13.76
+2026-07-21,2026-07-21,Lookalike - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,4998,6665,20.31,81.25,181.2,2.23,123,1.85,0.66,12.19
+2026-07-21,2026-07-21,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,5930,7907,34.5,103.51,154.87,1.5,83,1.05,1.25,13.09
+2026-07-21,2026-07-21,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,4082,5443,24.63,73.9,145.0,1.96,91,1.67,0.81,13.58
+2026-07-21,2026-07-21,Prospecting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,5048,6731,27.82,83.47,142.66,1.71,77,1.14,1.08,12.4
+2026-07-21,2026-07-21,Prospecting - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,13031,17375,29.22,175.29,276.4,1.58,112,0.64,1.57,10.09
+2026-07-22,2026-07-22,Retargeting - Q3,Video,active,11,actions:offsite_conversion.fb_pixel_purchase,8237,10983,8.87,97.53,505.02,5.18,133,1.21,0.73,8.88
+2026-07-22,2026-07-22,Retargeting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,1821,2428,7.93,31.72,158.37,4.99,20,0.82,1.59,13.06
+2026-07-22,2026-07-22,Retargeting - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,4366,5822,9.67,58.03,256.34,4.42,81,1.39,0.72,9.97
+2026-07-22,2026-07-22,Lookalike - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,2416,3222,9.17,45.84,221.79,4.84,38,1.18,1.21,14.23
+2026-07-22,2026-07-22,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,2477,3303,12.29,36.87,124.05,3.36,47,1.42,0.78,11.16
+2026-07-22,2026-07-22,Lookalike - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,5538,7384,21.46,85.83,168.09,1.96,61,0.83,1.41,11.62
+2026-07-22,2026-07-22,Prospecting - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,8368,11158,20.17,141.19,330.05,2.34,134,1.2,1.05,12.65
+2026-07-22,2026-07-22,Prospecting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,6469,8626,19.29,96.43,234.8,2.43,105,1.22,0.92,11.18
+2026-07-22,2026-07-22,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,3557,4743,30.93,61.85,80.94,1.31,58,1.22,1.07,13.04
+2026-07-23,2026-07-23,Retargeting - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,5015,6687,10.18,71.29,323.43,4.54,88,1.32,0.81,10.66
+2026-07-23,2026-07-23,Retargeting - Q3,Carousel,active,9,actions:offsite_conversion.fb_pixel_purchase,6170,8227,10.6,95.36,388.02,4.07,99,1.2,0.96,11.59
+2026-07-23,2026-07-23,Retargeting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,8064,10753,21.24,106.2,238.71,2.25,100,0.93,1.06,9.88
+2026-07-23,2026-07-23,Lookalike - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,9666,12888,18.58,130.05,310.23,2.39,157,1.22,0.83,10.09
+2026-07-23,2026-07-23,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,3162,4217,16.29,48.87,148.34,3.04,52,1.23,0.94,11.59
+2026-07-23,2026-07-23,Lookalike - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,6118,8158,17.19,85.95,208.89,2.43,103,1.26,0.83,10.54
+2026-07-23,2026-07-23,Prospecting - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,2242,2990,17.53,35.05,83.39,2.38,51,1.71,0.69,11.72
+2026-07-23,2026-07-23,Prospecting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,7665,10220,25.43,101.7,176.14,1.73,121,1.18,0.84,9.95
+2026-07-23,2026-07-23,Prospecting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,4081,5442,27.04,81.11,140.48,1.73,79,1.45,1.03,14.9
+2026-07-24,2026-07-24,Retargeting - Q3,Video,active,9,actions:offsite_conversion.fb_pixel_purchase,5529,7372,11.57,104.15,408.63,3.92,93,1.26,1.12,14.13
+2026-07-24,2026-07-24,Retargeting - Q3,Carousel,active,11,actions:offsite_conversion.fb_pixel_purchase,9568,12758,16.19,178.06,494.3,2.78,168,1.32,1.06,13.96
+2026-07-24,2026-07-24,Retargeting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,2020,2694,17.14,34.27,87.69,2.56,28,1.04,1.22,12.72
+2026-07-24,2026-07-24,Lookalike - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,4693,6258,17.71,70.85,170.79,2.41,72,1.15,0.98,11.32
+2026-07-24,2026-07-24,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,4114,5486,19.79,59.38,127.85,2.15,80,1.46,0.74,10.82
+2026-07-24,2026-07-24,Lookalike - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,5219,6959,22.63,135.78,283.84,2.09,69,0.99,1.97,19.51
+2026-07-24,2026-07-24,Prospecting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,3436,4582,17.37,69.48,163.09,2.35,73,1.59,0.95,15.16
+2026-07-24,2026-07-24,Prospecting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,6309,8413,32.55,97.64,153.59,1.57,95,1.13,1.03,11.61
+2026-07-24,2026-07-24,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,3206,4275,27.22,54.43,109.62,2.01,39,0.91,1.4,12.73
+2026-07-25,2026-07-25,Retargeting - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,3127,4170,9.72,58.31,266.04,4.56,65,1.56,0.9,13.98
+2026-07-25,2026-07-25,Retargeting - Q3,Carousel,active,6,actions:offsite_conversion.fb_pixel_purchase,3277,4370,7.57,45.44,268.16,5.9,43,0.98,1.06,10.4
+2026-07-25,2026-07-25,Retargeting - Q3,Static image,active,8,actions:offsite_conversion.fb_pixel_purchase,5451,7268,11.11,88.92,371.84,4.18,69,0.95,1.29,12.23
+2026-07-25,2026-07-25,Lookalike - Q3,Video,active,8,actions:offsite_conversion.fb_pixel_purchase,4444,5926,11.01,88.09,338.45,3.84,80,1.35,1.1,14.86
+2026-07-25,2026-07-25,Lookalike - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,4961,6615,20.84,83.35,179.79,2.16,75,1.13,1.11,12.6
+2026-07-25,2026-07-25,Lookalike - Q3,Static image,active,7,actions:offsite_conversion.fb_pixel_purchase,7981,10642,20.98,146.83,296.71,2.02,176,1.65,0.83,13.8
+2026-07-25,2026-07-25,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,2640,3521,13.56,40.68,116.69,2.87,54,1.53,0.75,11.55
+2026-07-25,2026-07-25,Prospecting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,6360,8480,20.22,101.08,221.28,2.19,125,1.47,0.81,11.92
+2026-07-25,2026-07-25,Prospecting - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,5719,7626,16.75,100.5,249.23,2.48,117,1.53,0.86,13.18
+2026-07-26,2026-07-26,Retargeting - Q3,Video,active,10,actions:offsite_conversion.fb_pixel_purchase,6234,8312,10.74,107.43,460.76,4.29,110,1.32,0.98,12.92
+2026-07-26,2026-07-26,Retargeting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,2601,3469,12.34,37.01,122.07,3.3,30,0.86,1.23,10.67
+2026-07-26,2026-07-26,Retargeting - Q3,Static image,active,11,actions:offsite_conversion.fb_pixel_purchase,12042,16057,16.69,183.57,497.36,2.71,198,1.23,0.93,11.43
+2026-07-26,2026-07-26,Lookalike - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,6280,8374,17.5,105.0,247.95,2.36,99,1.18,1.06,12.54
+2026-07-26,2026-07-26,Lookalike - Q3,Carousel,active,8,actions:offsite_conversion.fb_pixel_purchase,11360,15147,18.56,148.46,367.19,2.47,198,1.31,0.75,9.8
+2026-07-26,2026-07-26,Lookalike - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,5198,6931,37.34,74.68,109.77,1.47,99,1.43,0.75,10.77
+2026-07-26,2026-07-26,Prospecting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,5124,6833,16.71,66.82,178.91,2.68,84,1.23,0.8,9.78
+2026-07-26,2026-07-26,Prospecting - Q3,Carousel,active,6,actions:offsite_conversion.fb_pixel_purchase,7269,9693,24.86,149.18,260.49,1.75,107,1.1,1.39,15.39
+2026-07-26,2026-07-26,Prospecting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,3698,4931,22.2,66.59,129.85,1.95,55,1.12,1.21,13.5
+2026-07-27,2026-07-27,Retargeting - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,3139,4186,9.83,49.15,236.36,4.81,61,1.46,0.81,11.74
+2026-07-27,2026-07-27,Retargeting - Q3,Carousel,active,10,actions:offsite_conversion.fb_pixel_purchase,8480,11307,12.94,129.37,451.75,3.49,140,1.24,0.92,11.44
+2026-07-27,2026-07-27,Retargeting - Q3,Static image,active,9,actions:offsite_conversion.fb_pixel_purchase,3866,5155,9.87,88.79,400.69,4.51,60,1.16,1.48,17.22
+2026-07-27,2026-07-27,Lookalike - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,5318,7091,14.16,99.13,314.02,3.17,92,1.3,1.08,13.98
+2026-07-27,2026-07-27,Lookalike - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,6366,8489,26.82,134.08,246.91,1.84,96,1.13,1.4,15.8
+2026-07-27,2026-07-27,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,2399,3199,14.37,43.12,112.78,2.62,55,1.72,0.78,13.48
+2026-07-27,2026-07-27,Prospecting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,5288,7051,22.56,90.22,164.81,1.83,69,0.98,1.31,12.8
+2026-07-27,2026-07-27,Prospecting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,6330,8440,20.68,103.41,246.22,2.38,123,1.46,0.84,12.25
+2026-07-27,2026-07-27,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,4440,5920,24.85,49.71,98.32,1.98,54,0.91,0.92,8.4
+2026-07-28,2026-07-28,Retargeting - Q3,Video,active,18,actions:offsite_conversion.fb_pixel_purchase,7839,10452,9.13,164.38,791.34,4.81,95,0.91,1.73,15.73
+2026-07-28,2026-07-28,Retargeting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,2892,3856,9.76,48.79,243.21,4.98,45,1.17,1.08,12.65
+2026-07-28,2026-07-28,Retargeting - Q3,Static image,active,9,actions:offsite_conversion.fb_pixel_purchase,8053,10738,13.68,123.15,391.15,3.18,122,1.14,1.01,11.47
+2026-07-28,2026-07-28,Lookalike - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,12585,16780,22.12,154.84,306.31,1.98,191,1.14,0.81,9.23
+2026-07-28,2026-07-28,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,3637,4850,17.93,53.79,147.89,2.75,39,0.8,1.38,11.09
+2026-07-28,2026-07-28,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,5256,7008,31.39,94.18,141.14,1.5,99,1.41,0.95,13.44
+2026-07-28,2026-07-28,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,3096,4128,17.29,51.87,133.42,2.57,73,1.77,0.71,12.56
+2026-07-28,2026-07-28,Prospecting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,4228,5638,26.33,79.0,116.36,1.47,57,1.01,1.39,14.01
+2026-07-28,2026-07-28,Prospecting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,6517,8690,29.75,89.24,147.36,1.65,109,1.25,0.82,10.27
+2026-07-29,2026-07-29,Retargeting - Q3,Video,active,9,actions:offsite_conversion.fb_pixel_purchase,5523,7364,9.91,89.19,408.68,4.58,94,1.28,0.95,12.11
+2026-07-29,2026-07-29,Retargeting - Q3,Carousel,active,11,actions:offsite_conversion.fb_pixel_purchase,7428,9904,11.61,127.71,505.01,3.95,84,0.85,1.52,12.89
+2026-07-29,2026-07-29,Retargeting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,2310,3080,10.64,53.18,205.98,3.87,34,1.1,1.56,17.27
+2026-07-29,2026-07-29,Lookalike - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,5659,7546,21.22,106.08,235.63,2.22,130,1.72,0.82,14.06
+2026-07-29,2026-07-29,Lookalike - Q3,Carousel,active,7,actions:offsite_conversion.fb_pixel_purchase,13637,18183,25.33,177.3,319.54,1.8,286,1.57,0.62,9.75
+2026-07-29,2026-07-29,Lookalike - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,2433,3245,11.11,44.43,172.74,3.89,37,1.14,1.2,13.69
+2026-07-29,2026-07-29,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,2340,3121,15.08,45.23,112.76,2.49,37,1.19,1.22,14.49
+2026-07-29,2026-07-29,Prospecting - Q3,Carousel,active,6,actions:offsite_conversion.fb_pixel_purchase,9066,12089,24.95,149.69,255.28,1.71,199,1.65,0.75,12.38
+2026-07-29,2026-07-29,Prospecting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,3032,4043,16.79,50.36,112.86,2.24,51,1.26,0.99,12.46
+2026-07-30,2026-07-30,Retargeting - Q3,Video,active,8,actions:offsite_conversion.fb_pixel_purchase,5235,6981,10.47,83.8,372.65,4.45,72,1.03,1.16,12.0
+2026-07-30,2026-07-30,Retargeting - Q3,Carousel,active,6,actions:offsite_conversion.fb_pixel_purchase,3727,4970,10.03,60.18,257.47,4.28,47,0.95,1.28,12.11
+2026-07-30,2026-07-30,Retargeting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,3478,4638,13.93,55.73,175.36,3.15,58,1.25,0.96,12.02
+2026-07-30,2026-07-30,Lookalike - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,5437,7250,21.55,86.22,195.31,2.27,66,0.91,1.31,11.89
+2026-07-30,2026-07-30,Lookalike - Q3,Carousel,active,1,actions:offsite_conversion.fb_pixel_purchase,822,1096,16.76,16.76,50.23,3.0,10,0.91,1.68,15.3
+2026-07-30,2026-07-30,Lookalike - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,2206,2942,21.05,42.1,109.29,2.6,37,1.26,1.14,14.31
+2026-07-30,2026-07-30,Prospecting - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,3088,4118,31.15,62.3,111.45,1.79,54,1.31,1.15,15.13
+2026-07-30,2026-07-30,Prospecting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,8303,11071,20.11,100.53,206.52,2.05,141,1.27,0.71,9.08
+2026-07-30,2026-07-30,Prospecting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,6032,8043,31.56,94.67,149.42,1.58,90,1.12,1.05,11.77
+2026-07-31,2026-07-31,Retargeting - Q3,Video,active,8,actions:offsite_conversion.fb_pixel_purchase,2346,3128,6.19,49.49,352.82,7.13,39,1.25,1.27,15.82
+2026-07-31,2026-07-31,Retargeting - Q3,Carousel,active,8,actions:offsite_conversion.fb_pixel_purchase,5586,7449,12.88,103.02,370.94,3.6,86,1.15,1.2,13.83
+2026-07-31,2026-07-31,Retargeting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,3887,5183,15.63,62.53,176.89,2.83,57,1.1,1.1,12.06
+2026-07-31,2026-07-31,Lookalike - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,3166,4222,14.83,59.33,187.85,3.17,55,1.3,1.08,14.05
+2026-07-31,2026-07-31,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,3621,4828,19.11,57.32,146.77,2.56,60,1.24,0.96,11.87
+2026-07-31,2026-07-31,Lookalike - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,2567,3423,23.36,46.71,89.02,1.91,42,1.23,1.11,13.65
+2026-07-31,2026-07-31,Prospecting - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,6978,9305,17.21,120.44,297.84,2.47,113,1.21,1.07,12.94
+2026-07-31,2026-07-31,Prospecting - Q3,Carousel,active,1,actions:offsite_conversion.fb_pixel_purchase,1799,2399,32.82,32.82,46.08,1.4,25,1.04,1.31,13.68
+2026-07-31,2026-07-31,Prospecting - Q3,Static image,active,1,actions:offsite_conversion.fb_pixel_purchase,2295,3060,33.96,33.96,46.98,1.38,31,1.01,1.1,11.1
+2026-08-01,2026-08-01,Retargeting - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,2022,2697,5.27,31.61,261.28,8.27,30,1.11,1.05,11.72
+2026-08-01,2026-08-01,Retargeting - Q3,Carousel,active,7,actions:offsite_conversion.fb_pixel_purchase,9099,12133,16.44,115.1,335.86,2.92,106,0.87,1.09,9.49
+2026-08-01,2026-08-01,Retargeting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,2148,2865,12.89,38.67,144.35,3.73,45,1.57,0.86,13.5
+2026-08-01,2026-08-01,Lookalike - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,2117,2823,16.41,32.81,87.64,2.67,37,1.31,0.89,11.62
+2026-08-01,2026-08-01,Lookalike - Q3,Carousel,active,6,actions:offsite_conversion.fb_pixel_purchase,11824,15766,22.77,136.64,287.41,2.1,171,1.08,0.8,8.67
+2026-08-01,2026-08-01,Lookalike - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,5142,6857,21.67,86.67,200.94,2.32,77,1.12,1.13,12.64
+2026-08-01,2026-08-01,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,3199,4266,20.31,60.92,121.66,2.0,45,1.05,1.35,14.28
+2026-08-01,2026-08-01,Prospecting - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,1643,2191,16.78,33.55,78.3,2.33,39,1.78,0.86,15.31
+2026-08-01,2026-08-01,Prospecting - Q3,Static image,active,8,actions:offsite_conversion.fb_pixel_purchase,11964,15953,24.85,198.79,341.16,1.72,168,1.05,1.18,12.46
+2026-08-02,2026-08-02,Retargeting - Q3,Video,active,13,actions:offsite_conversion.fb_pixel_purchase,10323,13765,11.76,152.92,597.82,3.91,141,1.02,1.08,11.11
+2026-08-02,2026-08-02,Retargeting - Q3,Carousel,active,9,actions:offsite_conversion.fb_pixel_purchase,8833,11778,15.56,140.05,387.63,2.77,99,0.84,1.41,11.89
+2026-08-02,2026-08-02,Retargeting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,3159,4213,10.89,54.47,214.43,3.94,45,1.07,1.21,12.93
+2026-08-02,2026-08-02,Lookalike - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,8965,11954,20.01,120.04,280.61,2.34,87,0.73,1.38,10.04
+2026-08-02,2026-08-02,Lookalike - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,5234,6979,21.26,106.28,241.72,2.27,64,0.92,1.66,15.23
+2026-08-02,2026-08-02,Lookalike - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,7097,9463,31.46,125.86,183.82,1.46,126,1.33,1.0,13.3
+2026-08-02,2026-08-02,Prospecting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,3531,4708,16.21,64.83,159.28,2.46,59,1.25,1.1,13.77
+2026-08-02,2026-08-02,Prospecting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,6282,8376,28.12,140.62,242.92,1.73,113,1.35,1.24,16.79
+2026-08-02,2026-08-02,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,6124,8166,40.11,80.22,110.29,1.37,68,0.83,1.18,9.82
+2026-08-03,2026-08-03,Retargeting - Q3,Video,active,15,actions:offsite_conversion.fb_pixel_purchase,17009,22679,14.46,216.87,670.85,3.09,266,1.17,0.82,9.56
+2026-08-03,2026-08-03,Retargeting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,2442,3256,9.37,37.49,161.11,4.3,43,1.32,0.87,11.51
+2026-08-03,2026-08-03,Retargeting - Q3,Static image,active,8,actions:offsite_conversion.fb_pixel_purchase,9264,12353,17.36,138.86,342.66,2.47,169,1.37,0.82,11.24
+2026-08-03,2026-08-03,Lookalike - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,3595,4794,22.31,66.92,147.88,2.21,66,1.38,1.01,13.96
+2026-08-03,2026-08-03,Lookalike - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,6103,8138,24.05,120.27,204.32,1.7,123,1.51,0.98,14.78
+2026-08-03,2026-08-03,Lookalike - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,1821,2429,16.58,33.16,80.67,2.43,20,0.82,1.66,13.65
+2026-08-03,2026-08-03,Prospecting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,6382,8510,20.77,83.06,169.93,2.05,158,1.86,0.53,9.76
+2026-08-03,2026-08-03,Prospecting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,5070,6761,17.5,70.0,159.72,2.28,72,1.06,0.97,10.35
+2026-08-03,2026-08-03,Prospecting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,2832,3777,16.09,48.27,121.17,2.51,44,1.16,1.1,12.78
+2026-08-04,2026-08-04,Retargeting - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,3746,4995,11.03,66.15,286.48,4.33,68,1.36,0.97,13.24
+2026-08-04,2026-08-04,Retargeting - Q3,Carousel,active,10,actions:offsite_conversion.fb_pixel_purchase,7780,10374,15.43,154.27,454.96,2.95,124,1.2,1.24,14.87
+2026-08-04,2026-08-04,Retargeting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,2559,3412,11.45,34.36,117.99,3.43,64,1.88,0.54,10.07
+2026-08-04,2026-08-04,Lookalike - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,6635,8847,23.82,95.3,191.21,2.01,67,0.76,1.42,10.77
+2026-08-04,2026-08-04,Lookalike - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,3673,4898,13.26,53.04,169.47,3.2,44,0.9,1.21,10.83
+2026-08-04,2026-08-04,Lookalike - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,1920,2561,15.61,31.21,88.26,2.83,27,1.05,1.16,12.19
+2026-08-04,2026-08-04,Prospecting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,4521,6029,24.3,97.21,178.52,1.84,84,1.39,1.16,16.12
+2026-08-04,2026-08-04,Prospecting - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,2763,3684,27.2,54.41,87.18,1.6,45,1.22,1.21,14.77
+2026-08-04,2026-08-04,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,2973,3964,24.97,49.93,102.3,2.05,58,1.46,0.86,12.6
+2026-08-05,2026-08-05,Retargeting - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,2900,3867,10.46,62.79,247.72,3.95,36,0.93,1.74,16.24
+2026-08-05,2026-08-05,Retargeting - Q3,Carousel,active,16,actions:offsite_conversion.fb_pixel_purchase,5915,7887,7.19,115.06,711.9,6.19,76,0.96,1.51,14.59
+2026-08-05,2026-08-05,Retargeting - Q3,Static image,active,7,actions:offsite_conversion.fb_pixel_purchase,5229,6972,13.33,93.34,327.77,3.51,84,1.2,1.11,13.39
+2026-08-05,2026-08-05,Lookalike - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,2282,3043,16.1,32.19,93.51,2.9,49,1.61,0.66,10.58
+2026-08-05,2026-08-05,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,4695,6260,23.6,70.81,149.79,2.12,92,1.47,0.77,11.31
+2026-08-05,2026-08-05,Lookalike - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,6624,8832,25.33,101.33,164.51,1.62,127,1.44,0.8,11.47
+2026-08-05,2026-08-05,Prospecting - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,3515,4687,26.28,52.56,93.83,1.79,59,1.26,0.89,11.21
+2026-08-05,2026-08-05,Prospecting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,7420,9894,26.36,131.78,219.93,1.67,107,1.08,1.23,13.32
+2026-08-05,2026-08-05,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,2522,3363,22.12,44.24,67.97,1.54,36,1.07,1.23,13.16
+2026-08-06,2026-08-06,Retargeting - Q3,Video,active,9,actions:offsite_conversion.fb_pixel_purchase,8804,11739,15.89,142.99,427.3,2.99,123,1.05,1.16,12.18
+2026-08-06,2026-08-06,Retargeting - Q3,Carousel,active,13,actions:offsite_conversion.fb_pixel_purchase,10297,13730,13.5,175.53,573.04,3.26,191,1.39,0.92,12.78
+2026-08-06,2026-08-06,Retargeting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,6295,8394,16.14,80.71,241.66,2.99,114,1.36,0.71,9.62
+2026-08-06,2026-08-06,Lookalike - Q3,Video,active,12,actions:offsite_conversion.fb_pixel_purchase,13969,18626,16.71,200.56,540.37,2.69,227,1.22,0.88,10.77
+2026-08-06,2026-08-06,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,2701,3602,14.35,43.06,122.2,2.84,48,1.33,0.9,11.95
+2026-08-06,2026-08-06,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,4147,5530,25.88,77.64,134.83,1.74,75,1.36,1.04,14.04
+2026-08-06,2026-08-06,Prospecting - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,10509,14012,26.36,158.18,279.63,1.77,219,1.56,0.72,11.29
+2026-08-06,2026-08-06,Prospecting - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,2599,3466,24.74,49.48,92.43,1.87,52,1.5,0.95,14.28
+2026-08-06,2026-08-06,Prospecting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,4374,5833,30.06,90.17,132.61,1.47,66,1.13,1.37,15.46
+2026-08-07,2026-08-07,Retargeting - Q3,Video,active,11,actions:offsite_conversion.fb_pixel_purchase,7862,10483,12.26,134.85,491.8,3.65,141,1.35,0.96,12.86
+2026-08-07,2026-08-07,Retargeting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,2708,3611,9.97,39.88,168.3,4.22,36,1.0,1.11,11.04
+2026-08-07,2026-08-07,Retargeting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,3045,4060,12.44,49.75,189.88,3.82,46,1.13,1.08,12.25
+2026-08-07,2026-08-07,Lookalike - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,4746,6328,17.54,87.68,231.91,2.64,66,1.04,1.33,13.86
+2026-08-07,2026-08-07,Lookalike - Q3,Carousel,active,6,actions:offsite_conversion.fb_pixel_purchase,7609,10146,16.68,100.09,260.83,2.61,102,1.01,0.98,9.87
+2026-08-07,2026-08-07,Lookalike - Q3,Static image,active,7,actions:offsite_conversion.fb_pixel_purchase,8814,11752,20.35,142.44,292.65,2.05,154,1.31,0.92,12.12
+2026-08-07,2026-08-07,Prospecting - Q3,Video,active,8,actions:offsite_conversion.fb_pixel_purchase,6554,8739,15.42,123.36,346.67,2.81,117,1.34,1.05,14.12
+2026-08-07,2026-08-07,Prospecting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,5363,7151,24.24,72.73,129.42,1.78,100,1.4,0.73,10.17
+2026-08-07,2026-08-07,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,2904,3872,22.57,45.14,79.15,1.75,34,0.88,1.33,11.66
+2026-08-08,2026-08-08,Retargeting - Q3,Video,active,11,actions:offsite_conversion.fb_pixel_purchase,8017,10690,11.44,125.83,487.07,3.87,136,1.27,0.93,11.77
+2026-08-08,2026-08-08,Retargeting - Q3,Carousel,active,14,actions:offsite_conversion.fb_pixel_purchase,12412,16550,15.03,210.43,635.83,3.02,278,1.68,0.76,12.71
+2026-08-08,2026-08-08,Retargeting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,3028,4038,14.96,59.83,189.13,3.16,59,1.46,1.01,14.82
+2026-08-08,2026-08-08,Lookalike - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,5816,7755,15.2,91.22,251.83,2.76,90,1.16,1.01,11.76
+2026-08-08,2026-08-08,Lookalike - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,3404,4539,25.66,51.32,104.99,2.05,55,1.21,0.93,11.31
+2026-08-08,2026-08-08,Lookalike - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,11073,14765,31.88,191.3,274.64,1.44,143,0.97,1.34,12.96
+2026-08-08,2026-08-08,Prospecting - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,11633,15511,33.34,166.71,242.74,1.46,246,1.59,0.68,10.75
+2026-08-08,2026-08-08,Prospecting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,3312,4417,24.33,72.98,156.27,2.14,48,1.09,1.52,16.52
+2026-08-08,2026-08-08,Prospecting - Q3,Static image,active,1,actions:offsite_conversion.fb_pixel_purchase,1992,2656,31.97,31.97,65.79,2.06,27,1.02,1.18,12.04
+2026-08-09,2026-08-09,Retargeting - Q3,Video,active,12,actions:offsite_conversion.fb_pixel_purchase,7588,10118,10.98,131.75,550.84,4.18,109,1.08,1.21,13.02
+2026-08-09,2026-08-09,Retargeting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,3021,4028,11.81,35.44,146.51,4.13,41,1.02,0.86,8.8
+2026-08-09,2026-08-09,Retargeting - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,6952,9270,16.52,99.13,282.29,2.85,120,1.29,0.83,10.69
+2026-08-09,2026-08-09,Lookalike - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,4008,5345,23.16,69.48,129.83,1.87,80,1.5,0.87,13.0
+2026-08-09,2026-08-09,Lookalike - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,4005,5341,17.27,69.09,176.2,2.55,44,0.82,1.57,12.94
+2026-08-09,2026-08-09,Lookalike - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,5685,7580,24.87,99.49,201.73,2.03,84,1.11,1.18,13.13
+2026-08-09,2026-08-09,Prospecting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,6055,8074,23.1,92.39,171.99,1.86,92,1.14,1.0,11.44
+2026-08-09,2026-08-09,Prospecting - Q3,Carousel,active,1,actions:offsite_conversion.fb_pixel_purchase,1248,1665,21.91,21.91,50.3,2.3,16,0.96,1.37,13.16
+2026-08-09,2026-08-09,Prospecting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,6629,8839,32.76,98.27,141.9,1.44,131,1.48,0.75,11.12
+2026-08-10,2026-08-10,Retargeting - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,4770,6361,14.23,85.37,267.41,3.13,91,1.43,0.94,13.42
+2026-08-10,2026-08-10,Retargeting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,4218,5625,13.73,68.65,220.06,3.21,74,1.32,0.93,12.2
+2026-08-10,2026-08-10,Retargeting - Q3,Static image,active,7,actions:offsite_conversion.fb_pixel_purchase,5016,6688,13.0,90.99,334.07,3.67,75,1.12,1.21,13.61
+2026-08-10,2026-08-10,Lookalike - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,3147,4197,17.24,68.94,182.92,2.65,47,1.12,1.47,16.43
+2026-08-10,2026-08-10,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,2993,3991,12.71,38.14,127.44,3.34,66,1.65,0.58,9.56
+2026-08-10,2026-08-10,Lookalike - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,8828,11771,24.58,122.89,203.9,1.66,135,1.15,0.91,10.44
+2026-08-10,2026-08-10,Prospecting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,6304,8406,27.59,110.37,186.71,1.69,110,1.31,1.0,13.13
+2026-08-10,2026-08-10,Prospecting - Q3,Carousel,active,7,actions:offsite_conversion.fb_pixel_purchase,18071,24095,29.65,207.57,311.49,1.5,496,2.06,0.42,8.61
+2026-08-10,2026-08-10,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,2135,2847,19.73,39.46,75.0,1.9,33,1.16,1.2,13.86
+2026-08-11,2026-08-11,Retargeting - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,4263,5684,9.88,59.27,267.96,4.52,81,1.43,0.73,10.43
+2026-08-11,2026-08-11,Retargeting - Q3,Carousel,active,7,actions:offsite_conversion.fb_pixel_purchase,5793,7725,13.04,91.31,324.87,3.56,94,1.22,0.97,11.82
+2026-08-11,2026-08-11,Retargeting - Q3,Static image,active,8,actions:offsite_conversion.fb_pixel_purchase,7278,9704,13.54,108.34,338.84,3.13,89,0.92,1.22,11.16
+2026-08-11,2026-08-11,Lookalike - Q3,Video,active,9,actions:offsite_conversion.fb_pixel_purchase,7823,10431,13.57,122.1,410.46,3.36,94,0.9,1.3,11.71
+2026-08-11,2026-08-11,Lookalike - Q3,Carousel,active,7,actions:offsite_conversion.fb_pixel_purchase,6621,8829,23.63,165.42,293.73,1.78,101,1.14,1.64,18.74
+2026-08-11,2026-08-11,Lookalike - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,8271,11029,22.07,110.34,222.43,2.02,149,1.35,0.74,10.0
+2026-08-11,2026-08-11,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,4491,5989,28.32,84.97,122.6,1.44,74,1.24,1.15,14.19
+2026-08-11,2026-08-11,Prospecting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,6538,8718,28.7,114.79,159.21,1.39,114,1.31,1.01,13.17
+2026-08-11,2026-08-11,Prospecting - Q3,Static image,active,1,actions:offsite_conversion.fb_pixel_purchase,1693,2258,28.1,28.1,39.14,1.39,28,1.24,1.0,12.44
+2026-08-12,2026-08-12,Retargeting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,3831,5108,15.3,61.21,177.11,2.89,47,0.92,1.3,11.98
+2026-08-12,2026-08-12,Retargeting - Q3,Carousel,active,8,actions:offsite_conversion.fb_pixel_purchase,7356,9809,14.18,113.4,378.8,3.34,133,1.36,0.85,11.56
+2026-08-12,2026-08-12,Retargeting - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,4475,5967,9.94,59.66,247.54,4.15,77,1.29,0.77,10.0
+2026-08-12,2026-08-12,Lookalike - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,11712,15617,23.41,163.88,324.99,1.98,197,1.26,0.83,10.49
+2026-08-12,2026-08-12,Lookalike - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,2678,3571,23.22,46.44,111.79,2.41,38,1.06,1.22,13.01
+2026-08-12,2026-08-12,Lookalike - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,4959,6612,16.67,83.33,203.3,2.44,81,1.23,1.03,12.6
+2026-08-12,2026-08-12,Prospecting - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,2646,3529,17.87,35.74,92.63,2.59,49,1.39,0.73,10.13
+2026-08-12,2026-08-12,Prospecting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,5557,7410,25.74,102.95,161.17,1.57,87,1.17,1.18,13.89
+2026-08-12,2026-08-12,Prospecting - Q3,Static image,active,1,actions:offsite_conversion.fb_pixel_purchase,2752,3670,38.36,38.36,57.82,1.51,36,0.98,1.07,10.45
+2026-08-13,2026-08-13,Retargeting - Q3,Video,active,13,actions:offsite_conversion.fb_pixel_purchase,14061,18748,16.26,211.42,566.59,2.68,177,0.94,1.19,11.28
+2026-08-13,2026-08-13,Retargeting - Q3,Carousel,active,6,actions:offsite_conversion.fb_pixel_purchase,5487,7317,14.57,87.43,255.48,2.92,84,1.15,1.04,11.95
+2026-08-13,2026-08-13,Retargeting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,4853,6471,12.43,62.17,240.43,3.87,68,1.05,0.91,9.61
+2026-08-13,2026-08-13,Lookalike - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,7994,10659,18.39,128.71,308.42,2.4,197,1.85,0.65,12.07
+2026-08-13,2026-08-13,Lookalike - Q3,Carousel,active,1,actions:offsite_conversion.fb_pixel_purchase,1161,1549,24.37,24.37,59.23,2.43,17,1.1,1.43,15.73
+2026-08-13,2026-08-13,Lookalike - Q3,Static image,active,7,actions:offsite_conversion.fb_pixel_purchase,4608,6145,10.02,70.17,305.5,4.35,104,1.69,0.67,11.42
+2026-08-13,2026-08-13,Prospecting - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,10803,14405,26.88,161.26,277.42,1.72,240,1.67,0.67,11.2
+2026-08-13,2026-08-13,Prospecting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,5873,7831,21.84,87.36,163.48,1.87,69,0.88,1.27,11.16
+2026-08-13,2026-08-13,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,3454,4606,25.53,51.06,99.19,1.94,45,0.98,1.13,11.09
+2026-08-14,2026-08-14,Retargeting - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,4064,5419,11.11,66.64,291.33,4.37,74,1.37,0.9,12.3
+2026-08-14,2026-08-14,Retargeting - Q3,Carousel,active,7,actions:offsite_conversion.fb_pixel_purchase,4255,5674,12.03,84.19,314.7,3.74,55,0.97,1.53,14.84
+2026-08-14,2026-08-14,Retargeting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,6144,8192,18.93,94.64,221.59,2.34,85,1.04,1.11,11.55
+2026-08-14,2026-08-14,Lookalike - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,2874,3833,12.75,50.98,164.3,3.22,38,0.99,1.34,13.3
+2026-08-14,2026-08-14,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,5150,6867,18.3,54.89,131.17,2.39,53,0.77,1.04,7.99
+2026-08-14,2026-08-14,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,5632,7510,26.14,78.43,149.45,1.91,83,1.11,0.94,10.44
+2026-08-14,2026-08-14,Prospecting - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,1089,1452,10.28,20.56,75.69,3.68,17,1.17,1.21,14.16
+2026-08-14,2026-08-14,Prospecting - Q3,Carousel,active,1,actions:offsite_conversion.fb_pixel_purchase,2168,2891,37.48,37.48,64.02,1.71,40,1.38,0.94,12.97
+2026-08-14,2026-08-14,Prospecting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,8408,11211,31.32,125.26,168.58,1.35,124,1.11,1.01,11.17
+2026-08-15,2026-08-15,Retargeting - Q3,Video,active,8,actions:offsite_conversion.fb_pixel_purchase,5735,7647,10.5,83.97,369.51,4.4,80,1.05,1.05,10.98
+2026-08-15,2026-08-15,Retargeting - Q3,Carousel,active,6,actions:offsite_conversion.fb_pixel_purchase,4633,6178,12.24,73.43,284.3,3.87,62,1.0,1.18,11.88
+2026-08-15,2026-08-15,Retargeting - Q3,Static image,active,11,actions:offsite_conversion.fb_pixel_purchase,14080,18774,18.37,202.05,507.45,2.51,233,1.24,0.87,10.76
+2026-08-15,2026-08-15,Lookalike - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,12981,17309,30.73,153.64,225.71,1.47,197,1.14,0.78,8.88
+2026-08-15,2026-08-15,Lookalike - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,3501,4668,20.1,40.19,103.43,2.57,61,1.31,0.66,8.61
+2026-08-15,2026-08-15,Lookalike - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,3050,4067,20.09,40.18,83.56,2.08,36,0.89,1.12,9.88
+2026-08-15,2026-08-15,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,6130,8174,23.78,71.33,148.14,2.08,92,1.13,0.78,8.73
+2026-08-15,2026-08-15,Prospecting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,8905,11874,32.27,161.34,223.14,1.38,172,1.45,0.94,13.59
+2026-08-15,2026-08-15,Prospecting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,7567,10090,36.86,110.57,121.68,1.1,136,1.35,0.81,10.96
+2026-08-16,2026-08-16,Retargeting - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,3642,4856,9.38,56.25,271.31,4.82,52,1.07,1.08,11.58
+2026-08-16,2026-08-16,Retargeting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,3412,4550,14.28,57.13,194.71,3.41,41,0.9,1.39,12.56
+2026-08-16,2026-08-16,Retargeting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,4830,6441,19.2,76.81,190.41,2.48,75,1.16,1.02,11.92
+2026-08-16,2026-08-16,Lookalike - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,3704,4939,14.88,44.64,153.34,3.44,76,1.54,0.59,9.04
+2026-08-16,2026-08-16,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,2393,3191,12.42,37.26,122.06,3.28,37,1.16,1.01,11.68
+2026-08-16,2026-08-16,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,4339,5786,18.92,56.75,120.48,2.12,76,1.31,0.75,9.81
+2026-08-16,2026-08-16,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,3661,4882,20.88,62.65,123.83,1.98,65,1.33,0.96,12.83
+2026-08-16,2026-08-16,Prospecting - Q3,Carousel,active,6,actions:offsite_conversion.fb_pixel_purchase,13521,18029,36.25,217.52,262.62,1.21,199,1.1,1.09,12.07
+2026-08-16,2026-08-16,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,3513,4685,26.03,52.06,101.53,1.95,42,0.9,1.24,11.11
+2026-08-17,2026-08-17,Retargeting - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,2907,3877,7.44,44.62,273.28,6.12,51,1.32,0.87,11.51
+2026-08-17,2026-08-17,Retargeting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,3975,5301,11.95,59.73,213.64,3.58,57,1.08,1.05,11.27
+2026-08-17,2026-08-17,Retargeting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,3048,4065,10.72,42.87,160.63,3.75,39,0.96,1.1,10.55
+2026-08-17,2026-08-17,Lookalike - Q3,Video,active,8,actions:offsite_conversion.fb_pixel_purchase,7639,10186,17.46,139.68,370.45,2.65,121,1.19,1.15,13.71
+2026-08-17,2026-08-17,Lookalike - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,5268,7024,19.18,76.74,191.52,2.5,64,0.91,1.2,10.93
+2026-08-17,2026-08-17,Lookalike - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,2382,3176,18.83,37.67,106.57,2.83,41,1.29,0.92,11.86
+2026-08-17,2026-08-17,Prospecting - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,4894,6526,15.7,94.17,265.42,2.82,96,1.47,0.98,14.43
+2026-08-17,2026-08-17,Prospecting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,3814,5086,16.76,50.27,115.92,2.31,46,0.9,1.09,9.88
+2026-08-17,2026-08-17,Prospecting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,5822,7763,32.59,97.77,147.04,1.5,93,1.2,1.05,12.59
+2026-08-18,2026-08-18,Retargeting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,3036,4049,11.07,44.3,177.16,4.0,57,1.41,0.78,10.94
+2026-08-18,2026-08-18,Retargeting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,5054,6739,14.41,57.65,167.94,2.91,99,1.47,0.58,8.55
+2026-08-18,2026-08-18,Retargeting - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,5445,7260,15.91,95.48,248.65,2.6,90,1.24,1.06,13.15
+2026-08-18,2026-08-18,Lookalike - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,2955,3941,11.65,46.59,183.82,3.95,50,1.27,0.93,11.82
+2026-08-18,2026-08-18,Lookalike - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,2483,3311,22.44,44.89,91.95,2.05,41,1.24,1.09,13.56
+2026-08-18,2026-08-18,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,4428,5905,22.66,67.98,131.64,1.94,73,1.24,0.93,11.51
+2026-08-18,2026-08-18,Prospecting - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,9399,12533,25.09,175.6,310.32,1.77,149,1.19,1.18,14.01
+2026-08-18,2026-08-18,Prospecting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,10873,14498,34.72,173.62,242.53,1.4,161,1.11,1.08,11.98
+2026-08-18,2026-08-18,Prospecting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,5394,7192,24.45,97.79,163.43,1.67,81,1.13,1.21,13.6
+2026-08-19,2026-08-19,Retargeting - Q3,Video,active,14,actions:offsite_conversion.fb_pixel_purchase,9317,12423,9.34,130.75,632.3,4.84,175,1.41,0.75,10.53
+2026-08-19,2026-08-19,Retargeting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,4677,6237,13.12,65.59,231.17,3.52,59,0.95,1.11,10.52
+2026-08-19,2026-08-19,Retargeting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,4476,5968,19.03,76.13,176.53,2.32,61,1.02,1.25,12.76
+2026-08-19,2026-08-19,Lookalike - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,2283,3045,13.65,40.94,135.37,3.31,33,1.08,1.24,13.45
+2026-08-19,2026-08-19,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,5241,6989,22.78,68.35,133.26,1.95,75,1.07,0.91,9.78
+2026-08-19,2026-08-19,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,5068,6758,29.13,87.39,131.85,1.51,75,1.11,1.17,12.93
+2026-08-19,2026-08-19,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,4228,5638,22.19,66.57,132.41,1.99,91,1.61,0.73,11.81
+2026-08-19,2026-08-19,Prospecting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,4295,5727,24.38,73.15,131.87,1.8,112,1.96,0.65,12.77
+2026-08-19,2026-08-19,Prospecting - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,12963,17285,31.31,187.88,292.34,1.56,179,1.04,1.05,10.87
+2026-08-20,2026-08-20,Retargeting - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,4581,6109,10.34,72.38,331.06,4.57,61,1.0,1.19,11.85
+2026-08-20,2026-08-20,Retargeting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,3360,4481,10.32,51.61,226.91,4.4,35,0.78,1.47,11.52
+2026-08-20,2026-08-20,Retargeting - Q3,Static image,active,8,actions:offsite_conversion.fb_pixel_purchase,4674,6233,10.33,82.65,348.75,4.22,77,1.24,1.07,13.26
+2026-08-20,2026-08-20,Lookalike - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,1893,2525,11.96,35.87,128.01,3.57,23,0.91,1.56,14.21
+2026-08-20,2026-08-20,Lookalike - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,3768,5025,13.26,66.29,239.35,3.61,46,0.92,1.44,13.19
+2026-08-20,2026-08-20,Lookalike - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,8010,10681,25.23,100.9,200.09,1.98,99,0.93,1.02,9.45
+2026-08-20,2026-08-20,Prospecting - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,2190,2920,16.65,33.3,80.24,2.41,37,1.27,0.9,11.4
+2026-08-20,2026-08-20,Prospecting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,7782,10376,35.31,141.22,171.2,1.21,120,1.16,1.18,13.61
+2026-08-20,2026-08-20,Prospecting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,7235,9647,24.75,123.73,206.04,1.67,94,0.97,1.32,12.83
+2026-08-21,2026-08-21,Retargeting - Q3,Video,active,13,actions:offsite_conversion.fb_pixel_purchase,11742,15657,9.74,126.64,598.87,4.73,180,1.15,0.7,8.09
+2026-08-21,2026-08-21,Retargeting - Q3,Carousel,active,10,actions:offsite_conversion.fb_pixel_purchase,10848,14465,18.89,188.88,456.91,2.42,151,1.04,1.25,13.06
+2026-08-21,2026-08-21,Retargeting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,3520,4694,15.32,61.29,180.24,2.94,55,1.17,1.11,13.06
+2026-08-21,2026-08-21,Lookalike - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,3795,5060,15.44,61.75,191.12,3.1,60,1.19,1.03,12.2
+2026-08-21,2026-08-21,Lookalike - Q3,Carousel,active,8,actions:offsite_conversion.fb_pixel_purchase,11085,14781,21.77,174.16,346.45,1.99,175,1.18,1.0,11.78
+2026-08-21,2026-08-21,Lookalike - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,4502,6003,20.35,81.41,180.31,2.21,89,1.48,0.91,13.56
+2026-08-21,2026-08-21,Prospecting - Q3,Video,active,9,actions:offsite_conversion.fb_pixel_purchase,10627,14170,20.4,183.59,419.48,2.28,123,0.87,1.49,12.96
+2026-08-21,2026-08-21,Prospecting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,4371,5828,20.74,62.21,122.76,1.97,67,1.15,0.93,10.67
+2026-08-21,2026-08-21,Prospecting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,3769,5026,22.28,66.85,154.53,2.31,73,1.45,0.92,13.3
+2026-08-22,2026-08-22,Retargeting - Q3,Video,active,9,actions:offsite_conversion.fb_pixel_purchase,8310,11080,14.24,128.2,386.95,3.02,118,1.06,1.09,11.57
+2026-08-22,2026-08-22,Retargeting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,2334,3112,15.74,47.23,133.0,2.82,40,1.29,1.18,15.18
+2026-08-22,2026-08-22,Retargeting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,3399,4532,12.77,63.86,233.35,3.65,50,1.1,1.28,14.09
+2026-08-22,2026-08-22,Lookalike - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,3314,4419,22.67,68.01,134.05,1.97,57,1.29,1.19,15.39
+2026-08-22,2026-08-22,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,5225,6967,28.41,85.24,153.19,1.8,94,1.35,0.91,12.23
+2026-08-22,2026-08-22,Lookalike - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,14387,19183,35.2,211.18,290.33,1.37,346,1.8,0.61,11.01
+2026-08-22,2026-08-22,Prospecting - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,3471,4628,16.32,81.58,233.14,2.86,73,1.58,1.12,17.63
+2026-08-22,2026-08-22,Prospecting - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,5463,7284,39.15,78.29,99.12,1.27,106,1.46,0.74,10.75
+2026-08-22,2026-08-22,Prospecting - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,9355,12474,25.17,151.01,278.51,1.84,128,1.03,1.18,12.11
+2026-08-23,2026-08-23,Retargeting - Q3,Video,active,6,actions:offsite_conversion.fb_pixel_purchase,4055,5407,10.23,61.4,276.75,4.51,58,1.07,1.06,11.36
+2026-08-23,2026-08-23,Retargeting - Q3,Carousel,active,8,actions:offsite_conversion.fb_pixel_purchase,5274,7033,10.1,80.82,348.83,4.32,131,1.86,0.62,11.49
+2026-08-23,2026-08-23,Retargeting - Q3,Static image,active,12,actions:offsite_conversion.fb_pixel_purchase,14424,19233,21.0,252.01,529.55,2.1,177,0.92,1.42,13.1
+2026-08-23,2026-08-23,Lookalike - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,2258,3011,14.0,42.0,137.34,3.27,29,0.96,1.45,13.95
+2026-08-23,2026-08-23,Lookalike - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,4018,5358,17.01,68.05,179.73,2.64,59,1.1,1.15,12.7
+2026-08-23,2026-08-23,Lookalike - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,8601,11469,21.54,129.25,255.91,1.98,164,1.43,0.79,11.27
+2026-08-23,2026-08-23,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,2583,3444,15.19,45.58,114.5,2.51,50,1.45,0.91,13.23
+2026-08-23,2026-08-23,Prospecting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,9270,12360,30.58,122.32,166.65,1.36,117,0.95,1.05,9.9
+2026-08-23,2026-08-23,Prospecting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,8106,10809,29.63,148.15,225.72,1.52,103,0.95,1.44,13.71
+2026-08-24,2026-08-24,Retargeting - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,3741,4989,9.54,66.78,296.57,4.44,66,1.32,1.01,13.38
+2026-08-24,2026-08-24,Retargeting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,2296,3062,12.3,36.91,156.68,4.25,25,0.82,1.48,12.05
+2026-08-24,2026-08-24,Retargeting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,4005,5340,18.61,93.06,233.13,2.51,56,1.05,1.66,17.43
+2026-08-24,2026-08-24,Lookalike - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,4026,5369,13.91,69.54,220.65,3.17,85,1.58,0.82,12.95
+2026-08-24,2026-08-24,Lookalike - Q3,Carousel,active,9,actions:offsite_conversion.fb_pixel_purchase,12972,17297,19.05,171.48,398.91,2.33,221,1.28,0.78,9.91
+2026-08-24,2026-08-24,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,4177,5570,19.4,58.2,139.97,2.4,69,1.24,0.84,10.45
+2026-08-24,2026-08-24,Prospecting - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,4737,6317,34.45,68.91,112.16,1.63,80,1.27,0.86,10.91
+2026-08-24,2026-08-24,Prospecting - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,2690,3587,19.43,38.86,83.36,2.15,41,1.14,0.95,10.83
+2026-08-24,2026-08-24,Prospecting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,6018,8024,24.07,120.34,212.99,1.77,90,1.12,1.34,15.0
+2026-08-25,2026-08-25,Retargeting - Q3,Video,active,11,actions:offsite_conversion.fb_pixel_purchase,7843,10458,9.3,102.33,502.28,4.91,85,0.81,1.2,9.79
+2026-08-25,2026-08-25,Retargeting - Q3,Carousel,active,7,actions:offsite_conversion.fb_pixel_purchase,5660,7547,10.84,75.9,321.65,4.24,125,1.66,0.61,10.06
+2026-08-25,2026-08-25,Retargeting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,2521,3362,11.84,47.37,161.78,3.42,47,1.4,1.01,14.09
+2026-08-25,2026-08-25,Lookalike - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,2739,3653,12.78,38.34,144.88,3.78,47,1.29,0.82,10.5
+2026-08-25,2026-08-25,Lookalike - Q3,Carousel,active,1,actions:offsite_conversion.fb_pixel_purchase,1681,2242,24.2,24.2,58.74,2.43,20,0.89,1.21,10.79
+2026-08-25,2026-08-25,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,4902,6536,23.02,69.06,138.37,2.0,82,1.25,0.84,10.57
+2026-08-25,2026-08-25,Prospecting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,5685,7580,22.83,91.31,175.39,1.92,88,1.16,1.04,12.05
+2026-08-25,2026-08-25,Prospecting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,8469,11293,29.21,116.82,190.29,1.63,96,0.85,1.22,10.34
+2026-08-25,2026-08-25,Prospecting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,11101,14802,30.2,150.99,212.77,1.41,179,1.21,0.84,10.2
+2026-08-26,2026-08-26,Retargeting - Q3,Video,active,15,actions:offsite_conversion.fb_pixel_purchase,7168,9558,8.34,125.11,661.23,5.29,115,1.2,1.09,13.09
+2026-08-26,2026-08-26,Retargeting - Q3,Carousel,active,6,actions:offsite_conversion.fb_pixel_purchase,3507,4676,11.95,71.69,277.94,3.88,53,1.13,1.35,15.33
+2026-08-26,2026-08-26,Retargeting - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,4148,5531,17.16,68.65,200.53,2.92,48,0.87,1.43,12.41
+2026-08-26,2026-08-26,Lookalike - Q3,Video,active,9,actions:offsite_conversion.fb_pixel_purchase,13816,18422,18.67,168.03,408.37,2.43,184,1.0,0.91,9.12
+2026-08-26,2026-08-26,Lookalike - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,2024,2699,20.84,41.68,109.64,2.63,33,1.22,1.26,15.44
+2026-08-26,2026-08-26,Lookalike - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,3462,4616,26.81,53.62,107.92,2.01,55,1.19,0.97,11.62
+2026-08-26,2026-08-26,Prospecting - Q3,Video,active,10,actions:offsite_conversion.fb_pixel_purchase,11091,14788,21.6,216.0,431.38,2.0,213,1.44,1.01,14.61
+2026-08-26,2026-08-26,Prospecting - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,1959,2612,18.96,37.92,81.46,2.15,26,1.0,1.46,14.52
+2026-08-26,2026-08-26,Prospecting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,9056,12075,32.05,160.26,206.57,1.29,128,1.06,1.25,13.27
+2026-08-27,2026-08-27,Retargeting - Q3,Video,active,9,actions:offsite_conversion.fb_pixel_purchase,3454,4606,7.35,66.19,392.88,5.94,42,0.91,1.58,14.37
+2026-08-27,2026-08-27,Retargeting - Q3,Carousel,active,6,actions:offsite_conversion.fb_pixel_purchase,6323,8431,17.9,107.41,268.67,2.5,125,1.48,0.86,12.74
+2026-08-27,2026-08-27,Retargeting - Q3,Static image,active,5,actions:offsite_conversion.fb_pixel_purchase,4383,5845,15.68,78.39,236.58,3.02,58,0.99,1.35,13.41
+2026-08-27,2026-08-27,Lookalike - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,4239,5653,14.19,56.77,160.94,2.83,81,1.43,0.7,10.04
+2026-08-27,2026-08-27,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,3957,5276,19.16,57.49,115.84,2.01,43,0.82,1.34,10.9
+2026-08-27,2026-08-27,Lookalike - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,3238,4318,20.5,61.51,120.39,1.96,42,0.97,1.46,14.24
+2026-08-27,2026-08-27,Prospecting - Q3,Video,active,3,actions:offsite_conversion.fb_pixel_purchase,5101,6802,31.39,94.16,140.93,1.5,71,1.04,1.33,13.84
+2026-08-27,2026-08-27,Prospecting - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,5922,7897,40.66,81.32,112.07,1.38,88,1.11,0.92,10.3
+2026-08-27,2026-08-27,Prospecting - Q3,Static image,active,2,actions:offsite_conversion.fb_pixel_purchase,3780,5041,33.7,67.41,106.94,1.59,49,0.97,1.38,13.37
+2026-08-28,2026-08-28,Retargeting - Q3,Video,active,13,actions:offsite_conversion.fb_pixel_purchase,8808,11744,11.12,144.53,571.88,3.96,169,1.44,0.86,12.31
+2026-08-28,2026-08-28,Retargeting - Q3,Carousel,active,5,actions:offsite_conversion.fb_pixel_purchase,3265,4354,10.52,52.58,234.25,4.46,43,0.99,1.22,12.08
+2026-08-28,2026-08-28,Retargeting - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,7946,10595,19.44,116.62,264.72,2.27,105,0.99,1.11,11.01
+2026-08-28,2026-08-28,Lookalike - Q3,Video,active,7,actions:offsite_conversion.fb_pixel_purchase,6474,8633,13.75,96.24,312.04,3.24,90,1.04,1.07,11.15
+2026-08-28,2026-08-28,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,3939,5253,25.26,75.78,154.4,2.04,49,0.93,1.55,14.43
+2026-08-28,2026-08-28,Lookalike - Q3,Static image,active,4,actions:offsite_conversion.fb_pixel_purchase,3746,4995,19.67,78.67,172.75,2.2,58,1.16,1.36,15.75
+2026-08-28,2026-08-28,Prospecting - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,5374,7166,20.18,100.9,209.77,2.08,103,1.44,0.98,14.08
+2026-08-28,2026-08-28,Prospecting - Q3,Carousel,active,2,actions:offsite_conversion.fb_pixel_purchase,3099,4132,19.82,39.63,93.38,2.36,32,0.77,1.24,9.59
+2026-08-28,2026-08-28,Prospecting - Q3,Static image,active,3,actions:offsite_conversion.fb_pixel_purchase,5604,7472,29.28,87.84,150.14,1.71,75,1.0,1.17,11.76
+2026-08-29,2026-08-29,Retargeting - Q3,Video,active,5,actions:offsite_conversion.fb_pixel_purchase,4054,5406,12.89,64.46,217.59,3.38,70,1.29,0.92,11.92
+2026-08-29,2026-08-29,Retargeting - Q3,Carousel,active,4,actions:offsite_conversion.fb_pixel_purchase,3058,4078,13.3,53.18,173.13,3.26,47,1.15,1.13,13.04
+2026-08-29,2026-08-29,Retargeting - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,4898,6531,13.11,78.66,252.88,3.21,59,0.9,1.33,12.04
+2026-08-29,2026-08-29,Lookalike - Q3,Video,active,2,actions:offsite_conversion.fb_pixel_purchase,1322,1763,8.7,17.41,67.97,3.9,15,0.85,1.16,9.87
+2026-08-29,2026-08-29,Lookalike - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,3759,5013,17.68,53.04,131.73,2.48,67,1.34,0.79,10.58
+2026-08-29,2026-08-29,Lookalike - Q3,Static image,active,6,actions:offsite_conversion.fb_pixel_purchase,9909,13213,25.22,151.34,258.41,1.71,168,1.27,0.9,11.45
+2026-08-29,2026-08-29,Prospecting - Q3,Video,active,4,actions:offsite_conversion.fb_pixel_purchase,4058,5411,15.03,60.11,171.09,2.85,77,1.42,0.78,11.11
+2026-08-29,2026-08-29,Prospecting - Q3,Carousel,active,3,actions:offsite_conversion.fb_pixel_purchase,3242,4323,20.49,61.47,142.46,2.32,54,1.25,1.14,14.22
+2026-08-29,2026-08-29,Prospecting - Q3,Static image,active,1,actions:offsite_conversion.fb_pixel_purchase,1271,1695,18.53,18.53,33.27,1.79,18,1.06,1.03,10.93

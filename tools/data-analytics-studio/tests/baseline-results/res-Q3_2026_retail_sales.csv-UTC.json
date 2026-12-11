@@ -1,0 +1,613 @@
+{
+ "target": "Revenue",
+ "types": {
+  "Date": "date",
+  "Store": "category",
+  "Region": "category",
+  "Category": "category",
+  "Channel": "category",
+  "Marketing_Spend": "numeric",
+  "Discount": "numeric",
+  "Unit_Price": "numeric",
+  "Foot_Traffic": "numeric",
+  "Staff_On_Shift": "numeric",
+  "Temperature_C": "numeric",
+  "Promo": "category",
+  "Units_Sold": "numeric",
+  "Revenue": "numeric",
+  "Customer_Rating": "numeric"
+ },
+ "n": 11065,
+ "stats": {
+  "Marketing_Spend": {
+   "n": 10845,
+   "mean": 424.8407118487801,
+   "median": 424.25,
+   "sd": 216.44718965729447,
+   "min": 50.02,
+   "max": 799.7,
+   "outliers": 0
+  },
+  "Discount": {
+   "n": 11065,
+   "mean": 0.15049615906009836,
+   "median": 0.15,
+   "sd": 0.08991770162993326,
+   "min": 0,
+   "max": 0.3,
+   "outliers": 0
+  },
+  "Unit_Price": {
+   "n": 11065,
+   "mean": 48.86290465431539,
+   "median": 38.49,
+   "sd": 35.854401967673965,
+   "min": 7.2,
+   "max": 132,
+   "outliers": 0
+  },
+  "Foot_Traffic": {
+   "n": 11065,
+   "mean": 1183.2355173971985,
+   "median": 1172,
+   "sd": 467.74182019751254,
+   "min": 404,
+   "max": 2334,
+   "outliers": 0
+  },
+  "Staff_On_Shift": {
+   "n": 11065,
+   "mean": 9.033438770899231,
+   "median": 9,
+   "sd": 3.0962743755302835,
+   "min": 4,
+   "max": 14,
+   "outliers": 0
+  },
+  "Temperature_C": {
+   "n": 11065,
+   "mean": 26.842611839132264,
+   "median": 27.1,
+   "sd": 3.1713005804341177,
+   "min": 19.9,
+   "max": 32.5,
+   "outliers": 0
+  },
+  "Units_Sold": {
+   "n": 11065,
+   "mean": 85.37487573429733,
+   "median": 46,
+   "sd": 105.34136269679126,
+   "min": 3,
+   "max": 1134,
+   "outliers": 0
+  },
+  "Revenue": {
+   "n": 11065,
+   "mean": 1743.4156818798056,
+   "median": 1574.91,
+   "sd": 999.6975857251472,
+   "min": 356.37,
+   "max": 33106.2,
+   "outliers": 12
+  },
+  "Customer_Rating": {
+   "n": 10845,
+   "mean": 3.7994559704934847,
+   "median": 3.8,
+   "sd": 0.4772340917144774,
+   "min": 2.1,
+   "max": 5,
+   "outliers": 0
+  }
+ },
+ "drivers": [
+  [
+   "Marketing_Spend",
+   0.327
+  ],
+  [
+   "Discount",
+   0.098
+  ],
+  [
+   "Unit_Price",
+   0.024
+  ],
+  [
+   "Foot_Traffic",
+   0.406
+  ],
+  [
+   "Staff_On_Shift",
+   0.163
+  ],
+  [
+   "Temperature_C",
+   -0.083
+  ],
+  [
+   "Units_Sold",
+   0.328
+  ],
+  [
+   "Customer_Rating",
+   0.124
+  ]
+ ],
+ "seg": [
+  [
+   "Store",
+   [
+    [
+     "S01",
+     2180
+    ],
+    [
+     "S03",
+     2066
+    ],
+    [
+     "S02",
+     2010
+    ],
+    [
+     "S07",
+     1883
+    ],
+    [
+     "S06",
+     1857
+    ],
+    [
+     "S05",
+     1641
+    ],
+    [
+     "S04",
+     1607
+    ],
+    [
+     "S08",
+     1407
+    ],
+    [
+     "S09",
+     1407
+    ],
+    [
+     "S10",
+     1378
+    ]
+   ]
+  ],
+  [
+   "Region",
+   [
+    [
+     "North",
+     2085
+    ],
+    [
+     "East",
+     1870
+    ],
+    [
+     "South",
+     1624
+    ],
+    [
+     "West",
+     1397
+    ]
+   ]
+  ],
+  [
+   "Category",
+   [
+    [
+     "Electronics",
+     1916
+    ],
+    [
+     "Grocery",
+     1887
+    ],
+    [
+     "Apparel",
+     1816
+    ],
+    [
+     "Home",
+     1641
+    ],
+    [
+     "Beauty",
+     1635
+    ],
+    [
+     "Sports",
+     1566
+    ]
+   ]
+  ],
+  [
+   "Channel",
+   [
+    [
+     "Online",
+     1860
+    ],
+    [
+     "In-Store",
+     1627
+    ]
+   ]
+  ],
+  [
+   "Promo",
+   [
+    [
+     "Yes",
+     1859
+    ],
+    [
+     "No",
+     1692
+    ]
+   ]
+  ]
+ ],
+ "model": {
+  "form": "log",
+  "tried": [
+   {
+    "form": "log",
+    "testR2": 0.8390865619698731
+   },
+   {
+    "form": "linear",
+    "testR2": 0.8008705998251021
+   }
+  ],
+  "effects": [
+   [
+    "Foot_Traffic",
+    271
+   ],
+   [
+    "Marketing_Spend",
+    240
+   ],
+   [
+    "Unit_Price",
+    -231
+   ],
+   [
+    "Staff_On_Shift",
+    110
+   ],
+   [
+    "Discount",
+    69
+   ],
+   [
+    "Temperature_C",
+    4
+   ],
+   [
+    "Customer_Rating",
+    0
+   ]
+  ],
+  "cat": [
+   [
+    "Category",
+    [
+     [
+      "Electronics",
+      877
+     ],
+     [
+      "Sports",
+      10
+     ],
+     [
+      "Apparel",
+      0
+     ],
+     [
+      "Home",
+      -42
+     ],
+     [
+      "Grocery",
+      -150
+     ],
+     [
+      "Beauty",
+      -178
+     ]
+    ]
+   ],
+   [
+    "Region",
+    [
+     [
+      "North",
+      567
+     ],
+     [
+      "East",
+      351
+     ],
+     [
+      "South",
+      204
+     ],
+     [
+      "West",
+      0
+     ]
+    ]
+   ],
+   [
+    "Channel",
+    [
+     [
+      "Online",
+      162
+     ],
+     [
+      "In-Store",
+      0
+     ]
+    ]
+   ],
+   [
+    "Promo",
+    [
+     [
+      "Yes",
+      127
+     ],
+     [
+      "No",
+      0
+     ]
+    ]
+   ]
+  ],
+  "fitR2": 0.8481778643593701,
+  "testR2": 0.8390865619698731,
+  "mae": 235.25959090207542,
+  "n": 10590,
+  "p0": 1121.5054823456292,
+  "leaks": [
+   {
+    "name": "Units_Sold",
+    "why": "Revenue is calculated from it (Revenue ≈ Unit_Price × Units_Sold)"
+   }
+  ],
+  "anom": [
+   4999,
+   6070,
+   6357,
+   1620,
+   4186,
+   1503,
+   7104,
+   6006,
+   1121,
+   10386,
+   8822,
+   5505,
+   9123,
+   1201,
+   4464
+  ]
+ },
+ "dupCount": 25,
+ "season": {
+  "label": "weekly",
+  "best": "Sat & Sun",
+  "worst": "Tue & Thu",
+  "rel": [
+   53658,
+   -19600,
+   -24765,
+   -18244,
+   -23569,
+   -20459,
+   52979
+  ]
+ },
+ "firstDate": "2026-07-01",
+ "fc": [
+  [
+   "2026-10-01",
+   210137,
+   178386,
+   241888
+  ],
+  [
+   "2026-10-02",
+   213834,
+   182062,
+   245605
+  ],
+  [
+   "2026-10-03",
+   287858,
+   256066,
+   319650
+  ],
+  [
+   "2026-10-04",
+   289124,
+   257310,
+   320937
+  ],
+  [
+   "2026-10-05",
+   216452,
+   184617,
+   248287
+  ],
+  [
+   "2026-10-06",
+   211874,
+   180017,
+   243731
+  ],
+  [
+   "2026-10-07",
+   218981,
+   187101,
+   250861
+  ],
+  [
+   "2026-10-08",
+   214243,
+   182340,
+   246146
+  ],
+  [
+   "2026-10-09",
+   217939,
+   186013,
+   249866
+  ],
+  [
+   "2026-10-10",
+   291964,
+   260013,
+   323914
+  ],
+  [
+   "2026-10-11",
+   293229,
+   261255,
+   325204
+  ],
+  [
+   "2026-10-12",
+   220558,
+   188558,
+   252557
+  ],
+  [
+   "2026-10-13",
+   215980,
+   183955,
+   248004
+  ],
+  [
+   "2026-10-14",
+   223086,
+   191036,
+   255136
+  ],
+  [
+   "2026-10-15",
+   218348,
+   186272,
+   250424
+  ],
+  [
+   "2026-10-16",
+   222045,
+   189942,
+   254147
+  ],
+  [
+   "2026-10-17",
+   296069,
+   263940,
+   328198
+  ],
+  [
+   "2026-10-18",
+   297335,
+   265179,
+   329491
+  ]
+ ],
+ "trend": 586.5121842718203,
+ "trendR2": 0.8653960422981068,
+ "lastActual": [
+  [
+   "2026-09-28",
+   211355
+  ],
+  [
+   "2026-09-29",
+   207451
+  ],
+  [
+   "2026-09-30",
+   228661
+  ]
+ ],
+ "takeaways": [
+  "Revenue totals 19.29M across 11,065 rows, averaging 1,743.4 (typical range 1,170.1 – 2,107.8).",
+  "Unit_Price, Units_Sold, Revenue are lopsided (skewed), so the median is a fairer \"typical\" value than the average.",
+  "High variability in Marketing_Spend, Discount, Unit_Price (spread is more than half the average).",
+  "Most common Store: S04 (10.0% of rows).",
+  "25 rows are an exact duplicate of an earlier row. They inflate totals here, and the Predictive and Prescriptive tabs ignore them.",
+  "Revenue moves most closely with Foot_Traffic (moderate positive link, r = 0.41): when Foot_Traffic goes up, Revenue tends to go up.",
+  "By Store, S01 averages 2,179.6 against 1,378 for S10, a gap of 58%.",
+  "15 rows don’t fit the pattern: Revenue is far from what their drivers predict (e.g. spreadsheet row 5001 shows 28,425.6 where about 2,087.5 was expected). These are likely typing errors. See the list below.",
+  "A link between two columns shows they move together. It does not prove that one causes the other.",
+  "The overall trend is upward: about +586.5 per period.",
+  "There is a clear weekly pattern. Revenue is highest in Sat & Sun (about +53,658.2 vs an average day) and lowest in Tue & Thu (-24,764.6). The forecast includes this pattern.",
+  "The prediction model uses 7 numeric inputs, 4 category columns, the time trend and explains 84% of the variation in Revenue on rows it had not seen before. That is a strong model.",
+  "Predictions are typically off by about ±235.3 per row. The best fit was multiplicative (effects scale in percentages).",
+  "The model also allows for the day of week (for example, busy days or seasons), so seasonal coincidences aren’t mistaken for causes.",
+  "Store was not used separately because each Store always has the same Region, so their effects can’t be told apart. The model uses Region instead.",
+  "Units_Sold was left out because Revenue is calculated from it (Revenue ≈ Unit_Price × Units_Sold). It would predict perfectly but it is a result, not a lever.",
+  "15 rows that badly break the pattern were set aside so they don’t distort the model or forecast (listed in the Diagnostic tab).",
+  "25 duplicate rows were ignored."
+ ],
+ "recs": [
+  "Increase Foot_TrafficHigh priority",
+  "Increase Marketing_SpendMedium",
+  "Reduce Unit_PriceMedium",
+  "Don’t rely on Temperature_C, Customer_RatingOngoing",
+  "Learn from Category \"Electronics\"High priority",
+  "Learn from Region \"North\"Medium",
+  "Keep the current momentumOngoing",
+  "Plan around the weekly patternMedium",
+  "Fix data quality issuesMedium"
+ ],
+ "recText": [
+  "Lever #1. A rise of 467.1 (one typical step) is linked to a +271.3 change in Revenue per row (24%), which raises it. This holds after allowing for category differences, other inputs and the time trend. Test it with a small pilot before rolling it out.",
+  "Lever #2. A rise of 216.3 (one typical step) is linked to a +240.1 change in Revenue per row (21%), which raises it. This holds after allowing for category differences, other inputs and the time trend. Test it with a small pilot before rolling it out.",
+  "Lever #3. A cut of 35.85 (one typical step) is linked to a +230.6 change in Revenue per row (21%), which raises it. This holds after allowing for category differences, other inputs and the time trend. Test it with a small pilot before rolling it out.",
+  "Once other factors and the day of week are allowed for, the data shows no clear effect of these on Revenue. Any link could be coincidence, so don’t count on changes here paying off.",
+  "Like-for-like (same volumes and other inputs), \"Electronics\" runs about 1,054.9 higher Revenue per row than \"Beauty\" (94%). Find out what drives that difference and apply it to \"Beauty\".",
+  "Like-for-like (same volumes and other inputs), \"North\" runs about 567.3 higher Revenue per row than \"West\" (51%). Find out what drives that difference and apply it to \"West\".",
+  "Revenue is trending the right way (+586.5 per period). Keep current strategies in place and track the forecast range so you notice early if it stalls.",
+  "Sat & Sun are the best days for Revenue and Tue & Thu the worst (a 78,422.8 swing between the highest and lowest day). Plan staffing, stock and budgets around this pattern, and run low-risk tests in Tue & Thu.",
+  "Check the 15 rows flagged in the Diagnostic tab: their Revenue is far from what their drivers predict, which usually means a typing error. Remove 25 duplicate rows, which inflate totals."
+ ],
+ "flagged": [
+  1121,
+  1201,
+  1503,
+  1620,
+  4464,
+  4999,
+  6006,
+  6070,
+  6357,
+  7104,
+  8822,
+  9123
+ ],
+ "timing": {
+  "loadMs": 256,
+  "analyseMs": 467
+ },
+ "errors": []
+}

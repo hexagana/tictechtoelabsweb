@@ -1,0 +1,13 @@
+{
+  "name": "data-analytics-studio-tests",
+  "private": true,
+  "description": "Test kit for resources/data-analytics-studio.html. Uses the pre-installed Playwright Chromium.",
+  "scripts": {
+    "build-sdk": "esbuild node_modules/@anthropic-ai/sdk/index.mjs --bundle --format=esm --platform=browser --outfile=sdk.mjs --log-level=warning"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.20.0",
+    "esbuild": "^0.24.0",
+    "xlsx": "0.18.5"
+  }
+}

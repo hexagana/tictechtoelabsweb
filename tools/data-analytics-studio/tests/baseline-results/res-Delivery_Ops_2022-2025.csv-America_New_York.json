@@ -1,0 +1,515 @@
+{
+ "target": "Operating_Cost",
+ "types": {
+  "Month": "date",
+  "Depot": "category",
+  "Area_Type": "category",
+  "Fleet_Type": "category",
+  "Deliveries": "numeric",
+  "Km_Driven": "numeric",
+  "Drivers": "numeric",
+  "Fuel_Price_per_L": "numeric",
+  "Overtime_Hours": "numeric",
+  "Avg_Package_Kg": "numeric",
+  "Rainfall_mm": "numeric",
+  "Customer_Complaints": "numeric",
+  "Operating_Cost": "numeric",
+  "Cost_Per_Delivery": "numeric"
+ },
+ "n": 720,
+ "stats": {
+  "Deliveries": {
+   "n": 720,
+   "mean": 4045.9625,
+   "median": 3925.5,
+   "sd": 1614.0589562677255,
+   "min": 1520,
+   "max": 9712,
+   "outliers": 0
+  },
+  "Km_Driven": {
+   "n": 720,
+   "mean": 15522.227777777778,
+   "median": 15053,
+   "sd": 4220.050390685252,
+   "min": 7316,
+   "max": 33843,
+   "outliers": 1
+  },
+  "Drivers": {
+   "n": 720,
+   "mean": 9.754166666666666,
+   "median": 9,
+   "sd": 4.115760187296191,
+   "min": 3,
+   "max": 24,
+   "outliers": 0
+  },
+  "Fuel_Price_per_L": {
+   "n": 720,
+   "mean": 1.828312500000003,
+   "median": 1.8135,
+   "sd": 0.1590649165836417,
+   "min": 1.529,
+   "max": 2.13,
+   "outliers": 0
+  },
+  "Overtime_Hours": {
+   "n": 705,
+   "mean": 130.37390070921967,
+   "median": 128.8,
+   "sd": 49.70671512066275,
+   "min": 0,
+   "max": 294.9,
+   "outliers": 0
+  },
+  "Avg_Package_Kg": {
+   "n": 705,
+   "mean": 3.94829787234043,
+   "median": 3.94,
+   "sd": 1.4300839123538551,
+   "min": 1.5,
+   "max": 6.5,
+   "outliers": 0
+  },
+  "Rainfall_mm": {
+   "n": 720,
+   "mean": 183.57722222222228,
+   "median": 173.95,
+   "sd": 66.68885453444267,
+   "min": 67.2,
+   "max": 411.3,
+   "outliers": 0
+  },
+  "Customer_Complaints": {
+   "n": 720,
+   "mean": 17.82638888888889,
+   "median": 18,
+   "sd": 5.0158716950369175,
+   "min": 3,
+   "max": 36,
+   "outliers": 0
+  },
+  "Operating_Cost": {
+   "n": 720,
+   "mean": 69922.28219444446,
+   "median": 68278.725,
+   "sd": 20136.361956433135,
+   "min": 46.55,
+   "max": 140525.64,
+   "outliers": 0
+  },
+  "Cost_Per_Delivery": {
+   "n": 720,
+   "mean": 18.569861111111106,
+   "median": 17.715,
+   "sd": 3.6453606055535452,
+   "min": 12.74,
+   "max": 33.07,
+   "outliers": 0
+  }
+ },
+ "drivers": [
+  [
+   "Deliveries",
+   0.891
+  ],
+  [
+   "Km_Driven",
+   0.085
+  ],
+  [
+   "Drivers",
+   0.901
+  ],
+  [
+   "Fuel_Price_per_L",
+   0.3
+  ],
+  [
+   "Overtime_Hours",
+   0.338
+  ],
+  [
+   "Avg_Package_Kg",
+   -0.025
+  ],
+  [
+   "Rainfall_mm",
+   0.307
+  ],
+  [
+   "Customer_Complaints",
+   0.255
+  ],
+  [
+   "Cost_Per_Delivery",
+   -0.542
+  ]
+ ],
+ "seg": [
+  [
+   "Depot",
+   [
+    [
+     "D04",
+     89912
+    ],
+    [
+     "D01",
+     87597
+    ],
+    [
+     "D02",
+     87513
+    ],
+    [
+     "D03",
+     85118
+    ],
+    [
+     "D05",
+     84645
+    ],
+    [
+     "D10",
+     70790
+    ],
+    [
+     "D08",
+     69220
+    ],
+    [
+     "D06",
+     69072
+    ],
+    [
+     "D09",
+     68990
+    ],
+    [
+     "D07",
+     67153
+    ],
+    [
+     "D13",
+     55527
+    ],
+    [
+     "D14",
+     55019
+    ],
+    [
+     "D11",
+     54118
+    ],
+    [
+     "D12",
+     52375
+    ],
+    [
+     "D15",
+     51786
+    ]
+   ]
+  ],
+  [
+   "Area_Type",
+   [
+    [
+     "Urban",
+     86957
+    ],
+    [
+     "Suburban",
+     69045
+    ],
+    [
+     "Rural",
+     53765
+    ]
+   ]
+  ],
+  [
+   "Fleet_Type",
+   [
+    [
+     "Diesel",
+     74196
+    ],
+    [
+     "Hybrid",
+     70103
+    ],
+    [
+     "EV",
+     65468
+    ]
+   ]
+  ]
+ ],
+ "model": {
+  "form": "linear",
+  "tried": [
+   {
+    "form": "linear",
+    "testR2": 0.9822539814313879
+   }
+  ],
+  "effects": [
+   [
+    "Drivers",
+    10666
+   ],
+   [
+    "Deliveries",
+    5002
+   ],
+   [
+    "Overtime_Hours",
+    1832
+   ],
+   [
+    "Km_Driven",
+    1815
+   ],
+   [
+    "Fuel_Price_per_L",
+    874
+   ],
+   [
+    "Rainfall_mm",
+    319
+   ],
+   [
+    "Customer_Complaints",
+    288
+   ],
+   [
+    "Avg_Package_Kg",
+    112
+   ]
+  ],
+  "cat": [
+   [
+    "Area_Type",
+    [
+     [
+      "Urban",
+      0
+     ],
+     [
+      "Suburban",
+      -2564
+     ],
+     [
+      "Rural",
+      -4062
+     ]
+    ]
+   ],
+   [
+    "Fleet_Type",
+    [
+     [
+      "Diesel",
+      0
+     ],
+     [
+      "Hybrid",
+      -1630
+     ],
+     [
+      "EV",
+      -3784
+     ]
+    ]
+   ]
+  ],
+  "fitR2": 0.9846441034056566,
+  "testR2": 0.9822539814313879,
+  "mae": 2148.4415612021353,
+  "n": 684,
+  "p0": 74571.49483309426,
+  "leaks": [
+   {
+    "name": "Cost_Per_Delivery",
+    "why": "Operating_Cost is calculated from it (Operating_Cost ≈ Deliveries × Cost_Per_Delivery)"
+   }
+  ],
+  "anom": [
+   289,
+   222,
+   594,
+   171,
+   402,
+   336
+  ]
+ },
+ "dupCount": 0,
+ "season": {
+  "label": "yearly",
+  "best": "Dec",
+  "worst": "Mar & Apr & Aug",
+  "rel": [
+   -46662,
+   -60036,
+   -78781,
+   -82636,
+   -63480,
+   -61831,
+   -51267,
+   -80492,
+   -38919,
+   -18837,
+   239852,
+   343089
+  ]
+ },
+ "firstDate": "2022-01-01",
+ "dates": [
+  "2022-01-01",
+  "2022-02-01",
+  "2022-03-01"
+ ],
+ "goal": "min",
+ "catLevels": [
+  [
+   "Depot",
+   15
+  ],
+  [
+   "Area_Type",
+   3
+  ],
+  [
+   "Fleet_Type",
+   3
+  ]
+ ],
+ "fc": [
+  [
+   "2026-01-01",
+   1115755,
+   1016995,
+   1214515
+  ],
+  [
+   "2026-02-01",
+   1107017,
+   1008056,
+   1205977
+  ],
+  [
+   "2026-03-01",
+   1092909,
+   993740,
+   1192077
+  ],
+  [
+   "2026-04-01",
+   1093690,
+   994306,
+   1193074
+  ],
+  [
+   "2026-05-01",
+   1117483,
+   1017876,
+   1217089
+  ],
+  [
+   "2026-06-01",
+   1123767,
+   1023930,
+   1223605
+  ],
+  [
+   "2026-07-01",
+   1138968,
+   1038893,
+   1239043
+  ],
+  [
+   "2026-08-01",
+   1114379,
+   1014059,
+   1214700
+  ],
+  [
+   "2026-09-01",
+   1160589,
+   1060016,
+   1261161
+  ],
+  [
+   "2026-10-01",
+   1185307,
+   1084474,
+   1286140
+  ]
+ ],
+ "trend": 4636.376674406452,
+ "trendR2": 0.9470736288014849,
+ "lastActual": [
+  [
+   "2025-10-01",
+   1165530
+  ],
+  [
+   "2025-11-01",
+   1396107
+  ],
+  [
+   "2025-12-01",
+   1496175
+  ]
+ ],
+ "takeaways": [
+  "Operating_Cost totals 50.34M across 720 rows, averaging 69,922.3 (typical range 55,203 – 82,323.7).",
+  "Most common Depot: D01 (6.7% of rows).",
+  "Area_Type had 20 entries spelled differently (e.g. \"urban\"). They were merged into \"Urban\" so the groups count correctly.",
+  "Dates in Month were read as day/month/year.",
+  "Operating_Cost moves most closely with Drivers (strong positive link, r = 0.90): when Drivers goes up, Operating_Cost tends to go up.",
+  "Cost_Per_Delivery works against Operating_Cost (r = -0.54).",
+  "By Depot, D04 averages 89,911.6 against 51,786.4 for D15, a gap of 74%.",
+  "6 rows don’t fit the pattern: Operating_Cost is far from what their drivers predict (e.g. spreadsheet row 291 shows 66.14 where about 67,600.6 was expected). These are likely typing errors. See the list below.",
+  "A link between two columns shows they move together. It does not prove that one causes the other.",
+  "The overall trend is upward: about +4,636.4 per period.",
+  "There is a clear yearly pattern. Dec is the strongest month (about +343.1K vs an average month) and Mar & Apr & Aug the weakest (-82,635.8). The forecast includes this pattern.",
+  "The prediction model uses 8 numeric inputs, 2 category columns, the time trend and explains 98% of the variation in Operating_Cost on rows it had not seen before. That is a strong model.",
+  "Predictions are typically off by about ±2,148.4 per row. The best fit was additive (effects add up in fixed amounts).",
+  "The model also allows for the month of year (for example, busy seasons), so seasonal coincidences aren’t mistaken for causes.",
+  "Depot was not used separately because each Depot always has the same Area_Type, so their effects can’t be told apart. The model uses Area_Type instead.",
+  "Cost_Per_Delivery was left out because Operating_Cost is calculated from it (Operating_Cost ≈ Deliveries × Cost_Per_Delivery). It would predict perfectly but it is a result, not a lever.",
+  "6 rows that badly break the pattern were set aside so they don’t distort the model or forecast (listed in the Diagnostic tab)."
+ ],
+ "recs": [
+  "Reduce DriversHigh priority",
+  "Reduce DeliveriesMedium",
+  "Reduce Overtime_HoursMedium",
+  "Don’t rely on Fuel_Price_per_L, Rainfall_mm, Customer_ComplaintsOngoing",
+  "Learn from Area_Type \"Rural\"High priority",
+  "Learn from Fleet_Type \"EV\"Medium",
+  "Act now: the trend is moving the wrong wayHigh priority",
+  "Plan around the yearly patternMedium",
+  "Fix data quality issuesMedium"
+ ],
+ "recText": [
+  "Lever #1. A cut of 4.12 (one typical step) is linked to a -10,665.9 change in Operating_Cost per row (14%), which lowers it. This holds after allowing for category differences, other inputs and the time trend. Test it with a small pilot before rolling it out.",
+  "Lever #2. A cut of 1,612 (one typical step) is linked to a -5,001.6 change in Operating_Cost per row (7%), which lowers it. This holds after allowing for category differences, other inputs and the time trend. Test it with a small pilot before rolling it out.",
+  "Lever #3. A cut of 49.8 (one typical step) is linked to a -1,831.7 change in Operating_Cost per row (2%), which lowers it. This holds after allowing for category differences, other inputs and the time trend. Test it with a small pilot before rolling it out.",
+  "Once other factors and the month of year are allowed for, these show no clear effect on Operating_Cost. Their link to Operating_Cost could be coincidence, so effort here is unlikely to pay off.",
+  "Like-for-like (same volumes and other inputs), \"Rural\" runs about 4,061.6 lower Operating_Cost per row than \"Urban\" (5%). Find out what drives that difference and apply it to \"Urban\".",
+  "Like-for-like (same volumes and other inputs), \"EV\" runs about 3,783.7 lower Operating_Cost per row than \"Diesel\" (5%). Find out what drives that difference and apply it to \"Diesel\".",
+  "At the current rate, Operating_Cost is heading towards 1.19M per period within 10 periods. Set a review checkpoint and use the levers above to reverse it.",
+  "Mar & Apr & Aug are the best for Operating_Cost and Dec the worst (a 425.7K swing between the best and worst month). Match staffing, stock and promotions to this pattern, and use Dec for low-cost tests.",
+  "Check the 6 rows flagged in the Diagnostic tab: their Operating_Cost is far from what their drivers predict, which usually means a typing error. Standardise the spelling in Area_Type (capitals and spaces differ between entries). Fill in the gaps in Overtime_Hours (2% missing), Avg_Package_Kg (2% missing)."
+ ],
+ "flagged": [],
+ "timing": {
+  "loadMs": 67,
+  "analyseMs": 159
+ },
+ "errors": []
+}

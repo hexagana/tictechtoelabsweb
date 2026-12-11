@@ -1,0 +1,778 @@
+{
+ "target": "Revenue",
+ "types": {
+  "Date": "date",
+  "Store": "category",
+  "Region": "category",
+  "Category": "category",
+  "Channel": "category",
+  "Marketing_Spend": "numeric",
+  "Discount_Pct": "numeric",
+  "Unit_Price": "numeric",
+  "Foot_Traffic": "numeric",
+  "Staff_On_Shift": "numeric",
+  "Temperature_C": "numeric",
+  "Promo": "category",
+  "Units_Sold": "numeric",
+  "Revenue": "numeric",
+  "Customer_Rating": "numeric"
+ },
+ "n": 11065,
+ "stats": {
+  "Marketing_Spend": {
+   "n": 10845,
+   "mean": 424.8407118487801,
+   "median": 424.25,
+   "sd": 216.44718965729447,
+   "min": 50.02,
+   "max": 799.7,
+   "outliers": 0
+  },
+  "Discount_Pct": {
+   "n": 11065,
+   "mean": 15.049615906009942,
+   "median": 15,
+   "sd": 8.991770162993395,
+   "min": 0,
+   "max": 30,
+   "outliers": 0
+  },
+  "Unit_Price": {
+   "n": 11065,
+   "mean": 48.86290465431539,
+   "median": 38.49,
+   "sd": 35.854401967673965,
+   "min": 7.2,
+   "max": 132,
+   "outliers": 1476
+  },
+  "Foot_Traffic": {
+   "n": 11065,
+   "mean": 1183.2355173971985,
+   "median": 1172,
+   "sd": 467.74182019751254,
+   "min": 404,
+   "max": 2334,
+   "outliers": 0
+  },
+  "Staff_On_Shift": {
+   "n": 11065,
+   "mean": 9.033438770899231,
+   "median": 9,
+   "sd": 3.0962743755302835,
+   "min": 4,
+   "max": 14,
+   "outliers": 0
+  },
+  "Temperature_C": {
+   "n": 11065,
+   "mean": 26.842611839132264,
+   "median": 27.1,
+   "sd": 3.1713005804341177,
+   "min": 19.9,
+   "max": 32.5,
+   "outliers": 0
+  },
+  "Units_Sold": {
+   "n": 11065,
+   "mean": 85.37487573429733,
+   "median": 46,
+   "sd": 105.34136269679126,
+   "min": 3,
+   "max": 1134,
+   "outliers": 1422
+  },
+  "Revenue": {
+   "n": 11065,
+   "mean": 1743.4156818798056,
+   "median": 1574.91,
+   "sd": 999.6975857251472,
+   "min": 356.37,
+   "max": 33106.2,
+   "outliers": 327
+  },
+  "Customer_Rating": {
+   "n": 10845,
+   "mean": 3.7994559704934847,
+   "median": 3.8,
+   "sd": 0.4772340917144774,
+   "min": 2.1,
+   "max": 5,
+   "outliers": 91
+  }
+ },
+ "drivers": [
+  [
+   "Marketing_Spend",
+   0.327
+  ],
+  [
+   "Discount_Pct",
+   0.098
+  ],
+  [
+   "Unit_Price",
+   0.024
+  ],
+  [
+   "Foot_Traffic",
+   0.406
+  ],
+  [
+   "Staff_On_Shift",
+   0.163
+  ],
+  [
+   "Temperature_C",
+   -0.083
+  ],
+  [
+   "Units_Sold",
+   0.328
+  ],
+  [
+   "Customer_Rating",
+   0.124
+  ]
+ ],
+ "seg": [
+  [
+   "Store",
+   [
+    [
+     "S01",
+     2180
+    ],
+    [
+     "S03",
+     2066
+    ],
+    [
+     "S02",
+     2010
+    ],
+    [
+     "S07",
+     1883
+    ],
+    [
+     "S06",
+     1857
+    ],
+    [
+     "S05",
+     1641
+    ],
+    [
+     "S04",
+     1607
+    ],
+    [
+     "S08",
+     1407
+    ],
+    [
+     "S09",
+     1407
+    ],
+    [
+     "S10",
+     1378
+    ]
+   ]
+  ],
+  [
+   "Region",
+   [
+    [
+     "North",
+     2085
+    ],
+    [
+     "East",
+     1870
+    ],
+    [
+     "South",
+     1624
+    ],
+    [
+     "West",
+     1397
+    ]
+   ]
+  ],
+  [
+   "Category",
+   [
+    [
+     "Electronics",
+     1916
+    ],
+    [
+     "Grocery",
+     1887
+    ],
+    [
+     "Apparel",
+     1816
+    ],
+    [
+     "Home",
+     1641
+    ],
+    [
+     "Beauty",
+     1635
+    ],
+    [
+     "Sports",
+     1566
+    ]
+   ]
+  ],
+  [
+   "Channel",
+   [
+    [
+     "Online",
+     1860
+    ],
+    [
+     "In-Store",
+     1627
+    ]
+   ]
+  ],
+  [
+   "Promo",
+   [
+    [
+     "Yes",
+     1859
+    ],
+    [
+     "No",
+     1692
+    ]
+   ]
+  ]
+ ],
+ "model": {
+  "preds": [
+   "Foot_Traffic",
+   "Units_Sold",
+   "Marketing_Spend",
+   "Staff_On_Shift",
+   "Customer_Rating",
+   "Discount_Pct",
+   "Temperature_C",
+   "Unit_Price"
+  ],
+  "beta": [
+   362,
+   307,
+   285,
+   148,
+   -2,
+   60,
+   -98,
+   195
+  ],
+  "fitR2": 0.3825596335705238,
+  "testR2": 0.5211582503908703,
+  "mae": 372.8244785476467,
+  "n": 10629
+ },
+ "fc": [
+  [
+   "2026-10-01",
+   236341,
+   158482,
+   314200
+  ],
+  [
+   "2026-10-02",
+   236914,
+   159001,
+   314827
+  ],
+  [
+   "2026-10-03",
+   237487,
+   159519,
+   315455
+  ],
+  [
+   "2026-10-04",
+   238061,
+   160036,
+   316085
+  ],
+  [
+   "2026-10-05",
+   238634,
+   160552,
+   316716
+  ],
+  [
+   "2026-10-06",
+   239207,
+   161067,
+   317347
+  ],
+  [
+   "2026-10-07",
+   239780,
+   161581,
+   317980
+  ],
+  [
+   "2026-10-08",
+   240354,
+   162093,
+   318614
+  ],
+  [
+   "2026-10-09",
+   240927,
+   162605,
+   319249
+  ],
+  [
+   "2026-10-10",
+   241500,
+   163115,
+   319885
+  ],
+  [
+   "2026-10-11",
+   242074,
+   163625,
+   320522
+  ],
+  [
+   "2026-10-12",
+   242647,
+   164133,
+   321160
+  ],
+  [
+   "2026-10-13",
+   243220,
+   164640,
+   321800
+  ],
+  [
+   "2026-10-14",
+   243793,
+   165146,
+   322440
+  ],
+  [
+   "2026-10-15",
+   244367,
+   165652,
+   323082
+  ],
+  [
+   "2026-10-16",
+   244940,
+   166155,
+   323724
+  ],
+  [
+   "2026-10-17",
+   245513,
+   166658,
+   324368
+  ],
+  [
+   "2026-10-18",
+   246086,
+   167160,
+   325013
+  ]
+ ],
+ "trend": 573.2720438327445,
+ "trendR2": 0.13553001903913675,
+ "lastActual": [
+  [
+   "2026-09-28",
+   211355
+  ],
+  [
+   "2026-09-29",
+   209428
+  ],
+  [
+   "2026-09-30",
+   228661
+  ]
+ ],
+ "takeaways": [
+  "Revenue totals 19.29M across 11,065 rows, averaging 1,743.4 (typical range 1,170.1 – 2,107.8).",
+  "Unit_Price, Units_Sold, Revenue are lopsided (skewed), so the median is a fairer \"typical\" value than the average.",
+  "High variability in Marketing_Spend, Discount_Pct, Unit_Price (spread is more than half the average).",
+  "Most common Store: S04 (10.0% of rows).",
+  "Revenue moves most closely with Foot_Traffic (moderate positive link, r = 0.41): when Foot_Traffic goes up, Revenue tends to go up.",
+  "By Store, S01 averages 2,179.6 against 1,378 for S10, a gap of 58%.",
+  "327 unusual values in Revenue sit far outside the normal range. Check whether they are errors or real one-off events.",
+  "A link between two columns shows they move together. It does not prove that one causes the other.",
+  "The overall trend is upward: about +573.3 per period.",
+  "A prediction model using 8 inputs explains 52% of the variation in Revenue on rows it had not seen before. That is a moderate model, useful for direction but not exact numbers.",
+  "Predictions are typically off by about ±372.8."
+ ],
+ "recs": [
+  "Increase Foot_TrafficHigh priority",
+  "Increase Units_SoldMedium",
+  "Increase Marketing_SpendMedium",
+  "Copy what works in Store \"S01\"High priority",
+  "Prioritise Region \"North\"Medium",
+  "Keep the current momentumOngoing",
+  "Improve data qualityOngoing"
+ ],
+ "recText": [
+  "This is the #1 lever in the model. A rise of 467.1 (one typical step) is linked to a +362.1 change in Revenue, which raises it. Test this with a small pilot before rolling it out.",
+  "This is the #2 lever in the model. A rise of 105.3 (one typical step) is linked to a +307.3 change in Revenue, which raises it. Test this with a small pilot before rolling it out.",
+  "This is the #3 lever in the model. A rise of 216.4 (one typical step) is linked to a +285.5 change in Revenue, which raises it. Test this with a small pilot before rolling it out.",
+  "\"S01\" leads with an average Revenue of 2,179.6, against 1,743.4 overall. Find out what that segment does differently and apply it to \"S10\" (1,378). Closing half of that gap would be worth about 444.5K in total across its 1109 rows.",
+  "It averages 2,085.1 Revenue, the best within Region. Put more resources or attention here.",
+  "Revenue is trending the right way (+573.3 per period). Keep current strategies in place and track the forecast range so you notice early if it stalls.",
+  "Review the 327 unusual Revenue values. Cleaner data gives more reliable predictions and recommendations."
+ ],
+ "flagged": [
+  372,
+  390,
+  392,
+  498,
+  502,
+  504,
+  988,
+  1121,
+  1201,
+  1202,
+  1204,
+  1205,
+  1216,
+  1260,
+  1261,
+  1272,
+  1276,
+  1320,
+  1343,
+  1503,
+  1560,
+  1620,
+  1864,
+  2072,
+  2080,
+  2092,
+  2162,
+  2164,
+  2172,
+  2174,
+  2176,
+  2178,
+  2186,
+  2285,
+  2413,
+  2880,
+  2882,
+  2884,
+  2886,
+  2888,
+  2890,
+  2904,
+  2908,
+  2909,
+  2910,
+  2911,
+  2953,
+  2954,
+  3014,
+  3022,
+  3062,
+  3072,
+  3080,
+  3232,
+  3498,
+  3732,
+  3738,
+  3840,
+  3843,
+  3844,
+  3846,
+  3870,
+  3900,
+  3906,
+  3910,
+  3913,
+  3916,
+  4186,
+  4206,
+  4278,
+  4444,
+  4464,
+  4470,
+  4560,
+  4575,
+  4576,
+  4579,
+  4585,
+  4614,
+  4616,
+  4624,
+  4632,
+  4684,
+  4687,
+  4694,
+  4698,
+  4710,
+  4740,
+  4770,
+  4776,
+  4932,
+  4939,
+  4999,
+  5184,
+  5190,
+  5409,
+  5411,
+  5428,
+  5429,
+  5432,
+  5433,
+  5434,
+  5435,
+  5440,
+  5455,
+  5473,
+  5505,
+  5526,
+  5532,
+  5584,
+  5592,
+  5594,
+  5596,
+  5597,
+  5598,
+  5603,
+  5767,
+  5772,
+  5820,
+  5940,
+  6006,
+  6070,
+  6136,
+  6240,
+  6244,
+  6248,
+  6249,
+  6264,
+  6265,
+  6274,
+  6276,
+  6277,
+  6281,
+  6282,
+  6310,
+  6357,
+  6360,
+  6361,
+  6364,
+  6365,
+  6368,
+  6369,
+  6370,
+  6384,
+  6385,
+  6389,
+  6390,
+  6393,
+  6420,
+  6424,
+  6432,
+  6434,
+  6435,
+  6441,
+  6492,
+  6680,
+  6744,
+  6965,
+  6968,
+  7092,
+  7096,
+  7099,
+  7100,
+  7102,
+  7103,
+  7104,
+  7105,
+  7106,
+  7111,
+  7112,
+  7152,
+  7163,
+  7176,
+  7180,
+  7200,
+  7204,
+  7205,
+  7206,
+  7208,
+  7209,
+  7210,
+  7211,
+  7218,
+  7224,
+  7226,
+  7234,
+  7235,
+  7330,
+  7442,
+  7561,
+  7564,
+  7567,
+  7740,
+  7802,
+  7806,
+  7877,
+  7878,
+  7922,
+  7923,
+  7924,
+  7930,
+  7932,
+  7933,
+  7936,
+  7941,
+  7950,
+  7956,
+  7957,
+  7963,
+  7994,
+  8040,
+  8053,
+  8057,
+  8058,
+  8061,
+  8062,
+  8064,
+  8068,
+  8070,
+  8075,
+  8092,
+  8104,
+  8106,
+  8110,
+  8112,
+  8118,
+  8190,
+  8400,
+  8544,
+  8550,
+  8554,
+  8581,
+  8640,
+  8656,
+  8658,
+  8765,
+  8766,
+  8768,
+  8792,
+  8822,
+  8860,
+  8886,
+  8905,
+  8907,
+  8909,
+  8912,
+  8913,
+  8914,
+  8915,
+  8916,
+  8919,
+  8920,
+  8921,
+  8923,
+  8929,
+  8934,
+  8938,
+  8955,
+  8960,
+  8994,
+  9123,
+  9196,
+  9257,
+  9485,
+  9600,
+  9601,
+  9602,
+  9604,
+  9606,
+  9607,
+  9610,
+  9611,
+  9613,
+  9614,
+  9615,
+  9617,
+  9618,
+  9636,
+  9637,
+  9644,
+  9696,
+  9744,
+  9745,
+  9752,
+  9802,
+  9866,
+  9876,
+  10146,
+  10158,
+  10228,
+  10276,
+  10279,
+  10386,
+  10445,
+  10446,
+  10449,
+  10454,
+  10457,
+  10458,
+  10500,
+  10501,
+  10503,
+  10505,
+  10506,
+  10518,
+  10554,
+  10560,
+  10578,
+  10579,
+  10581,
+  10582,
+  10602,
+  10606,
+  10608,
+  10610,
+  10618,
+  10621,
+  10624,
+  10625,
+  10626,
+  10630,
+  10742,
+  10814,
+  10921,
+  10928,
+  10944,
+  11062
+ ],
+ "timing": {
+  "loadMs": 486,
+  "analyseMs": 255
+ },
+ "errors": []
+}
