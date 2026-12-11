@@ -44,8 +44,20 @@ h3{font-size:15px;font-weight:600;margin:0 0 10px}
 .rules li{margin:0 0 8px;break-inside:avoid}
 .rules .okline{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--grid)}
 @media (max-width:860px){.rules ol{columns:1}}
+.howto{margin-bottom:16px;padding:14px 20px}
+.howto summary{cursor:pointer;font-size:15px}
+.howto ol{margin:10px 0 0;padding-left:22px}
+.howto li{margin:0 0 8px}
+.typerow{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.typehint{margin:0 0 12px}
+.mapbox{margin-top:12px;display:none}
+.mapbox.show{display:block}
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 16px;margin-top:6px}
+.mapgrid label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.mapgrid select{font-size:12px;padding:3px 6px;max-width:150px}
+.chip.calc{border-color:#f3c9b2;background:var(--accent-soft)}
 /* upload */
-.steps{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:stretch}
+.steps{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:stretch}
 .drop{display:block;border:2px dashed #cfc8b6;border-radius:var(--radius);padding:28px;text-align:center;background:#fffdf8;transition:.15s;cursor:pointer}
 .drop.over{border-color:var(--accent);background:var(--accent-soft)}
 .drop strong{display:block;font-size:17px;margin-bottom:4px}
@@ -146,13 +158,31 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--ink-3);font-s
       <li><b>One kind of value per column.</b> For example, don’t mix “12 kg” and “5 boxes” in the same column.</li>
       <li><b>Descriptive column names.</b> Use “Marketing_Spend”, not “Col7” or “MS”.</li>
     </ol>
-    <div class="small muted okline">No need to clean these up, the system handles them: different date formats, “$” and “%” signs, “N/A” entries, inconsistent capitals, duplicate rows and typing errors.</div>
+    <div class="small muted okline">No need to clean these up, the system handles them: different date formats, “$” and “%” signs, “N/A” and “--” entries, inconsistent capitals, duplicate rows, typing errors, and the title rows, “#” notes and total rows that platform exports (Meta, LinkedIn, Google Ads, Mailchimp, GA4…) add around the table.</div>
   </section>
+
+  <!-- HOW TO USE -->
+  <details class="card howto" id="howto">
+    <summary><b>How to use this system</b> <span class="small muted">· 6 steps, about 2 minutes</span></summary>
+    <ol>
+      <li><b>Choose your data type</b> in Step 1 (sales, social media, paid ads, email, website, operations, or general). For marketing data, also choose the <b>platform</b> the file came from. This tells the system which columns to look for and which numbers to calculate for you.</li>
+      <li><b>Export the file as it is.</b> For platform data, use the platform’s own CSV or Excel export with one row per post, ad, campaign or day. Don’t edit it, but do check it follows the 6 rules above.</li>
+      <li><b>Load the file</b> and check the preview. Each column gets a label (number, date, category). For marketing data, check the <b>Column matching</b> box: if a column was matched wrongly or missed, fix it with the dropdowns.</li>
+      <li><b>Click Start Analysis.</b> The system picks the most useful metric (for example engagement rate for social posts or ROAS for ads). You can switch the metric at the top of the results.</li>
+      <li><b>Set your goal</b> on the Prescriptive tab: increase or decrease the metric. Costs default to “decrease”.</li>
+      <li><b>Read the tabs in order:</b> Descriptive (what happened) → Diagnostic (why) → Predictive (what next) → Prescriptive (what to do). Start with the “Key takeaways” box on each tab, and test any recommendation small before spending on it.</li>
+    </ol>
+  </details>
 
   <!-- STEP 1 + 2 -->
   <section class="steps">
     <div class="card">
       <h3>Step 1 · Load your data</h3>
+      <div class="typerow">
+        <label class="ctl">Data type <select id="dtype"></select></label>
+        <label class="ctl" id="platctl" style="display:none">Platform <select id="platform"></select></label>
+      </div>
+      <div class="small muted typehint" id="typehint"></div>
       <label class="drop" id="drop" for="file">
         <strong>📂 Click to choose a file, or drag it here</strong>
         <span class="muted small">Accepts .csv, .xlsx, .xls. Use one header row with one record per row.</span>
@@ -165,7 +195,9 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--ink-3);font-s
           <div><b id="fname"></b> <span class="muted small" id="fmeta"></span></div>
           <label class="ctl" id="sheetctl" style="display:none">Sheet <select id="sheet"></select></label>
         </div>
+        <div class="small muted" id="cleanNote"></div>
         <div class="chips" id="colchips"></div>
+        <div class="mapbox" id="mapbox"></div>
         <div class="tablewrap" style="margin-top:12px;max-height:220px" id="preview"></div>
       </div>
     </div>
@@ -310,7 +342,8 @@ function toNum(v){
   const n = Number(isPct ? s.slice(0,-1) : s.replace(/^\((.*)\)$/,'-$1'));
   return Number.isFinite(n) ? (isPct ? n/100 : n) : null;
 }
-const NUM_DATE = /^\s*(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4}|\d{2})(?!\d)(?:[ T](\d{1,2}):(\d{2}))?/;
+const NUM_DATE = /^\s*(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4}|\d{2})(?!\d)(?:[ T,]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp])?\.?[Mm]?\.?)?/;
+const hour12 = (h, ap) => { h = +(h||0); if (!ap) return h; ap = ap.toLowerCase(); return ap === 'p' ? (h % 12) + 12 : h % 12; };
 // For a column of dates like 03/04/2024, decide whether it is day/month (most of the world) or month/day (US)
 function dateOrder(vals){
   let dayFirst = 0, monthFirst = 0;
@@ -327,23 +360,23 @@ function toDate(v, order='DMY'){
   let d = null;
   if (v instanceof Date) d = v;
   else if (typeof v === 'string' && DATE_RE.test(v)){
-    const iso = v.trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-    if (iso) return new Date(Date.UTC(+iso[1], iso[2]-1, +iso[3]));
+    const iso = v.trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+    if (iso) return new Date(Date.UTC(+iso[1], iso[2]-1, +iso[3], +(iso[4]||0), +(iso[5]||0), +(iso[6]||0)));
     const m = v.match(NUM_DATE);
     if (m){ let [a, b] = [+m[1], +m[2]]; const day = order === 'MDY' ? b : a, mon = order === 'MDY' ? a : b;
       let yr = +m[3]; if (m[3].length === 2) yr += yr < 50 ? 2000 : 1900;
       if (mon < 1 || mon > 12 || day < 1 || day > 31) return null;
-      return new Date(Date.UTC(yr, mon-1, day, +(m[4]||0), +(m[5]||0))); }
+      return new Date(Date.UTC(yr, mon-1, day, hour12(m[4], m[7]), +(m[5]||0), +(m[6]||0))); }
     d = new Date(v);
   }
   if (!d || isNaN(d)) return null;
-  // store the wall-clock date/time as UTC so it never shifts with the viewer's time zone;
-  // snap values within 2h of midnight (spreadsheet time-zone rounding) to the nearest day
-  let ms = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds());
-  const r = ((ms % 864e5) + 864e5) % 864e5;
-  if (r < 72e5 || r > 864e5-72e5) ms = Math.round(ms/864e5)*864e5;
-  return new Date(ms);
+  // store the wall-clock date/time as UTC so it never shifts with the viewer's time zone
+  // (date-only columns are snapped to whole days in profile())
+  return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds()));
 }
+const dayKey = d => Math.floor(+d/864e5)*864e5;
+// GA4 and some other tools write dates as numbers like 20260701
+const isYmd = v => Number.isInteger(v) && v >= 19000101 && v <= 21001231 && Math.floor(v/100)%100 >= 1 && Math.floor(v/100)%100 <= 12 && v%100 >= 1 && v%100 <= 31;
 function profile(name, raw){
   const filled = raw.filter(v => v !== null && v !== undefined && String(v).trim() !== '');
   const nums = filled.map(toNum), numOK = nums.filter(v=>v!==null).length;
@@ -353,10 +386,21 @@ function profile(name, raw){
   if (!m) type = 'empty';
   else if (dateOK/m >= .8) type = 'date';
   else if (numOK/m >= .8) type = 'numeric';
-  let values;
+  let values, hasTime = false;
   if (type === 'numeric') values = raw.map(toNum);
   else if (type === 'date') values = raw.map(v => toDate(v, order));
   else values = raw.map(v => (v === null || v === undefined || String(v).trim()==='') ? null : String(v).trim().replace(/\s+/g,' '));
+  if (type === 'numeric' && numOK >= 3 && nums.every(v => v === null || isYmd(v))){
+    type = 'date'; values = values.map(v => v === null ? null : new Date(Date.UTC(Math.floor(v/1e4), Math.floor(v/100)%100 - 1, v%100)));
+  }
+  if (type === 'date'){
+    // a date-only column (spreadsheet dates can land an hour or two off midnight because of time zones): snap to whole days.
+    // Otherwise keep the time of day.
+    const ds = values.filter(Boolean), tod = d => ((+d % 864e5) + 864e5) % 864e5;
+    const near = ds.filter(d => tod(d) < 72e5 || tod(d) > 864e5-72e5).length;
+    if (near >= ds.length*.9) values = values.map(d => d && new Date(Math.round(+d/864e5)*864e5));
+    else hasTime = new Set(ds.map(d => d.getUTCHours())).size >= 3;
+  }
   // merge spelling variants that differ only in capitals or spaces ("urban " -> "Urban"), keeping the most common spelling
   let merged = [];
   if (type === 'category'){
@@ -368,11 +412,11 @@ function profile(name, raw){
   }
   const unique = new Set(values.filter(v=>v!==null).map(v => v instanceof Date ? +v : v)).size;
   // an all-unique integer column named like an ID is an identifier, not a measure
-  if (type === 'numeric' && unique === m && /(^|_|\s)(id|no|number|#|code)$/i.test(name)) type = 'id';
+  if (type === 'numeric' && (unique === m || mx(values.filter(ok).map(Math.abs)) > 1e12) && /(^|_|\s)(id|no|number|#|code)$/i.test(name)) type = 'id';
   if (type === 'category' && unique === m && m > 30) type = 'id';
-  return {name, type, values, missing: values.filter(v => v === null || v === undefined).length, unique, merged, order: type === 'date' ? order : null};
+  return {name, type, values, missing: values.filter(v => v === null || v === undefined).length, unique, merged, order: type === 'date' ? order : null, hasTime};
 }
-function loadRows(rows, fname){
+function loadRows(rows, fname, info = {}){
   for (const k in GOAL) delete GOAL[k];
   if (!rows.length) throw new Error('That sheet has no data rows.');
   const names = [...new Set(rows.flatMap(r => Object.keys(r)))].filter(n => !/^__EMPTY/.test(n));
@@ -380,8 +424,8 @@ function loadRows(rows, fname){
   const cols = names.map(n => profile(n, rows.map(r => r[n])));
   const seen = new Set(), dup = new Uint8Array(rows.length);
   rows.forEach((r,i) => { const key = JSON.stringify(names.map(n => r[n])); if (seen.has(key)) dup[i] = 1; else seen.add(key); });
-  DATA = {fname, rows, cols, n: rows.length, dup, dupCount: dup.reduce((a,b)=>a+b,0)};
-  renderFileInfo();
+  DATA = {fname, rows, baseCols: cols, cols, n: rows.length, dup, dupCount: dup.reduce((a,b)=>a+b,0), srcRow: info.srcRow || null, skipped: info.skipped || 0, totals: info.totals || []};
+  applyType(true);
   $('#startBtn').disabled = false;
   $('#startHint').textContent = `${rows.length.toLocaleString()} rows ready`;
   $('#results').classList.remove('show');
@@ -403,8 +447,311 @@ async function handleFile(file){
   } catch (e) { fail(e); }
 }
 function loadSheet(name, fname){
-  const rows = XLSX.utils.sheet_to_json(WB.Sheets[name], {defval:null, raw:true});
-  loadRows(rows, fname || DATA?.fname);
+  const aoa = XLSX.utils.sheet_to_json(WB.Sheets[name], {header:1, defval:null, raw:true, blankrows:false});
+  const t = tableFromAoA(aoa);
+  loadRows(t.rows, fname || DATA?.fname, t);
+}
+/* Find the real header row (platform exports often put titles, date ranges or "#" notes above it),
+   read the table under it, and drop total / summary rows. */
+const blank = v => v === null || v === undefined || String(v).trim() === '';
+function tableFromAoA(aoa){
+  const isComment = r => typeof r[0] === 'string' && /^\s*#/.test(r[0]);
+  const filled = r => r.reduce((k,v) => k + (blank(v) ? 0 : 1), 0);
+  const lines = aoa.map((r,i) => ({r: r || [], i})).filter(x => filled(x.r) > 0);
+  const widths = lines.filter(x => !isComment(x.r)).map(x => filled(x.r)).sort((a,b)=>a-b);
+  if (!widths.length) throw new Error('That sheet has no data rows.');
+  const typical = quant(widths, .75);
+  const isText = v => typeof v === 'string' && toNum(v) === null && !DATE_RE.test(v);
+  let h = -1;
+  for (let k=0; k<Math.min(lines.length-1, 30); k++){
+    const r = lines[k].r; if (isComment(r)) continue;
+    const cells = r.filter(v => !blank(v)), text = cells.filter(isText);
+    if (cells.length >= 2 && cells.length >= typical*.6 && text.length >= cells.length*.6 && filled(lines[k+1].r) >= typical*.6){ h = k; break; }
+  }
+  if (h < 0) h = lines.findIndex(x => !isComment(x.r));
+  const hdr = lines[h].r, width = mx(lines.slice(h).map(x => x.r.length)), names = [], seen = new Map();
+  for (let j=0;j<width;j++){
+    let nm = blank(hdr[j]) ? `Column ${j+1}` : String(hdr[j]).trim().replace(/\s+/g,' ');
+    const c = seen.get(nm) || 0; seen.set(nm, c+1); if (c) nm = `${nm} (${c+1})`;
+    names.push(nm);
+  }
+  const rows = [], srcRow = [];
+  for (let k=h+1; k<lines.length; k++){
+    const {r, i} = lines[k];
+    if (isComment(r)) break;                                                     // a new section of the export starts
+    if (r.every((v,j) => blank(v) ? blank(hdr[j]) : String(v).trim() === String(hdr[j] ?? '').trim())) break;   // header repeated: second table
+    const o = {}; names.forEach((nm,j) => o[nm] = r[j] ?? null); rows.push(o); srcRow.push(i+1);
+  }
+  const keepNames = names.filter((nm,j) => !blank(hdr[j]) || rows.some(o => !blank(o[nm])));
+  rows.forEach(o => names.forEach(nm => { if (!keepNames.includes(nm)) delete o[nm]; }));
+  // total / summary rows: labelled "Total", "Grand total", "Summary"..., or a first/last row that is the sum of the others
+  const LABEL = /^\s*(grand\s+)?totals?\b|^\s*total\s*[:\-–]|^\s*summary\b|^\s*all\s+(campaigns|ads|ad sets|rows|channels|posts)\b/i;
+  const keep = rows.map(o => !keepNames.slice(0, 4).some(nm => typeof o[nm] === 'string' && LABEL.test(o[nm])));
+  const parsed = new Map();
+  keepNames.forEach(nm => { let k=0, m=0; const v = rows.map(o => { if (blank(o[nm])) return null; m++; const x = toNum(o[nm]); if (x !== null) k++; return x; }); if (m && k/m >= .8) parsed.set(nm, v); });
+  if (rows.length >= 5) for (const pos of [0, 1]){
+    const idx = pos ? keep.lastIndexOf(true) : keep.indexOf(true); if (idx < 0) continue;
+    let match = 0, tested = 0;
+    parsed.forEach(vals => {
+      const v = vals[idx]; if (v === null) return;
+      let s = 0, cnt = 0; vals.forEach((w,i) => { if (i === idx || !keep[i] || w === null) return; s += w; cnt++; });
+      if (cnt < 2 || !s) return; tested++; if (Math.abs(v - s) <= .005*Math.abs(s)) match++;
+    });
+    if (match >= 2 && match >= tested*.4) keep[idx] = false;
+  }
+  const totals = srcRow.filter((_,i) => !keep[i]);
+  return {rows: rows.filter((_,i) => keep[i]), srcRow: srcRow.filter((_,i) => keep[i]), skipped: lines[h].i, totals};
+}
+/* ================================================================
+   Data types, platforms and column matching
+   ================================================================ */
+const TYPES = {
+  general:{label:'General (any table)', hint:'Any table with one record per row. The system finds the numbers, categories and dates on its own.'},
+  sales:{label:'Sales & revenue', hint:'Works best with: Date, Revenue or Sales, Units, Price, Discount, Marketing spend, and categories such as Region, Product or Channel.'},
+  social:{label:'Social media (organic)', unit:'post', hint:'One row per post. Works best with: Publish time, Post type, Impressions or Views, Reach, Likes or Reactions, Comments, Shares, Saves, Clicks.'},
+  paid:{label:'Paid advertising', unit:'row', hint:'One row per campaign, ad set or ad, ideally per day. Works best with: Day, Campaign, Campaign type or Objective, Amount spent, Impressions, Clicks, Results or Conversions, Conversion value.'},
+  email:{label:'Email marketing', unit:'email', hint:'One row per email campaign sent. Works best with: Send time, List or Segment, Recipients, Delivered, Opens, Clicks, Unsubscribes, Orders, Revenue.'},
+  web:{label:'Website analytics', unit:'row', hint:'One row per day (or per day and channel or device). Works best with: Date, Channel, Device, Sessions, Users, Engaged sessions, Key events or Conversions, Revenue.'},
+  ops:{label:'Operations & cost', hint:'Works best with: Date, a Cost or Time column, the volumes that drive it (orders, deliveries, hours) and categories such as Site, Team or Shift. The goal starts as “decrease”.'},
+};
+const MKT = new Set(['social','paid','email','web']);
+const UNIT = () => TYPES[DATA?.type]?.unit || 'row';
+// Standard metrics per data type. kind: date | cat | exposure (audience size) | action (a result) | money | cost (spend) | pct (a % rate) | ratio
+const R = (id, label, kind, ...pats) => ({id, label, kind, pats});
+const ROLES = {
+  social: [
+    R('date','Post date / time','date','publish(ed)? (time|date)','post(ed)? (date|time)','created( date| time)?','(video )?post time','date( time)?','time','day'),
+    R('post_type','Post type','cat','(post|content|media|video) type','type','format'),
+    R('impressions','Impressions / Views','exposure','(total |post )?impressions','impr','(video )?views','plays'),
+    R('reach','Reach','exposure','(post )?reach','accounts reached','unique (impressions|viewers)'),
+    R('likes','Likes / Reactions','action','(post )?(likes|reactions)'),
+    R('comments','Comments','action','comments','replies'),
+    R('shares','Shares','action','shares','reposts( and quotes)?','retweets','sends'),
+    R('saves','Saves','action','saves','saved','add to favorites','favorites','bookmarks'),
+    R('clicks','Clicks','action','(link |url |pin |outbound )?clicks'),
+    R('engagements','Engagements','action','(total )?engagements','interactions'),
+    R('followers','Follows gained','action','follows','(new )?followers( gained)?','subscribers( gained)?'),
+    R('engagement_rate','Engagement rate','pct','engagement rate( by (impressions|reach))?'),
+    R('ctr','Click-through rate','pct','ctr','click through rate'),
+  ],
+  paid: [
+    R('date','Day','date','day','date','reporting starts?','start date( in utc)?','week','month'),
+    R('campaign','Campaign','cat','campaign( name)?'),
+    R('adset','Ad set / Ad group','cat','ad (set|group)( name)?'),
+    R('ctype','Campaign type / Objective','cat','campaign (type|objective)','objective','(ad )?(type|format)','placement','creative type'),
+    R('spend','Amount spent','cost','amount spent','(total )?spen[dt]','cost','spend in account currency'),
+    R('impressions','Impressions','exposure','(paid )?impressions','impr'),
+    R('reach','Reach','exposure','reach'),
+    R('clicks','Clicks','action','(link )?clicks( all)?'),
+    R('conversions','Conversions / Results','action','results','(all )?conv(ersion)?s?','purchases','leads','website purchases'),
+    R('revenue','Conversion value','money','(all |total )?conv(ersion)? value','purchases? conversion value','(purchase )?revenue','sales'),
+    R('ctr','CTR','pct','ctr( link click through rate| all)?','click through rate'),
+    R('cpc','CPC','ratio','(avg )?cpc( cost per link click)?','cost per (link )?click'),
+    R('cpm','CPM','ratio','(avg )?cpm( cost per 1 000 impressions)?','cost per 1 000 impressions'),
+    R('cpa','Cost per conversion','ratio','cost per (result|conversion|purchase|lead)','cost (per )?conv','cpa'),
+    R('roas','ROAS','ratio','(purchase )?roas( return on ad spend)?','conv value cost','return on ad spend'),
+    R('conv_rate','Conversion rate','pct','conv(ersion)? rate'),
+  ],
+  email: [
+    R('date','Send time','date','send (date|time)( time)?','sent( at| date| on| time)?','date sent','(publish|delivery) date','date'),
+    R('list','List / Segment','cat','(list|audience|segment)( name)?','list segment'),
+    R('etype','Email type','cat','(campaign|email|message) type','type'),
+    R('recipients','Recipients','exposure','(total )?recipients','emails sent','sent','sends'),
+    R('delivered','Delivered','exposure','successful deliveries','delivered','deliveries'),
+    R('opens','Opens','action','(unique )?opens','(unique )?opened'),
+    R('clicks','Clicks','action','(unique )?clicks','(unique )?clicked'),
+    R('unsubs','Unsubscribes','action','unsubscribes','unsubscribed','unsubs'),
+    R('bounces','Bounces','action','(total |hard )?bounces','bounced'),
+    R('orders','Orders / Conversions','action','(unique )?placed orders?','orders','conversions','purchases'),
+    R('revenue','Revenue','money','(order |total )?revenue','sales'),
+    R('open_rate','Open rate','pct','(unique )?open rate'),
+    R('click_rate','Click rate','pct','(unique )?click rate','click through rate','ctr'),
+    R('ctor','Click-to-open rate','pct','click to open( rate)?','ctor'),
+    R('unsub_rate','Unsubscribe rate','pct','unsub(scribe)? rate'),
+    R('bounce_rate','Bounce rate','pct','bounce rate'),
+  ],
+  web: [
+    R('date','Date','date','date','day','week','month'),
+    R('channel','Channel','cat','(session |first user )?(default )?channel( group)?','(session )?source( medium)?','medium','marketing channel','channel type','referrer (type|source)'),
+    R('device','Device','cat','device( category)?'),
+    R('sessions','Sessions','exposure','sessions','visits','nb visits'),
+    R('users','Users','exposure','(total |active )?users','unique visitors'),
+    R('new_users','New users','exposure','new users'),
+    R('engaged','Engaged sessions','action','engaged sessions'),
+    R('views','Views','action','(screen )?(page )?views','pageviews'),
+    R('conversions','Key events / Conversions','action','key events','conversions','goal completions','transactions','purchases','orders','nb conversions'),
+    R('revenue','Revenue','money','(total |purchase |ecommerce )?revenue','(total |gross )?sales'),
+    R('engagement_rate','Engagement rate','pct','engagement rate'),
+    R('bounce_rate','Bounce rate','pct','bounce rate'),
+    R('conv_rate','Conversion rate','pct','(session )?(key event|conversion) rate'),
+    R('avg_time','Avg engagement time','ratio','average (engagement time|session duration)( per session)?','avg (session duration|time on page)'),
+  ],
+};
+// Rates that are usually large (20-80%): stored as fractions when every value is 1 or less
+const BIG_RATE = {email:['open_rate','bounce_rate','ctor'], web:['engagement_rate','bounce_rate']};
+// Platform-specific column names, checked before the generic ones
+const PLATFORMS = {
+  social: [['fbig','Facebook & Instagram (Meta Business Suite)',{date:['publish time'],impressions:['views','impressions'],likes:['reactions']}],
+    ['linkedin','LinkedIn Page',{date:['created date'],post_type:['content type','post type'],shares:['reposts'],followers:['follows']}],
+    ['tiktok','TikTok',{impressions:['video views'],saves:['add to favorites']}],
+    ['youtube','YouTube Studio',{impressions:['impressions'],followers:['subscribers'],ctr:['impressions click through rate']}],
+    ['x','X (Twitter)',{shares:['retweets','reposts'],comments:['replies'],clicks:['url clicks']}],
+    ['pinterest','Pinterest',{saves:['saves','pin saves'],clicks:['outbound clicks','pin clicks']}],
+    ['threads','Threads',{comments:['replies'],shares:['reposts','quotes']}],
+    ['hootsuite','Hootsuite',{}],['buffer','Buffer',{}],['sprout','Sprout Social',{}],['later','Later',{}],['other','Other / not listed',{}]],
+  paid: [['metaads','Meta Ads Manager',{spend:['amount spent'],conversions:['results'],revenue:['purchases conversion value'],date:['day','reporting starts']}],
+    ['liads','LinkedIn Campaign Manager',{spend:['total spent'],date:['start date in utc']}],
+    ['ttads','TikTok Ads Manager',{spend:['cost'],date:['by day']}],
+    ['gads','Google Ads',{spend:['cost'],conversions:['conversions'],revenue:['conv value'],ctype:['campaign type']}],
+    ['snap','Snapchat Ads',{impressions:['paid impressions'],conversions:['swipe ups']}],
+    ['pinads','Pinterest Ads',{spend:['spend in account currency']}],
+    ['xads','X Ads',{}],['other','Other / not listed',{}]],
+  email: [['mailchimp','Mailchimp',{date:['send date'],recipients:['total recipients'],delivered:['successful deliveries']}],
+    ['klaviyo','Klaviyo',{date:['send time'],orders:['(unique )?placed orders?']}],
+    ['hubspot','HubSpot',{date:['publish date','sent date']}],
+    ['brevo','Brevo',{}],['activecampaign','ActiveCampaign',{}],['cm','Campaign Monitor',{}],['other','Other / not listed',{}]],
+  web: [['ga4','Google Analytics 4 (GA4)',{conversions:['key events','conversions']}],
+    ['adobe','Adobe Analytics',{sessions:['visits'],users:['unique visitors']}],
+    ['matomo','Matomo',{sessions:['visits','nb visits']}],
+    ['shopify','Shopify analytics',{conversions:['orders'],revenue:['total sales']}],['other','Other / not listed',{}]],
+};
+// Calculated metrics: ratio = num / first available den × scale; sum = add up the parts
+const F = (id, name, kind, num, den, scale=1) => ({id, name, kind, num, den, scale});
+const FORMULAS = {
+  social:[F('engagements','Engagements','action',['likes','comments','shares','saves'],null), F('engagement_rate','Engagement rate (%)','pct',['engagements'],['reach','impressions'],100), F('ctr','CTR (%)','pct',['clicks'],['impressions'],100)],
+  paid:[F('ctr','CTR (%)','pct',['clicks'],['impressions'],100), F('cpc','CPC','ratio',['spend'],['clicks']), F('cpm','CPM','ratio',['spend'],['impressions'],1000),
+        F('cpa','Cost per conversion','ratio',['spend'],['conversions']), F('conv_rate','Conversion rate (%)','pct',['conversions'],['clicks'],100), F('roas','ROAS (×)','ratio',['revenue'],['spend'])],
+  email:[F('open_rate','Open rate (%)','pct',['opens'],['delivered','recipients'],100), F('click_rate','Click rate (%)','pct',['clicks'],['delivered','recipients'],100),
+         F('ctor','Click-to-open rate (%)','pct',['clicks'],['opens'],100), F('unsub_rate','Unsubscribe rate (%)','pct',['unsubs'],['delivered','recipients'],100)],
+  web:[F('engagement_rate','Engagement rate (%)','pct',['engaged'],['sessions'],100), F('conv_rate','Conversion rate (%)','pct',['conversions'],['sessions'],100), F('rev_per_session','Revenue per session','ratio',['revenue'],['sessions'])],
+};
+const PRIMARY_EXPOSURE = {social:['reach','impressions'], paid:['impressions'], email:['delivered','recipients'], web:['sessions','users']};
+const TARGETS = {social:['engagement_rate','engagements','reach','impressions'], paid:['roas','conversions','cpa','ctr','clicks'], email:['click_rate','open_rate','clicks','opens'], web:['conversions','revenue','sessions']};
+// Unmatched marketing columns that are clearly results (not something you set): kept out of the levers
+const MKT_RESULT = /forward|complaint|view|watch|play|click|like|reaction|follow|subscrib|save|share|repost|comment|repl|engag|conver|revenue|order|purchase|lead|session|user|visit|open|bounce|unsub|reach|impress|result|rate|ctr|cp[cma]|roas|value|deliver|recipient/i;
+
+const normName = s => String(s).toLowerCase().replace(/\((?:[a-z]{3}|[$€£¥])\)/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
+const NOT_COUNT = /\b(rate|ctr|cpc|cpm|cpa|roas|per|avg|average|ratio|percent|pct)\b/;
+const roleFits = (r, c) => r.kind === 'date' ? c.type === 'date' : r.kind === 'cat' ? c.type === 'category' || c.type === 'id'
+  : c.type === 'numeric' && !(['exposure','action','money','cost'].includes(r.kind) && (NOT_COUNT.test(normName(c.name)) || /[%\/]/.test(c.name)));
+function autoMap(type, plat, cols){
+  const roles = ROLES[type]; if (!roles) return {};
+  const extra = (PLATFORMS[type]?.find(p => p[0] === plat) || [])[2] || {};
+  const used = new Set(), map = {};
+  for (const r of roles){
+    const pats = [...(extra[r.id] || []), ...r.pats].map(p => new RegExp('^(?:'+p+')$'));
+    outer: for (const re of pats) for (const c of cols){
+      if (used.has(c.name) || !roleFits(r, c)) continue;
+      if (re.test(normName(c.name))){ map[r.id] = c.name; used.add(c.name); break outer; }
+    }
+  }
+  return map;
+}
+const mkCol = (name, type, values, extra={}) => ({name, type, values, missing: values.filter(v => v === null || v === undefined).length,
+  unique: new Set(values.filter(v => v !== null && v !== undefined)).size, merged: [], order: null, calc: true, ...extra});
+/* Apply the chosen data type: match columns to standard metrics, put rates on a 0-100 % scale,
+   calculate missing metrics (CTR, ROAS, open rate...) and add Day-of-week / Time-of-day columns. */
+function applyType(remap){
+  if (!DATA) return;
+  const type = $('#dtype').value, plat = $('#platform').value;
+  DATA.type = type; DATA.kind = {}; DATA.deriv = {}; DATA.roleCol = {}; DATA.dateName = null; DATA.primaryExposure = null;
+  if (remap || !DATA.map) DATA.map = autoMap(type, plat, DATA.baseCols);
+  const map = DATA.map, roles = ROLES[type] || [], roleById = new Map(roles.map(r => [r.id, r]));
+  const base = new Map(DATA.baseCols.map(c => [c.name, c]));
+  const raw = id => map[id] && base.get(map[id]);
+  const median = a => { const v = a.filter(ok).sort((x,y)=>x-y); return v.length ? quant(v, .5) : NaN; };
+  // work out a provided rate's scale (fraction or percent), by checking it against its parts when they exist
+  const fracScale = (r, c) => {
+    const fo = (FORMULAS[type] || []).find(f => f.id === r.id && f.den);
+    if (fo){ const nm = raw(fo.num[0]), dn = fo.den.map(raw).find(Boolean);
+      if (nm && dn){ const ratio = median(c.values.map((v,i) => ok(v) && ok(nm.values[i]) && dn.values[i] > 0 && nm.values[i] > 0 ? v / (nm.values[i]/dn.values[i]) : null));
+        if (ok(ratio)) return Math.abs(ratio - 1) < Math.abs(ratio - 100) ? 100 : 1; } }
+    const s = describe(c.values); if (!s.n) return 1;
+    return (BIG_RATE[type] || []).includes(r.id) ? (s.max <= 1 ? 100 : 1) : (s.max <= 1 && s.median < .2 ? 100 : 1);
+  };
+  const cols = DATA.baseCols.map(c => {
+    const rid = Object.keys(map).find(k => map[k] === c.name), r = rid && roleById.get(rid);
+    if (!r){ if (MKT.has(type) && c.type === 'numeric' && MKT_RESULT.test(c.name)) DATA.kind[c.name] = 'other'; return c; }
+    let col = c;
+    if (r.kind === 'pct' && c.type === 'numeric'){
+      const sc = fracScale(r, c), nm = /%/.test(c.name) ? c.name : `${c.name} (%)`;
+      if (sc !== 1 || nm !== c.name) col = {...c, name: nm, values: c.values.map(v => ok(v) ? v*sc : v), srcName: c.name};
+    }
+    DATA.kind[col.name] = r.kind; DATA.roleCol[rid] = col.name;
+    return col;
+  });
+  const have = new Set(cols.map(c => c.name)), byName = new Map(cols.map(c => [c.name, c]));
+  const derived = [];
+  for (const f of FORMULAS[type] || []){
+    const numCols = f.num.map(id => DATA.roleCol[id]).filter(Boolean).map(n => byName.get(n)).filter(c => c?.type === 'numeric');
+    const denName = f.den ? f.den.map(id => DATA.roleCol[id]).find(n => n && byName.get(n)?.type === 'numeric') : null;
+    if (DATA.roleCol[f.id]){   // the file already has it: remember what it is made of (for leak checks)
+      if (numCols.length){ const pv = byName.get(DATA.roleCol[f.id]).values, nv = numCols[0].values, dv = denName ? byName.get(denName).values : null;
+        const rel = dv ? median(pv.map((v,i) => ok(v) && ok(nv[i]) && dv[i] > 0 && nv[i] > 0 ? v / (nv[i]/dv[i]*f.scale) : null)) : NaN;
+        // the platform may define it differently (e.g. LinkedIn counts clicks and follows as engagements): then don't re-derive it
+        DATA.deriv[DATA.roleCol[f.id]] = {num: numCols.map(c => c.name), den: Math.abs(rel - 1) < .05 ? denName : null, scale: f.scale, provided: true}; }
+      continue;
+    }
+    let values;
+    if (!f.den){ if (numCols.length < 2) continue;
+      values = Array.from({length: DATA.n}, (_,i) => { const v = numCols.map(c => c.values[i]).filter(ok); return v.length ? v.reduce((a,b)=>a+b,0) : null; }); }
+    else { if (numCols.length !== 1 || !denName) continue;
+      const nv = numCols[0].values, dv = byName.get(denName).values;
+      values = nv.map((v,i) => ok(v) && ok(dv[i]) && dv[i] > 0 ? v / dv[i] * f.scale : null);
+      if (values.filter(ok).length < DATA.n*.3) continue; }
+    let nm = f.name; while (have.has(nm)) nm += ' (calc)';
+    const col = mkCol(nm, 'numeric', values); have.add(nm); byName.set(nm, col); derived.push(col);
+    DATA.kind[nm] = f.kind; DATA.roleCol[f.id] = nm;
+    DATA.deriv[nm] = {num: numCols.map(c => c.name), den: denName, scale: f.scale};
+  }
+  // date column, plus Day of week / Time of day for marketing data
+  const dc = DATA.roleCol.date ? byName.get(DATA.roleCol.date) : cols.find(c => c.type === 'date');
+  DATA.dateName = dc?.name || null;
+  const virt = [];
+  if (MKT.has(type) && dc){
+    const ds = dc.values.filter(Boolean), days = ds.map(d => +d);
+    const span = ds.length ? (mx(days) - mn(days))/864e5 : 0;
+    if (ds.length >= 40 && span >= 27 && new Set(ds.map(d => d.getUTCDay())).size >= 5)
+      virt.push(mkCol('Day of week', 'category', dc.values.map(d => d ? DAYS[d.getUTCDay()] : null), {virtual: 'day'}));
+    if (dc.hasTime){
+      const pad = h => String(h).padStart(2, '0'), blk = d => { const b = Math.floor(d.getUTCHours()/4)*4; return `${pad(b)}:00–${pad(b+4)}:00`; };
+      const tv = dc.values.map(d => d ? blk(d) : null);
+      if (new Set(tv.filter(Boolean)).size >= 3) virt.push(mkCol('Time of day', 'category', tv, {virtual: 'time'}));
+    }
+  }
+  DATA.primaryExposure = (PRIMARY_EXPOSURE[type] || []).map(id => DATA.roleCol[id]).find(Boolean) || null;
+  DATA.cols = [...cols, ...derived, ...virt];
+  renderFileInfo();
+}
+function renderMapBox(){
+  const box = $('#mapbox'), roles = ROLES[DATA.type];
+  if (!roles){ box.classList.remove('show'); box.innerHTML = ''; return; }
+  const opts = r => DATA.baseCols.filter(c => roleFits(r, c));
+  const calc = Object.entries(DATA.deriv).filter(([,d]) => !d.provided).map(([n]) => n);
+  box.classList.add('show');
+  box.innerHTML = `<b class="small">Column matching</b> <span class="small muted">· check that each metric points at the right column. Change any that are wrong.</span>
+    <div class="mapgrid">${roles.map(r => { const o = opts(r); if (!o.length && !DATA.map[r.id]) return '';
+      return `<label>${esc(r.label)}<select data-role="${r.id}"><option value="">— not in file —</option>${o.map(c => `<option ${DATA.map[r.id] === c.name ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>`; }).join('')}</div>
+    ${calc.length ? `<div class="small muted" style="margin-top:8px">Calculated for you: <b>${calc.map(esc).join(', ')}</b>.</div>` : ''}`;
+  box.querySelectorAll('select').forEach(s => s.onchange = () => {
+    const id = s.dataset.role;
+    for (const k in DATA.map) if (DATA.map[k] === s.value && k !== id) delete DATA.map[k];   // one column, one metric
+    if (s.value) DATA.map[id] = s.value; else delete DATA.map[id];
+    applyType(false); $('#results').classList.remove('show');
+  });
+}
+function initTypeControls(){
+  const dt = $('#dtype'), pl = $('#platform');
+  dt.innerHTML = Object.entries(TYPES).map(([k,t]) => `<option value="${k}">${esc(t.label)}</option>`).join('');
+  const sync = () => {
+    const P = PLATFORMS[dt.value];
+    $('#platctl').style.display = P ? '' : 'none';
+    pl.innerHTML = P ? P.map(([k,l]) => `<option value="${k}">${esc(l)}</option>`).join('') : '';
+    $('#typehint').textContent = TYPES[dt.value].hint;
+  };
+  sync();
+  dt.onchange = () => { sync(); if (DATA){ applyType(true); $('#results').classList.remove('show'); } };
+  pl.onchange = () => { if (DATA){ applyType(true); $('#results').classList.remove('show'); } };
 }
 function fail(e){
   $('#err').textContent = '⚠ ' + (e.message || e);
@@ -416,7 +763,12 @@ function renderFileInfo(){
   $('#fname').textContent = fname;
   $('#fmeta').textContent = `· ${n.toLocaleString()} rows · ${cols.length} columns`;
   const label = {numeric:'number', date:'date', category:'category', id:'identifier', empty:'empty'};
-  $('#colchips').innerHTML = cols.map(c => `<span class="chip ${c.type}"><b>${esc(c.name)}</b> · ${label[c.type]}</span>`).join('');
+  $('#colchips').innerHTML = cols.map(c => `<span class="chip ${c.calc ? 'calc' : c.type}"><b>${esc(c.name)}</b> · ${c.calc ? 'calculated' : label[c.type]}</span>`).join('');
+  const notes = [];
+  if (DATA.skipped) notes.push(`Skipped ${DATA.skipped} title or note row${DATA.skipped>1?'s':''} above the header row.`);
+  if (DATA.totals.length) notes.push(`Removed ${DATA.totals.length} total/summary row${DATA.totals.length>1?'s':''} (spreadsheet row${DATA.totals.length>1?'s':''} ${DATA.totals.slice(0,5).join(', ')}${DATA.totals.length>5?'…':''}) so ${DATA.totals.length>1?'they don’t':'it doesn’t'} count twice.`);
+  $('#cleanNote').textContent = notes.join(' ');
+  renderMapBox();
   const head = cols.map(c => `<th class="${c.type==='numeric'?'num':''}">${esc(c.name)}</th>`).join('');
   const body = rows.slice(0, 8).map((_, i) => '<tr>' + cols.map(c => {
     const v = c.values[i];
@@ -624,8 +976,10 @@ document.addEventListener('mousemove', e => {
    ================================================================ */
 const numCols = () => DATA.cols.filter(c => c.type === 'numeric');
 const catCols = () => DATA.cols.filter(c => c.type === 'category' && c.unique >= 2 && c.unique <= 40);
-const dateCol = () => DATA.cols.find(c => c.type === 'date');
+const dateCol = () => (DATA.dateName && DATA.cols.find(c => c.name === DATA.dateName && c.type === 'date')) || DATA.cols.find(c => c.type === 'date');
+const isRateCol = name => ['pct','ratio'].includes(DATA.kind?.[name]) || /%|\brate\b|\bratio\b|\bavg\b|average|per\b/i.test(name);
 const colBy = name => DATA.cols.find(c => c.name === name);
+const srow = i => DATA.srcRow ? DATA.srcRow[i] : i + 2;   // the row number in the user's spreadsheet
 const strength = r => !ok(r) ? 'n/a' : Math.abs(r) >= .7 ? 'strong' : Math.abs(r) >= .4 ? 'moderate' : Math.abs(r) >= .2 ? 'weak' : 'very weak';
 const card = (title, body, extra='') => `<div class="card chart">${title ? `<div class="chart-head"><h3>${title}</h3>${extra}</div>` : ''}${body}</div>`;
 const takeaways = items => `<div class="card takeaways"><h3>Key takeaways</h3><ul>${items.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
@@ -633,7 +987,10 @@ const tile = (k, v, s='') => `<div class="card tile"><div class="k">${k}</div><d
 
 function pickTarget(){
   const nc = numCols(); if (!nc.length) return null;
-  for (const k of ['sales','revenue','profit','income','amount','total','score','value','cost','price']){
+  for (const id of TARGETS[DATA.type] || []){ const nm = DATA.roleCol?.[id], c = nm && colBy(nm);
+    if (c && c.type === 'numeric' && c.values.filter(ok).length >= 10) return nm; }
+  const keys = DATA.type === 'ops' ? ['cost','expense','time','delay','hours','defect','error','waste'] : [];
+  for (const k of [...keys, 'sales','revenue','profit','income','amount','total','score','value','cost','price']){
     const hit = nc.find(c => c.name.toLowerCase().includes(k)); if (hit) return hit.name;
   }
   return nc[nc.length-1].name;
@@ -674,7 +1031,12 @@ function renderDescriptive(){
   // takeaways
   const tk = [];
   const target = $('#target').value;
-  if (target && st[target]) { const s = st[target]; tk.push(`<b>${esc(target)}</b> totals <b>${fmt(s.sum)}</b> across ${s.n.toLocaleString()} rows, averaging <b>${fmt(s.mean)}</b> (typical range ${fmt(s.q1)} – ${fmt(s.q3)}).`); }
+  if (target && st[target]) { const s = st[target], D = DATA.deriv?.[target];
+    if (isRateCol(target)){
+      let overallRate = '';
+      if (D?.den){ let a = 0, b = 0; const nv = colBy(D.num[0]).values, dv = colBy(D.den).values; nv.forEach((v,i) => { if (!DATA.dup[i] && ok(v) && ok(dv[i])){ a += v; b += dv[i]; } }); if (b > 0) overallRate = ` Across everything combined it is <b>${fmt(a/b*D.scale)}</b> (total ${esc(D.num[0])} ÷ total ${esc(D.den)}).`; }
+      tk.push(`<b>${esc(target)}</b> averages <b>${fmt(s.mean)}</b> per ${UNIT()} across ${s.n.toLocaleString()} rows (median ${fmt(s.median)}, typical range ${fmt(s.q1)} – ${fmt(s.q3)}).${overallRate}`);
+    } else tk.push(`<b>${esc(target)}</b> totals <b>${fmt(s.sum)}</b> across ${s.n.toLocaleString()} rows, averaging <b>${fmt(s.mean)}</b> (typical range ${fmt(s.q1)} – ${fmt(s.q3)}).`); }
   const skewed = nc.filter(c => Math.abs(st[c.name].skew) > 1);
   if (skewed.length) tk.push(`${skewed.map(c=>`<b>${esc(c.name)}</b>`).join(', ')} ${skewed.length>1?'are':'is'} lopsided (skewed), so the median is a fairer "typical" value than the average.`);
   const vary = nc.filter(c => st[c.name].mean && st[c.name].sd/Math.abs(st[c.name].mean) > .5);
@@ -691,9 +1053,10 @@ function renderDescriptive(){
 
   // summary table
   if (nc.length){
-    const rowsHtml = nc.map(c => { const s = st[c.name]; return `<tr><td><b>${esc(c.name)}</b></td><td class="num">${s.n.toLocaleString()}</td><td class="num">${fmt(s.mean)}</td><td class="num">${fmt(s.median)}</td><td class="num">${fmt(s.sd)}</td><td class="num">${fmt(s.min)}</td><td class="num">${fmt(s.q1)}</td><td class="num">${fmt(s.q3)}</td><td class="num">${fmt(s.max)}</td><td class="num">${fmt(s.sum)}</td><td class="num">${c.missing}</td></tr>`; }).join('');
+    const rowsHtml = nc.map(c => { const s = st[c.name]; return `<tr><td><b>${esc(c.name)}</b></td><td class="num">${s.n.toLocaleString()}</td><td class="num">${fmt(s.mean)}</td><td class="num">${fmt(s.median)}</td><td class="num">${fmt(s.sd)}</td><td class="num">${fmt(s.min)}</td><td class="num">${fmt(s.q1)}</td><td class="num">${fmt(s.q3)}</td><td class="num">${fmt(s.max)}</td><td class="num">${isRateCol(c.name) ? '—' : fmt(s.sum)}</td><td class="num">${c.missing}</td></tr>`; }).join('');
     html += `<div style="margin-top:16px">${card('Summary statistics', `<div class="tablewrap"><table><thead><tr><th>Column</th><th class="num">Count</th><th class="num">Average</th><th class="num">Median</th><th class="num">Std dev</th><th class="num">Min</th><th class="num">25th pct</th><th class="num">75th pct</th><th class="num">Max</th><th class="num">Total</th><th class="num">Missing</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`)}</div>`;
   }
+  html += funnelCard();
   html += `<div class="grid g2" style="margin-top:16px">`;
   if (nc.length) html += card('Distribution', `<div id="histBox"></div><div class="note">Each bar counts the rows that fall in that value range.</div>`, `<select id="histSel">${nc.map(c=>`<option ${c.name===target?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`);
   if (cc.length) html += card('Category breakdown', `<div id="catBox"></div>`, `<select id="catSel">${cc.map(c=>`<option>${esc(c.name)}</option>`).join('')}</select>`);
@@ -707,6 +1070,26 @@ function renderDescriptive(){
   if (nc.length){ drawHist(); $('#histSel').onchange = drawHist; }
   if (cc.length){ drawCat(); $('#catSel').onchange = drawCat; }
 }
+/* Marketing funnel: totals at each stage and the share that moves on to the next */
+const FUNNELS = {social:[['reach','impressions'],['engagements'],['clicks']], paid:[['impressions'],['clicks'],['conversions']],
+  email:[['delivered','recipients'],['opens'],['clicks'],['orders']], web:[['sessions'],['engaged'],['conversions']]};
+function funnelCard(){
+  const F = FUNNELS[DATA.type]; if (!F) return '';
+  const stages = F.map(ids => ids.map(id => DATA.roleCol?.[id]).find(n => n && colBy(n)?.type === 'numeric')).filter(Boolean);
+  if (stages.length < 2) return '';
+  const tot = n => colBy(n).values.reduce((t,v,i) => t + (!DATA.dup[i] && ok(v) ? v : 0), 0);
+  const T = stages.map(n => ({name:n, total: tot(n)}));
+  const extra = [];
+  const sp = DATA.roleCol?.spend && colBy(DATA.roleCol.spend) ? tot(DATA.roleCol.spend) : null, rv = DATA.roleCol?.revenue && colBy(DATA.roleCol.revenue) ? tot(DATA.roleCol.revenue) : null;
+  if (sp) { extra.push(`Total spend <b>${fmt(sp)}</b>`); const last = T[T.length-1]; if (last.total) extra.push(`cost per ${esc(last.name)} <b>${fmt(sp/last.total)}</b>`); }
+  if (rv) extra.push(`total ${esc(DATA.roleCol.revenue)} <b>${fmt(rv)}</b>`);
+  if (sp && rv) extra.push(`ROAS <b>${fmt(rv/sp, 2)}×</b>`);
+  const rows = T.map((s,i) => `<tr><td><b>${esc(s.name)}</b></td><td class="num">${fmt(s.total)}</td><td class="num">${i ? pct(s.total/(T[i-1].total||1), 2) : '—'}</td><td class="num">${i ? pct(s.total/(T[0].total||1), 2) : '100%'}</td></tr>`).join('');
+  const bars = hbars(T.map((s,i) => ({label:s.name, value:s.total, color: i ? 'var(--series-2)' : 'var(--series-1)', tip:`<b>${esc(s.name)}</b><br>${fmt(s.total)}${i ? `<br>${pct(s.total/(T[i-1].total||1),2)} of ${esc(T[i-1].name)}` : ''}`})));
+  const weakest = T.slice(1).map((s,i) => ({s, rate: s.total/(T[i].total||1), from: T[i]})).sort((a,b) => a.rate - b.rate)[0];
+  return `<div class="grid g2" style="margin-top:16px">${card('Funnel', bars)}${card('Funnel steps', `<div class="tablewrap" style="max-height:none"><table><thead><tr><th>Stage</th><th class="num">Total</th><th class="num">Of previous step</th><th class="num">Of first step</th></tr></thead><tbody>${rows}</tbody></table></div>`
+    + `<div class="note">${extra.length ? extra.join(' · ') + '. ' : ''}The biggest drop is from ${esc(weakest.from.name)} to ${esc(weakest.s.name)} (${pct(weakest.rate, 2)} make it through). Duplicate rows are not counted.</div>`)}</div>`;
+}
 function countBy(c){ const m = new Map(); c.values.forEach(v => { if (v !== null) m.set(v, (m.get(v)||0)+1); }); return [...m].sort((a,b)=>b[1]-a[1]); }
 function groupMean(cat, target){
   const m = new Map();
@@ -719,7 +1102,7 @@ function needTarget(el){ $(el).innerHTML = '<div class="card empty">This analysi
 function renderDiagnostic(target){
   if (!target) return needTarget('#p-diag');
   const T = colBy(target), nc = numCols(), cc = catCols(), overall = describe(T.values);
-  const leakNames = new Set((MODEL?.leaks || []).map(l => l.name));
+  const leakNames = new Set([...(MODEL?.leaks || []), ...(MODEL?.others || [])].map(l => l.name));
   const drivers = nc.filter(c => c.name !== target && !leakNames.has(c.name)).map(c => ({name:c.name, r:corr(c.values, T.values)})).filter(d => ok(d.r)).sort((a,b)=>Math.abs(b.r)-Math.abs(a.r));
   // best explaining category: largest spread of group means, weighted
   const segs = cc.map(c => { const g = groupMean(c, T).filter(x=>x.n>=2); const spread = g.length>1 ? g[0].mean - g[g.length-1].mean : 0; return {c, g, spread}; }).sort((a,b)=>b.spread-a.spread);
@@ -728,9 +1111,10 @@ function renderDiagnostic(target){
   const neg = drivers.find(d => d.r < -.2); if (neg && neg !== drivers[0]) tk.push(`<b>${esc(neg.name)}</b> works against ${esc(target)} (r = ${neg.r.toFixed(2)}).`);
   if (segs[0] && segs[0].spread > 0){ const s = segs[0]; const top = s.g[0], bot = s.g[s.g.length-1];
     tk.push(`By <b>${esc(s.c.name)}</b>, <b>${esc(top.label)}</b> averages ${fmt(top.mean)} against ${fmt(bot.mean)} for <b>${esc(bot.label)}</b>, a gap of ${pct((top.mean-bot.mean)/Math.abs(bot.mean||1),0)}.`); }
-  const AN = MODEL && !MODEL.error ? MODEL.anomalies : [];
-  if (AN.length) tk.push(`<b>${AN.length} row${AN.length>1?'s don’t':' doesn’t'} fit the pattern</b>: ${esc(target)} is far from what ${AN.length>1?'their':'its'} drivers predict (e.g. spreadsheet row ${AN[0].i+2} shows ${fmt(AN[0].actual)} where about ${fmt(AN[0].expected)} was expected).${unitHint(AN[0].actual, AN[0].expected)} These are likely typing errors. See the list below.`);
-  else if (overall.outliers) tk.push(`${overall.outliers} extreme value${overall.outliers>1?'s':''} in ${esc(target)} ${overall.outliers>1?'sit':'sits'} far outside the normal range. Check whether ${overall.outliers>1?'they are errors or real one-off events':'it is an error or a real one-off event'}.`);
+  const ALL = MODEL && !MODEL.error ? MODEL.anomalies : [], AN = ALL.filter(a => !a.breakout), BO = ALL.filter(a => a.breakout), U = UNIT();
+  if (BO.length) tk.push(`<b>${BO.length} breakout ${U}${BO.length>1?'s':''}</b> did far better than ${BO.length>1?'their':'its'} type, timing and audience size predict (e.g. spreadsheet row ${srow(BO[0].i)}: ${fmt(BO[0].actual)} against about ${fmt(BO[0].expected)} expected). Study ${BO.length>1?'them':'it'}: the topic, hook or format may be worth repeating.`);
+  if (AN.length) tk.push(`<b>${AN.length} row${AN.length>1?'s don’t':' doesn’t'} fit the pattern</b>: ${esc(target)} is far from what ${AN.length>1?'their':'its'} drivers predict (e.g. spreadsheet row ${srow(AN[0].i)} shows ${fmt(AN[0].actual)} where about ${fmt(AN[0].expected)} was expected).${unitHint(AN[0].actual, AN[0].expected)} ${BO.length ? 'These fell far short, so check them for typing errors.' : 'These are likely typing errors.'} See the list below.`);
+  else if (!BO.length && overall.outliers) tk.push(`${overall.outliers} extreme value${overall.outliers>1?'s':''} in ${esc(target)} ${overall.outliers>1?'sit':'sits'} far outside the normal range. Check whether ${overall.outliers>1?'they are errors or real one-off events':'it is an error or a real one-off event'}.`);
   tk.push(`<span class="muted">A link between two columns shows they move together. It does not prove that one causes the other.</span>`);
 
   let html = takeaways(tk);
@@ -738,7 +1122,7 @@ function renderDiagnostic(target){
   html += card(`What moves with ${esc(target)}?`, drivers.length
     ? hbars(drivers.slice(0,12).map(d => ({label:d.name, value:d.r, color: d.r>=0 ? 'var(--pos)' : 'var(--neg)', tip:`<b>${esc(d.name)}</b><br>r = ${d.r.toFixed(2)} · ${strength(d.r)} ${d.r>=0?'positive':'negative'}`})), {domain:[-1,1], valueFmt:v=>v.toFixed(2)})
       + `<div class="legend" style="margin-top:6px"><span><i class="sq" style="background:var(--pos)"></i>moves the same way</span><span><i class="sq" style="background:var(--neg)"></i>moves the opposite way</span></div>`
-      + (leakNames.size ? `<div class="note">Not shown: ${[...leakNames].map(esc).join(', ')}, which ${esc(target)} is calculated from.</div>` : '')
+      + (leakNames.size ? `<div class="note">Not shown: ${[...leakNames].map(esc).join(', ')}. ${MODEL?.others?.length ? `These are calculated from ${esc(target)} or are other results that happen alongside it.` : `${esc(target)} is calculated from ${leakNames.size > 1 ? 'them' : 'it'}.`}</div>` : '')
     : '<div class="empty">Add more numeric columns to see what moves with this metric.</div>');
   html += card(`${esc(target)} by segment`, cc.length ? `<div id="segBox"></div>` : '<div class="empty">No category columns (such as region or product) to compare.</div>',
     cc.length ? `<select id="segSel">${segs.map(s=>`<option>${esc(s.c.name)}</option>`).join('')}</select>` : '');
@@ -754,9 +1138,9 @@ function renderDiagnostic(target){
   }
   // anomalies
   const anomalies = nc.map(c => ({c, s: describe(c.values)})).filter(x => x.s.outliers);
-  if (AN.length){
-    const show = cc.slice(0, 2), dcol = dateCol();
-    html += `<div style="margin-top:16px">` + card(`Rows that don’t fit the pattern (${AN.length})`, `<div class="tablewrap"><table><thead><tr><th class="num">Spreadsheet row</th>${dcol?`<th>${esc(dcol.name)}</th>`:''}${show.map(c=>`<th>${esc(c.name)}</th>`).join('')}<th class="num">Actual ${esc(target)}</th><th class="num">Expected</th><th class="num">How far off</th></tr></thead><tbody>${AN.slice(0,50).map(a=>`<tr><td class="num">${a.i+2}</td>${dcol?`<td>${fdate(dcol.values[a.i])}</td>`:''}${show.map(c=>`<td>${esc(c.values[a.i] ?? '')}</td>`).join('')}<td class="num">${fmt(a.actual)}</td><td class="num">${fmt(a.expected)}</td><td class="num">${ratioTxt(a.actual, a.expected)}${a.filled?' *':''}</td></tr>`).join('')}</tbody></table></div><div class="note">"Expected" is what the prediction model says the row should be, given its other columns. Row numbers match your spreadsheet (headers on row 1). These rows are left out of the model and forecast.${AN.some(a=>a.filled)?' * This row has blank inputs, so they were filled with typical values to estimate it.':''}</div>`) + `</div>`;
+  if (ALL.length){
+    const show = cc.filter(c => !c.virtual).slice(0, 2), dcol = dateCol();
+    html += `<div style="margin-top:16px">` + card(BO.length ? `Breakouts and rows that don’t fit the pattern (${ALL.length})` : `Rows that don’t fit the pattern (${ALL.length})`, `<div class="tablewrap"><table><thead><tr><th class="num">Spreadsheet row</th>${dcol?`<th>${esc(dcol.name)}</th>`:''}${show.map(c=>`<th>${esc(c.name)}</th>`).join('')}<th class="num">Actual ${esc(target)}</th><th class="num">Expected</th><th class="num">How far off</th>${BO.length?'<th>Likely reason</th>':''}</tr></thead><tbody>${ALL.slice(0,50).map(a=>`<tr><td class="num">${srow(a.i)}</td>${dcol?`<td>${fdate(dcol.values[a.i])}</td>`:''}${show.map(c=>`<td>${esc(c.values[a.i] ?? '')}</td>`).join('')}<td class="num">${fmt(a.actual)}</td><td class="num">${fmt(a.expected)}</td><td class="num">${ratioTxt(a.actual, a.expected)}${a.filled?' *':''}</td>${BO.length?`<td>${a.breakout?'Breakout: far better than expected':'Check for a typing error'}</td>`:''}</tr>`).join('')}</tbody></table></div><div class="note">"Expected" is what the prediction model says the row should be, given its other columns. Row numbers match your spreadsheet. These rows are left out of the model and forecast.${AN.some(a=>a.filled)?' * This row has blank inputs, so they were filled with typical values to estimate it.':''}</div>`) + `</div>`;
   }
   html += `<div style="margin-top:16px">` + card('Extreme values by column', anomalies.length
     ? `<div class="tablewrap" style="max-height:none"><table><thead><tr><th>Column</th><th class="num">Extreme values</th><th class="num">Share</th><th class="num">Normal range</th></tr></thead><tbody>${anomalies.map(({c,s})=>`<tr><td>${esc(c.name)}</td><td class="num">${s.outliers}</td><td class="num">${pct(s.outliers/s.n)}</td><td class="num">${fmt(s.fenceLo)} to ${fmt(s.fenceHi)}</td></tr>`).join('')}</tbody></table></div><div class="note">A value counts as extreme when it is more than 3 times the middle-50% spread beyond the middle half. Lopsided columns are measured in percentage terms, so genuinely large values aren’t flagged just for being large.</div>`
@@ -806,6 +1190,11 @@ function findLeaks(T){
       out.set(pick.name, `${T.name} is calculated from it (${T.name} ≈ ${A.name} × ${B.name})`);
     }
   }
+  // metrics the system calculated (or the platform calculates) from other columns
+  const parts = nm => { const d = DATA.deriv?.[nm]; return d ? d.num.flatMap(x => [x, ...parts(x)]) : []; };
+  for (const nm of parts(T.name)) if (nm !== T.name && colBy(nm)) out.set(nm, `${T.name} is calculated from it`);
+  // ...and the other way round: a calculated metric built on the target
+  for (const [nm, d] of Object.entries(DATA.deriv || {})) if (nm !== T.name && (d.num.includes(T.name) || d.den === T.name) && colBy(nm)) out.set(nm, `it is calculated from ${T.name}`);
   return [...out].map(([name, why]) => ({name, why}));
 }
 /* Fixes 1 & 3: the model uses numeric AND category columns, plus a time trend so seasonal coincidences
@@ -815,20 +1204,34 @@ function findLeaks(T){
 function buildModel(target){
   const T = colBy(target), n = DATA.n, y = T.values, dc = dateCol();
   const leaks = findLeaks(T), leakSet = new Set(leaks.map(l => l.name));
-  const nums = numCols().filter(c => c.name !== target && !leakSet.has(c.name) && c.values.filter(ok).length >= n*.5)
+  // marketing data: other results (likes, clicks, opens...) happen together with the target, so they are not levers;
+  // keep one audience-size measure (reach, sessions...) as a control so posts are compared like-for-like
+  const others = [], K = DATA.kind || {}, mkt = MKT.has(DATA.type);
+  if (mkt){
+    const tk = K[target], spendIn = numCols().some(c => K[c.name] === 'cost' && c.name !== target && !leakSet.has(c.name));
+    numCols().forEach(c => { if (c.name === target || leakSet.has(c.name)) return; const k = K[c.name];
+      if (['action','pct','ratio','money','other'].includes(k)) others.push({name:c.name, why:'result'});
+      else if (k === 'exposure' && (c.name !== DATA.primaryExposure || ['exposure','cost'].includes(tk) || (DATA.type === 'paid' && spendIn)))
+        others.push({name:c.name, why: DATA.type === 'paid' && spendIn ? 'spend' : 'result'}); });
+  }
+  const otherSet = new Set(others.map(o => o.name));
+  const nums = numCols().filter(c => c.name !== target && !leakSet.has(c.name) && !otherSet.has(c.name) && c.values.filter(ok).length >= n*.5)
     .map(c => ({c, r: Math.abs(corr(c.values, y))})).filter(x => ok(x.r)).sort((a,b)=>b.r-a.r).slice(0, 10).map(x => x.c);
-  let cats = catCols().filter(c => c.unique <= 20 && c.values.filter(v => v !== null).length >= n*.5).slice(0, 6);
+  let cats = catCols().filter(c => c.unique <= 20 && c.values.filter(v => v !== null).length >= n*.5);
+  cats = [...cats.filter(c => !c.virtual).slice(0, 6), ...cats.filter(c => c.virtual)];
   // if every value of one category always comes with the same value of a broader one (each Depot has one Area_Type),
   // the model cannot tell them apart: keep the broader, more explainable column
   const nested = [];
   const determines = (A, B) => { const m = new Map(); let bad = 0, tot = 0;
     A.values.forEach((a,i) => { const b = B.values[i]; if (a === null || b === null) return; tot++; if (!m.has(a)) m.set(a, b); else if (m.get(a) !== b) bad++; });
     return tot && bad <= tot*.01; };
-  cats = cats.filter(A => { const by = cats.find(B => B !== A && B.unique < A.unique && determines(A, B));
+  // two columns that always go together one-to-one (e.g. "Send Weekday" and Day of week): keep one
+  const prefer = (B, A) => (!!B.virtual !== !!A.virtual) ? !!B.virtual : cats.indexOf(B) < cats.indexOf(A);
+  cats = cats.filter(A => { const by = cats.find(B => B !== A && determines(A, B) && (B.unique < A.unique || (B.unique === A.unique && determines(B, A) && prefer(B, A))));
     if (by){ nested.push({name:A.name, by:by.name}); return false; } return true; });
   // seasonal controls: day of week for daily data, month of year for monthly data over 2+ years
   let season = null;
-  if (dc){ const ds = [...new Set(dc.values.filter(Boolean).map(Number))].sort((a,b)=>a-b);
+  if (dc && !cats.some(c => c.virtual === 'day')){ const ds = [...new Set(dc.values.filter(Boolean).map(dayKey))].sort((a,b)=>a-b);
     const gaps = ds.slice(1).map((d,i)=>d-ds[i]).sort((a,b)=>a-b), g = gaps.length ? gaps[Math.floor(gaps.length/2)]/864e5 : 0;
     if (Math.abs(g-1) < .01 && ds.length >= 14) season = {key: d => d.getUTCDay(), names: DAYS, label:'day of week'};
     else if (g >= 27 && g <= 32 && ds.length >= 24) season = {key: d => d.getUTCMonth(), names: MONTHS, label:'month of year'}; }
@@ -856,19 +1259,26 @@ function buildModel(target){
     rowsIdx.push(i); X.push(row); Y.push(y[i]);
   }
   if (X.length < k + 10) return {error: `Only ${X.length} complete rows. At least ${k+10} are needed to build a reliable model.`, leaks};
+  // 'per' form (marketing counts): model the result per unit of audience size (e.g. key events per session),
+  // then multiply back. Channels and post types are then compared on their rates, as they really work.
+  const jExp = feats.findIndex(f => f.kind === 'num' && f.col.name === DATA.primaryExposure);
+  const exMean = jExp >= 0 ? X.reduce((t,r)=>t+r[jExp],0)/X.length : 1;
+  const tr = (form, v, r) => form === 'log' ? Math.log(v) : form === 'per' ? v / r[jExp] : v;
+  const wt = (form, r) => form === 'per' ? Math.sqrt(r[jExp]/exMean) : 1;     // evens out the noise of small vs large audiences
   const fitForm = (form, Xs, Ys) => {
-    const tY = form === 'log' ? Ys.map(Math.log) : Ys, m = fitOLS(Xs, tY);
+    const tY = Ys.map((v,i) => tr(form, v, Xs[i])), m = fitOLS(Xs, tY);
     if (!m) return null;
-    const res = Xs.map((r,i) => tY[i] - m.predict(r));
+    const raw = Xs.map((r,i) => tY[i] - m.predict(r)), res = raw.map((e,i) => e*wt(form, Xs[i]));
     const absr = res.map(Math.abs).sort((a,b)=>a-b), rsd = 1.4826*quant(absr, .5) || 1e-9;
-    const smear = form === 'log' ? res.reduce((s,e)=>s+Math.exp(e),0)/res.length : 0;
-    const s2 = res.reduce((t,e)=>t+e*e,0)/Math.max(1, res.length - m.beta.length);
-    return {m, res, rsd, s2, predict: r => form === 'log' ? Math.exp(m.predict(r))*smear : m.predict(r)};
+    const smear = form === 'log' ? raw.reduce((s,e)=>s+Math.exp(e),0)/raw.length : 0;
+    const s2 = raw.reduce((t,e)=>t+e*e,0)/Math.max(1, raw.length - m.beta.length);
+    return {m, res, rsd, s2, resid: (r, v) => (tr(form, v, r) - m.predict(r))*wt(form, r),
+      predict: r => form === 'log' ? Math.exp(m.predict(r))*smear : form === 'per' ? m.predict(r)*r[jExp] : m.predict(r)};
   };
   const evalForm = form => {
     const f0 = fitForm(form, X, Y); if (!f0) return null;
     let bad = new Set(); f0.res.forEach((e,i) => { if (Math.abs(e) > 5*f0.rsd) bad.add(i); });
-    if (bad.size > X.length*.02) bad = new Set();      // only rare breaks count as anomalies
+    if (bad.size > X.length*(['social','email'].includes(DATA.type) ? .04 : .02)) bad = new Set();      // only rare breaks count as anomalies (posts can go viral a little more often)
     const keep = X.map((_,i)=>i).filter(i => !bad.has(i));
     let testR2 = NaN, testMAE = NaN;
     if (keep.length >= 40){   // hold out the last 20% to score accuracy on rows the model hasn't seen
@@ -880,9 +1290,11 @@ function buildModel(target){
     return fin ? {form, fin, bad, keep, testR2, testMAE} : null;
   };
   const forms = ['linear']; if (Y.every(v => v > 0) && describe(Y).skew > .5) forms.push('log');
+  if (jExp >= 0 && !['pct','ratio'].includes(DATA.kind?.[target]) && X.every(r => r[jExp] > 0)) forms.push('per');
   const cands = forms.map(evalForm).filter(Boolean);
   if (!cands.length) return {error: 'The model could not be fitted. Some columns may be exact copies of each other.', leaks};
-  const score = c => ok(c.testR2) ? c.testR2 : -Infinity;
+  // marketing results scale with audience size, so the rate-based form wins ties (within 1 point of accuracy)
+  const score = c => ok(c.testR2) ? c.testR2 + (c.form === 'per' ? .01 : 0) : -Infinity;
   cands.sort((a,b) => score(b) - score(a));
   const best = cands[0], predict = best.fin.predict;
   const dg = invDiag(best.fin.m.A), tstat = j => dg ? best.fin.m.beta[j+1] / Math.sqrt(best.fin.s2*Math.max(dg[j+1],1e-300)) : Infinity;
@@ -893,15 +1305,17 @@ function buildModel(target){
   const effects = feats.map((f,j) => ({f,j})).filter(x => x.f.kind === 'num').map(({f,j}) => {
     const s = colStat(j), r = [...base]; r[j] += s.sd; return {name:f.name, j, sd:s.sd, min:s.min, max:s.max, mean:s.mean, effect: predict(r) - p0, t: tstat(j)};
   }).sort((a,b)=>Math.abs(b.effect)-Math.abs(a.effect));
+  const kept = best.keep.map(k => rowsIdx[k]);
   const catEffects = catInfo.map(ci => {
-    const levels = ci.levels.map(l => { const j = ci.idx.get(l); if (j === undefined) return {level:l, effect:0};
-      const r = [...base]; r[j] = 1; return {level:l, j, effect: predict(r) - p0, t: tstat(j)}; }).sort((a,b)=>b.effect-a.effect);
-    return {col:ci.col.name, base:ci.base, idx:ci.idx, levels, spread: levels[0].effect - levels[levels.length-1].effect};
+    const cnt = new Map(); kept.forEach(i => { const v = ci.col.values[i]; cnt.set(v, (cnt.get(v)||0)+1); });
+    const levels = ci.levels.map(l => { const j = ci.idx.get(l); if (j === undefined) return {level:l, effect:0, n: cnt.get(l)||0};
+      const r = [...base]; r[j] = 1; return {level:l, j, effect: predict(r) - p0, t: tstat(j), n: cnt.get(l)||0}; }).sort((a,b)=>b.effect-a.effect);
+    return {col:ci.col.name, virtual: ci.col.virtual, base:ci.base, idx:ci.idx, levels, spread: levels[0].effect - levels[levels.length-1].effect};
   }).sort((a,b)=>b.spread-a.spread);
   const anomalies = [...best.bad].map(j => ({i: rowsIdx[j], actual: Y[j], expected: predict(X[j])}));
   // also check rows the model couldn't train on because of blank inputs: fill blanks with averages / most common value
   if (best.bad.size){
-    const used = new Set(rowsIdx), tf = v => best.form === 'log' ? Math.log(v) : v;
+    const used = new Set(rowsIdx);
     for (let i=0;i<n;i++){
       if (used.has(i) || DATA.dup[i] || !ok(y[i]) || (best.form === 'log' && y[i] <= 0)) continue;
       const row = [...base];
@@ -909,12 +1323,15 @@ function buildModel(target){
         else if (f.kind === 'time' && dc.values[i]) row[j] = (+dc.values[i] - t0)/864e5;
         else if (f.kind === 'season' && dc.values[i]) row[j] = season.key(dc.values[i]) === f.q ? 1 : 0; });
       for (const ci of catInfo){ const j = ci.idx.get(ci.col.values[i]); if (j !== undefined) row[j] = 1; }
-      if (Math.abs(tf(y[i]) - best.fin.m.predict(row)) > 5*best.fin.rsd) anomalies.push({i, actual: y[i], expected: predict(row), filled: true});
+      if (best.form === 'per' && !(row[jExp] > 0)) continue;
+      if (Math.abs(best.fin.resid(row, y[i])) > 5*best.fin.rsd) anomalies.push({i, actual: y[i], expected: predict(row), filled: true});
     }
   }
   anomalies
     .sort((a,b) => Math.abs(b.actual-b.expected)/Math.abs(b.expected||1) - Math.abs(a.actual-a.expected)/Math.abs(a.expected||1));
-  return {target, feats, form: best.form, predict, base, p0, effects, catEffects, leaks, anomalies,
+  // social posts and emails that far beat the prediction are breakouts (went viral), not typing errors
+  if (['social','email'].includes(DATA.type)) anomalies.forEach(a => a.breakout = a.actual > a.expected);
+  return {target, feats, others, form: best.form, predict, base, p0, effects, catEffects, leaks, anomalies,
     anomalySet: new Set(anomalies.map(a=>a.i)), fitR2: r2(Yk, yhat), testR2: best.testR2, testMAE: best.testMAE,
     mae: Yk.reduce((s,v,i)=>s+Math.abs(v-yhat[i]),0)/Yk.length, Yk, yhat, n: Xk.length,
     nNum: nums.length, nCat: cats.length, hasTime: !!dc, season: season?.label, nested, tried: cands.map(c => ({form:c.form, testR2:c.testR2}))};
@@ -922,10 +1339,12 @@ function buildModel(target){
 function timeSeries(target, agg){
   const T = colBy(target), dc = dateCol(), skip = i => DATA.dup[i] || (MODEL?.anomalySet && MODEL.target === target && MODEL.anomalySet.has(i));
   if (dc){
-    const m = new Map();
-    dc.values.forEach((d,i) => { const y = T.values[i]; if (!d || !ok(y) || skip(i)) return; const k = +d; const g = m.get(k) || {s:0,n:0}; g.s += y; g.n++; m.set(k,g); });
+    const m = new Map(), D = DATA.deriv?.[target], W = agg === 'weighted' && D?.den ? {num: colBy(D.num[0]).values, den: colBy(D.den).values, sc: D.scale} : null;
+    dc.values.forEach((d,i) => { const y = T.values[i]; if (!d || !ok(y) || skip(i)) return; const k = dayKey(d); const g = m.get(k) || {s:0,n:0,a:0,b:0}; g.s += y; g.n++;
+      if (W && ok(W.num[i]) && ok(W.den[i])){ g.a += W.num[i]; g.b += W.den[i]; } m.set(k,g); });
     const keys = [...m.keys()].sort((a,b)=>a-b);
-    const series = keys.map(k => ({t:k, x: fdate(new Date(k)), y: agg === 'avg' ? m.get(k).s/m.get(k).n : m.get(k).s}));
+    const val = g => W ? (g.b > 0 ? g.a/g.b*W.sc : g.s/g.n) : agg === 'avg' ? g.s/g.n : g.s;
+    const series = keys.map(k => ({t:k, x: fdate(new Date(k)), y: val(m.get(k))}));
     const gaps = keys.slice(1).map((k,i)=>k-keys[i]).sort((a,b)=>a-b), stepMs = gaps.length ? gaps[Math.floor(gaps.length/2)] : 864e5;
     return {series, dated:true, stepMs, label: dc.name};
   }
@@ -971,28 +1390,30 @@ function forecast(ts, h){
     const order = rel.map((v,q)=>q).sort((a,b)=>rel[b]-rel[a]);
     const near = (q0, sign) => order.filter(q => sign*rel[q] > 0 && Math.abs(rel[q]-rel[q0]) <= .1*Math.abs(rel[q0])).sort((a,b)=>period===7 ? (a+6)%7-(b+6)%7 : a-b).map(q => names[q]).join(' & ');
     season = {label, names, rel, best: order[0], worst: order[order.length-1], bestNames: near(order[0], 1) || names[order[0]], worstNames: near(order[order.length-1], -1) || names[order[order.length-1]], avg: s.reduce((t,d)=>t+d.y,0)/n}; }
-  return {fit:{b: M.beta[1]}, fitted: s.map((d,i)=>({x:d.x, y:M.fitted[i]})), fc, r2: r2(s.map(d=>d.y), M.fitted), season};
+  return {fit:{b: M.beta[1], t: M.beta[1] / (M.sd/Math.sqrt(sxx||1) || 1e-12)}, fitted: s.map((d,i)=>({x:d.x, y:M.fitted[i]})), fc, r2: r2(s.map(d=>d.y), M.fitted), season};
 }
-const formName = f => f === 'log' ? 'multiplicative (effects scale in percentages)' : 'additive (effects add up in fixed amounts)';
+const formName = f => f === 'log' ? 'multiplicative (effects scale in percentages)' : f === 'per' ? `rate-based (results per unit of ${DATA.primaryExposure}, so groups are compared on their rates)` : 'additive (effects add up in fixed amounts)';
 function renderPredictive(target){
   if (!target) return needTarget('#p-pred');
-  const dc = dateCol();
+  const dc = dateCol(), D = DATA.deriv?.[target], rate = isRateCol(target);
+  const aggOpts = D?.den ? [['weighted','Overall rate'],['avg','Average']] : rate ? [['avg','Average'],['sum','Total']] : [['sum','Total'],['avg','Average']];
+  const defAgg = aggOpts[0][0];
   const draw = () => {
-    const agg = $('#aggSel')?.value || 'sum';
+    const agg = $('#aggSel')?.value || defAgg;
     const ts = timeSeries(target, agg);
     if (ts.series.length < 6){ $('#fcBox').innerHTML = '<div class="empty">At least 6 data points are needed to show a trend.</div>'; return null; }
     const h = clamp(Math.round(ts.series.length*.2), 3, 24), F = forecast(ts, h);
     $('#fcBox').innerHTML = lineChart('fcChart', ts.series, F.fitted, F.fc, ts.label);
     bindLine('fcChart');
     const end = F.fc[F.fc.length-1], total = F.fc.reduce((t,d)=>t+d.y,0);
-    $('#fcNote').innerHTML = `Over the next ${h} periods, ${esc(target)} is projected to total about <b>${fmt(total)}</b>, with the last period at about <b>${fmt(end.y)}</b> (likely range ${fmt(end.lo)} – ${fmt(end.hi)}). The model line explains ${pct(Math.max(0,F.r2),0)} of the ups and downs${F.season ? ` using the trend plus the ${F.season.label} pattern` : ''}.`;
+    $('#fcNote').innerHTML = `Over the next ${h} periods, ${esc(target)} is projected to ${agg === 'sum' ? `total about <b>${fmt(total)}</b>` : `average about <b>${fmt(total/h)}</b>`}, with the last period at about <b>${fmt(end.y)}</b> (likely range ${fmt(end.lo)} – ${fmt(end.hi)}). ${agg === 'weighted' ? `Each date’s value is the overall rate for that date (${esc(D.num[0])} ÷ ${esc(D.den)}), so busy days count more. ` : ''}The model line explains ${pct(Math.max(0,F.r2),0)} of the ups and downs${F.season ? ` using the trend plus the ${F.season.label} pattern` : ''}.`;
     $('#seasonBox').innerHTML = F.season ? card(`${F.season.label === 'weekly' ? 'Day-of-week' : 'Month-of-year'} pattern`, hbars(F.season.rel.map((v,q)=>({label:F.season.names[q], value:v, color: v>=0?'var(--pos)':'var(--neg)', tip:`<b>${F.season.names[q]}</b><br>${signed(v)} vs an average ${F.season.label==='weekly'?'day':'month'} (${pct(v/Math.abs(F.season.avg||1))})`}))) + `<div class="note">How far each ${F.season.label==='weekly'?'day':'month'} usually sits above or below average, after removing the trend.</div>`) : '';
     return {F, ts, end, h};
   };
   let html = `<div id="predTk"></div>`;
   html += `<div style="margin-top:16px">` + card(`${esc(target)} over ${dc ? 'time' : 'row order'} + forecast`,
     `<div class="legend" style="margin-bottom:6px"><span><i style="background:var(--series-1)"></i>Actual</span><span><i style="background:#9a9a9a"></i>Model fit</span><span><i style="background:var(--series-2)"></i>Forecast</span><span><i class="sq" style="background:var(--series-2);opacity:.25"></i>95% likely range</span></div><div id="fcBox"></div><div class="note" id="fcNote"></div>`,
-    dc ? `<label class="ctl">Combine rows per date <select id="aggSel"><option value="sum">Total</option><option value="avg">Average</option></select></label>` : '') + `</div>`;
+    dc ? `<label class="ctl">Combine rows per date <select id="aggSel">${aggOpts.map(([v,l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>` : '') + `</div>`;
   if (MODEL && !MODEL.error){
     const pts = MODEL.Yk.map((y,i)=>({x: MODEL.yhat[i], y}));
     html += `<div class="grid g2" style="margin-top:16px">`;
@@ -1011,7 +1432,8 @@ function renderPredictive(target){
   }
   const run = () => {
     const r = draw(), tk = [];
-    if (r){ tk.push(`The overall trend is <b>${r.F.fit.b > 0 ? 'upward' : 'downward'}</b>: about ${signed(r.F.fit.b)} per period.`);
+    if (r){ const avgY = r.ts.series.reduce((t,d)=>t+d.y,0)/r.ts.series.length, flat = Math.abs(r.F.fit.t) < 2 || Math.abs(r.F.fit.b*r.ts.series.length) < .05*Math.abs(avgY||1);
+      tk.push(flat ? `There is <b>no clear trend</b>: ${esc(target)} moved up and down but did not drift by a meaningful amount over the period.` : `The overall trend is <b>${r.F.fit.b > 0 ? 'upward' : 'downward'}</b>: about ${signed(r.F.fit.b)} per period.`);
       if (r.F.season){ const S = r.F.season, unit = S.label === 'weekly' ? 'day' : 'month';
         tk.push(`There is a clear ${S.label} pattern. ${esc(target)} is highest in <b>${S.bestNames}</b> (about ${signed(S.rel[S.best])} vs an average ${unit}) and lowest in <b>${S.worstNames}</b> (${signed(S.rel[S.worst])}). The forecast includes this pattern.`); } }
     if (MODEL && !MODEL.error){
@@ -1021,8 +1443,13 @@ function renderPredictive(target){
       tk.push(`Predictions are typically off by about <b>±${fmt(ok(MODEL.testMAE)?MODEL.testMAE:MODEL.mae)}</b> per row. The best fit was ${formName(MODEL.form)}.`);
       if (MODEL.season) tk.push(`The model also allows for the ${MODEL.season} (for example, busy days or seasons), so seasonal coincidences aren’t mistaken for causes.`);
       MODEL.nested.forEach(x => tk.push(`<b>${esc(x.name)}</b> was not used separately because each ${esc(x.name)} always has the same <b>${esc(x.by)}</b>, so their effects can’t be told apart. The model uses ${esc(x.by)} instead.`));
-      MODEL.leaks.forEach(l => tk.push(`<b>${esc(l.name)}</b> was left out because ${esc(l.why)}. It would predict perfectly but it is a result, not a lever.`));
-      if (MODEL.anomalies.length) tk.push(`${MODEL.anomalies.length} row${MODEL.anomalies.length>1?'s':''} that badly break the pattern ${MODEL.anomalies.length>1?'were':'was'} set aside so ${MODEL.anomalies.length>1?'they don’t':'it doesn’t'} distort the model or forecast (listed in the Diagnostic tab).`);
+      const byWhy = new Map(); MODEL.leaks.forEach(l => byWhy.set(l.why, [...(byWhy.get(l.why) || []), l.name]));
+      byWhy.forEach((names, why) => tk.push(names.length === 1 ? `<b>${esc(names[0])}</b> was left out because ${esc(why)}. It would predict perfectly but it is a result, not a lever.`
+        : `${names.map(n => `<b>${esc(n)}</b>`).join(', ')} were left out because ${esc(why.replace(/\bit\b/, 'them'))}. They would predict perfectly but they are results, not levers.`));
+      const oth = w => MODEL.others.filter(o => o.why === w).map(o => `<b>${esc(o.name)}</b>`);
+      if (oth('result').length) tk.push(`${oth('result').join(', ')} ${oth('result').length > 1 ? 'were' : 'was'} left out: ${oth('result').length > 1 ? 'they are' : 'it is'} other results that happen at the same time as ${esc(target)}, not something you set in advance.${DATA.primaryExposure && MODEL.effects.some(e => e.name === DATA.primaryExposure) ? ` <b>${esc(DATA.primaryExposure)}</b> stays in as the audience size, so ${UNIT()}s are compared like-for-like.` : ''}`);
+      if (oth('spend').length) tk.push(`${oth('spend').join(', ')} ${oth('spend').length > 1 ? 'were' : 'was'} left out because ${oth('spend').length > 1 ? 'they come' : 'it comes'} from the money spent. The model credits spend directly.`);
+      if (MODEL.anomalies.length) tk.push(`${MODEL.anomalies.length} row${MODEL.anomalies.length>1?'s':''} that badly break${MODEL.anomalies.length>1?'':'s'} the pattern ${MODEL.anomalies.length>1?'were':'was'} set aside so ${MODEL.anomalies.length>1?'they don’t':'it doesn’t'} distort the model or forecast (listed in the Diagnostic tab).`);
     } else if (MODEL?.error) tk.push(MODEL.error);
     if (DATA.dupCount) tk.push(`${DATA.dupCount} duplicate row${DATA.dupCount>1?'s were':' was'} ignored.`);
     $('#predTk').innerHTML = takeaways(tk); if (MODEL) MODEL.trend = r;
@@ -1032,29 +1459,65 @@ function renderPredictive(target){
 
 /* ---------- 4. PRESCRIPTIVE ---------- */
 const GOAL = {};
+function defaultGoal(t){
+  const rid = Object.keys(DATA.roleCol || {}).find(r => DATA.roleCol[r] === t);
+  if (['cpa','cpc','cpm','unsub_rate','bounce_rate','unsubs','bounces','spend'].includes(rid)) return 'min';
+  if (rid && rid !== 'date') return 'max';   // any other marketing metric (ROAS, conversions, rates...) is better higher
+  if (DATA.type === 'ops') return /revenue|sales|profit|output|throughput|on.?time|score|satisf|yield|utili[sz]ation|units|orders|deliveries/i.test(t) ? 'max' : 'min';
+  return /cost|expense|churn|defect|error|complaint|loss|time|delay|\bcp[acm]\b|unsub|bounce/i.test(t) ? 'min' : 'max';
+}
 function renderPrescriptive(target){
   if (!target) return needTarget('#p-pres');
-  const goalSel = GOAL[target] || (/cost|expense|churn|defect|error|complaint|loss|time|delay/i.test(target) ? 'min' : 'max');
+  const goalSel = GOAL[target] || defaultGoal(target);
   const up = goalSel === 'max', T = colBy(target), overall = describe(T.values), recs = [];
-  const want = up ? 'raise' : 'lower', M = MODEL && !MODEL.error ? MODEL : null;
+  const want = up ? 'raise' : 'lower', M = MODEL && !MODEL.error ? MODEL : null, U = UNIT(), K = DATA.kind || {}, mkt = MKT.has(DATA.type);
   // 1. levers: model effects with everything else (categories, time) held steady
   if (M){
     // volume columns (deliveries, orders, customers...) are the business itself, not something to cut: report their unit effect instead
-    const isVol = e => OUTCOME_RE.test(e.name) && !LEVER_RE.test(e.name);
+    const isVol = e => !mkt && OUTCOME_RE.test(e.name) && !LEVER_RE.test(e.name);
+    const isExp = e => K[e.name] === 'exposure';   // audience size: context, not a lever
     const sig = M.effects.filter(e => Math.abs(e.t) >= 3 && Math.abs(e.effect) >= .005*Math.abs(M.p0));
     const vols = sig.filter(e => isVol(e) && ((e.effect > 0) !== up));
-    sig.filter(e => !vols.includes(e)).slice(0, 3).forEach((l,i) => {
+    sig.filter(e => !vols.includes(e) && !isExp(e)).slice(0, 3).forEach((l,i) => {
       const helpful = (l.effect > 0) === up, act = helpful ? 'Increase' : 'Reduce';
-      recs.push({p: i===0 ? 'hi' : 'md', t: `${act} ${esc(l.name)}`, d: `Lever #${i+1}. A ${helpful?'rise':'cut'} of ${fmt(l.sd)} (one typical step) is linked to a <b>${signed(Math.abs(l.effect)*(up?1:-1))}</b> change in ${esc(target)} per row (${pct(Math.abs(l.effect)/Math.abs(M.p0||1),0)}), which ${want}s it. This holds after allowing for ${M.nCat ? 'category differences, ' : ''}other inputs${M.hasTime ? ' and the time trend' : ''}. Test it with a small pilot before rolling it out.`});
+      if (K[l.name] === 'cost' && isRateCol(target)) {
+        recs.push({p: i===0 ? 'hi' : 'md', t: helpful ? `Increase ${esc(l.name)} step by step` : `Watch for diminishing returns on ${esc(l.name)}`, d: helpful
+          ? `Each extra ${fmt(l.sd)} of ${esc(l.name)} is linked to a <b>${signed(Math.abs(l.effect)*(up?1:-1))}</b> change in ${esc(target)} per ${U}, with everything else held steady. Raise budgets in steps of 10–20% and check ${esc(target)} after each step.`
+          : `Each extra ${fmt(l.sd)} of ${esc(l.name)} is linked to <b>${signed(l.effect)}</b> ${esc(target)} per ${U} (${pct(Math.abs(l.effect)/Math.abs(M.p0||1),0)}), with everything else held steady. Extra budget is reaching less responsive people. Rather than raising every budget, move money to the best-performing ${M.catEffects[0] ? esc(M.catEffects[0].col) + ' values' : 'campaigns'} below, and cap spend where ${esc(target)} starts to fall.`});
+        return;
+      }
+      recs.push({p: i===0 ? 'hi' : 'md', t: `${act} ${esc(l.name)}`, d: `Lever #${i+1}. A ${helpful?'rise':'cut'} of ${fmt(l.sd)} (one typical step) is linked to a <b>${signed(Math.abs(l.effect)*(up?1:-1))}</b> change in ${esc(target)} per ${U} (${pct(Math.abs(l.effect)/Math.abs(M.p0||1),0)}), which ${want}s it. This holds after allowing for ${M.nCat ? 'category differences, ' : ''}other inputs${M.hasTime ? ' and the time trend' : ''}. Test it with a small pilot before rolling it out.`});
     });
     vols.forEach(v => recs.push({p:'md', t:`Track the cost per unit of ${esc(v.name)}`, d:`${esc(target)} rises by about <b>${fmt(Math.abs(v.effect/(v.sd||1)))}</b> for every extra unit of ${esc(v.name)}, with everything else held steady. ${esc(v.name)} is your volume, so rather than cutting it, use this unit rate to price work and set efficiency targets.`}));
-    const weak = M.effects.filter(e => Math.abs(e.t) < 2 || Math.abs(e.effect) < .005*Math.abs(M.p0)).map(e => esc(e.name));
+    const weak = M.effects.filter(e => !isExp(e) && (Math.abs(e.t) < 2 || Math.abs(e.effect) < .005*Math.abs(M.p0))).map(e => esc(e.name));
     if (weak.length) recs.push({p:'lo', t:`Don’t rely on ${weak.slice(0,3).join(', ')}`, d:`Once other factors${M.season ? ' and the '+M.season : ''} are allowed for, the data shows no clear effect of ${weak.length>1?'these':'this'} on ${esc(target)}. Any link could be coincidence, so don’t count on changes here paying off.`});
     // segments, compared like-for-like (other inputs held steady)
-    M.catEffects.filter(c => c.levels.some(l => Math.abs(l.t ?? 0) >= 3)).slice(0, 2).forEach((c,i) => {
-      const lv = c.levels, best = up ? lv[0] : lv[lv.length-1], worst = up ? lv[lv.length-1] : lv[0], gap = Math.abs(best.effect - worst.effect);
-      recs.push({p: i===0 ? 'hi' : 'md', t:`Learn from ${esc(c.col)} "${esc(best.level)}"`, d:`Like-for-like (same volumes and other inputs), "${esc(best.level)}" runs about <b>${fmt(gap)}</b> ${up?'higher':'lower'} ${esc(target)} per row than "${esc(worst.level)}" (${pct(gap/Math.abs(M.p0||1),0)}). Find out what drives that difference and apply it to "${esc(worst.level)}".`});
+    const verb = DATA.type === 'email' ? 'send' : DATA.type === 'social' ? 'post' : DATA.type === 'paid' ? 'run ads' : null;
+    const sigC = M.catEffects.filter(c => c.levels.some(l => Math.abs(l.t ?? 0) >= 3)), real2 = sigC.filter(c => !c.virtual).slice(0, 2);
+    sigC.filter(c => c.virtual || real2.includes(c)).forEach((c,i) => {
+      const minN = Math.max(5, .02*M.n), lv0 = c.levels.filter(l => l.n >= minN), lv = lv0.length >= 2 ? lv0 : c.levels;
+      const best = up ? lv[0] : lv[lv.length-1], worst = up ? lv[lv.length-1] : lv[0], gap = Math.abs(best.effect - worst.effect);
+      const pr = i===0 ? 'hi' : 'md';
+      if (c.virtual){
+        // group the days / time slots that are close to the best one
+        const near = lv.filter(l => Math.abs(l.effect - best.effect) <= .15*gap).map(l => l.level);
+        const order = c.virtual === 'day' ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] : null;
+        if (order) near.sort((a,b) => order.indexOf(a) - order.indexOf(b)); else near.sort();
+        const what = c.virtual === 'day' ? (near.length > 1 ? 'days' : 'day') : 'time';
+        const andList = a => a.length > 1 ? a.slice(0,-1).join(', ') + ' & ' + a[a.length-1] : a[0] || '';
+        const hasT = M.catEffects.some(x => x.virtual === 'time'), hasD = M.catEffects.some(x => x.virtual === 'day');
+        recs.push({p: pr, t: `Best ${what} to ${verb || 'act'}: ${esc(andList(near))}`, d:`Like-for-like (same ${c.virtual === 'day' ? (hasT ? 'type and time of day' : 'type') : (hasD ? 'type and day' : 'type')}${DATA.primaryExposure ? ' and audience size' : ''}), ${verb ? U+'s' : 'rows'} ${c.virtual === 'day' ? 'on' : 'at'} ${esc(best.level)} get about <b>${fmt(gap)}</b> ${up?'higher':'lower'} ${esc(target)} than ${c.virtual === 'day' ? 'on' : 'at'} ${esc(worst.level)}, the weakest ${c.virtual === 'day' ? 'day' : 'slot'} (${pct(gap/Math.abs(M.p0||1),0)}). Schedule your most important ${U}s ${c.virtual === 'day' ? 'on' : 'in'} ${near.length > 1 ? 'these' : 'this'} ${what}.`});
+        return;
+      }
+      recs.push({p: pr, t:`Learn from ${esc(c.col)} "${esc(best.level)}"`, d:`Like-for-like (same ${mkt ? `timing${DATA.primaryExposure ? ', audience size' : ''}` : 'volumes'} and other inputs), "${esc(best.level)}" runs about <b>${fmt(gap)}</b> ${up?'higher':'lower'} ${esc(target)} per ${U} than "${esc(worst.level)}" (${pct(gap/Math.abs(M.p0||1),0)}). ${({social:`Make more "${esc(best.level)}" posts, and find out what makes "${esc(worst.level)}" weaker before dropping it.`,
+        email:`Send more to "${esc(best.level)}", and find out what makes "${esc(worst.level)}" weaker (list quality, content or frequency).`,
+        paid:`Shift budget towards "${esc(best.level)}" in steps, and find out what makes "${esc(worst.level)}" weaker before cutting it.`,
+        web:`Invest in growing "${esc(best.level)}", and find out why "${esc(worst.level)}" lags.`})[DATA.type] || `Find out what drives that difference and apply it to "${esc(worst.level)}".`}`});
     });
+    // audience size is context, not a lever
+    sig.filter(isExp).slice(0, 1).forEach(e => recs.push({p:'lo', t:`Read ${esc(target)} in light of ${esc(e.name)}`, d:`${esc(target)} ${e.effect > 0 ? 'rises' : 'falls'} as ${esc(e.name)} grows (${signed(e.effect)} per typical step of ${fmt(e.sd)}). ${e.effect < 0 ? 'Bigger audiences usually respond at a lower rate, which is normal.' : 'More people reached means more results, which is expected.'} It measures audience size rather than something to change directly, so the recommendations above compare ${U}s at the same ${esc(e.name)}.`}));
+    const BO = M.anomalies.filter(a => a.breakout);
+    if (BO.length && up) recs.push({p:'md', t:`Study your ${BO.length} breakout ${U}${BO.length>1?'s':''}`, d:`${BO.length>1?'They':'It'} did far better than ${BO.length>1?'their':'its'} type, timing and audience predict (spreadsheet row${BO.length>1?'s':''} ${BO.slice(0,6).map(a => srow(a.i)).join(', ')}). Look for what they share, such as topic, hook, creator, trend or offer, and make more ${U}s like ${BO.length>1?'them':'it'}.`});
   }
   // 2. segments (raw averages, which are what actually happened)
   const segs = catCols().map(c => ({c, g: groupMean(c, T).filter(x=>x.n>=3)})).filter(s=>s.g.length>1)
@@ -1067,24 +1530,32 @@ function renderPrescriptive(target){
   }
   // 3. trend + timing
   const tr = M?.trend;
-  if (tr){ const goingRight = (tr.F.fit.b > 0) === up;
+  const flatTr = tr && (Math.abs(tr.F.fit.t) < 2 || Math.abs(tr.F.fit.b*tr.ts.series.length) < .05*Math.abs(tr.ts.series.reduce((t,d)=>t+d.y,0)/tr.ts.series.length || 1));
+  if (tr && flatTr) recs.push({p:'lo', t:'Hold the level, then push', d:`${esc(target)} shows no clear upward or downward trend over the period. The changes above are the most likely way to ${up ? 'lift' : 'bring down'} it. Track the forecast range so you notice early if it starts to move.`});
+  if (tr && !flatTr){ const goingRight = (tr.F.fit.b > 0) === up;
     recs.push({p: goingRight ? 'lo' : 'hi', t: goingRight ? 'Keep the current momentum' : `Act now: the trend is moving the wrong way`,
       d: goingRight ? `${esc(target)} is trending the right way (${signed(tr.F.fit.b)} per period). Keep current strategies in place and track the forecast range so you notice early if it stalls.`
                     : `At the current rate, ${esc(target)} is heading towards ${fmt(tr.end.y)} per period within ${tr.h} periods. Set a review checkpoint and use the levers above to reverse it.`});
+  }
+  if (tr){
     const S = tr.F.season;
-    if (S){ const unit = S.label === 'weekly' ? 'day' : 'month', good = up ? S.bestNames : S.worstNames, bad = up ? S.worstNames : S.bestNames, are = x => x.includes('&') ? 'are' : 'is';
+    if (S && !(M?.catEffects || []).some(c => c.virtual === 'day' && recs.some(r => /^Best days? to/.test(r.t)))){ const unit = S.label === 'weekly' ? 'day' : 'month', good = up ? S.bestNames : S.worstNames, bad = up ? S.worstNames : S.bestNames, are = x => x.includes('&') ? 'are' : 'is';
       recs.push({p:'md', t:`Plan around the ${S.label} pattern`, d:`${good} ${are(good)} the best ${unit}${good.includes('&')?'s':''} for ${esc(target)} and ${bad} the worst (a ${fmt(Math.abs(S.rel[S.best]-S.rel[S.worst]))} swing between the highest and lowest ${unit}). Plan staffing, stock and budgets around this pattern${up ? `, and run low-risk tests in ${bad}` : `, and prepare early for ${bad}`}.`}); }
   }
   // 4. data quality
-  const miss = DATA.cols.filter(c => c.missing/DATA.n > .02), an = M ? M.anomalies.length : 0, dup = DATA.dupCount;
+  // a column that is blank by design for some groups (e.g. video length for image posts) is not a gap to fill
+  const structural = c => catCols().some(g => { const m = new Map(); g.values.forEach((v,i) => { const e = m.get(v) || [0,0]; e[0]++; if (c.values[i] === null || c.values[i] === undefined) e[1]++; m.set(v, e); });
+    return [...m.values()].every(([t,b]) => b === 0 || b === t); });
+  const miss = DATA.cols.filter(c => !c.calc && !['pct','ratio'].includes(K[c.name]) && c.missing/DATA.n > .02 && !structural(c)), an = M ? M.anomalies.filter(a => !a.breakout).length : 0, dup = DATA.dupCount;
   const sp = DATA.cols.filter(c => c.merged?.length);
   if (miss.length || an || dup || sp.length) recs.push({p: an || dup ? 'md' : 'lo', t:'Fix data quality issues', d:[
-    an ? `Check the ${an} row${an>1?'s':''} flagged in the Diagnostic tab: their ${esc(target)} is far from what their drivers predict, which usually means a typing error.` : '',
+    an ? `Check the ${an} row${an>1?'s':''} flagged in the Diagnostic tab: ${an>1?'their':'its'} ${esc(target)} is far from what ${an>1?'their':'its'} drivers predict, which usually means a typing error.` : '',
     dup ? `Remove ${dup} duplicate row${dup>1?'s':''}, which inflate totals.` : '',
     sp.length ? `Standardise the spelling in ${sp.map(c=>esc(c.name)).join(', ')} (capitals and spaces differ between entries).` : '',
     miss.length ? `Fill in the gaps in ${miss.map(c=>`${esc(c.name)} (${pct(c.missing/DATA.n,0)} missing)`).join(', ')}.` : ''].filter(Boolean).join(' ')});
   if (!recs.length) recs.push({p:'lo', t:'Collect more drivers', d:`This file has too few related columns to recommend actions for ${esc(target)}. Add columns that may influence it, such as spend, price, channel or region.`});
 
+  const rank = {hi:0, md:1, lo:2}; recs.sort((a,b) => rank[a.p] - rank[b.p]);   // stable: keeps the order within each priority
   const pname = {hi:'High priority', md:'Medium', lo:'Ongoing'};
   let html = `<div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><div><h3 style="margin:0">Your goal</h3><span class="small muted">Recommendations are ranked for this goal.</span></div>
     <label class="ctl"><select id="goalSel"><option value="max" ${up?'selected':''}>Increase ${esc(target)}</option><option value="min" ${!up?'selected':''}>Decrease ${esc(target)}</option></select></label></div>`;
@@ -1093,7 +1564,7 @@ function renderPrescriptive(target){
     + `<div class="note">These recommendations come from patterns in your data. Confirm them with a small test before committing budget.</div>`);
   const sl = M ? M.effects.slice(0, 6) : [], sc = M ? M.catEffects.slice(0, 3) : [];
   if (M && (sl.length || sc.length)){
-    html += card('What-if simulator', `<p class="small muted" style="margin-top:0">Change the inputs to see how ${esc(target)} per row would likely respond. Sliders start at their average value and categories at their most common value.</p>
+    html += card('What-if simulator', `<p class="small muted" style="margin-top:0">Change the inputs to see how ${esc(target)} per ${U} would likely respond. Sliders start at their average value and categories at their most common value.</p>
       <div class="sim-out" id="simOut">${fmt(M.p0)}</div><div class="small" id="simDelta">Baseline prediction</div>
       <div style="margin-top:12px">${sl.map(e => { const st = (e.max-e.min)/100 || 1;
         return `<div class="slider"><label for="s${e.j}">${esc(short(e.name,24))}</label><input type="range" id="s${e.j}" data-j="${e.j}" min="${e.min}" max="${e.max}" step="${st}" value="${e.mean}"><span class="mono small" id="sv${e.j}">${fmt(e.mean)}</span></div>`; }).join('')}
@@ -1134,6 +1605,7 @@ fileInput.onchange = () => fileInput.files[0] && handleFile(fileInput.files[0]);
 drop.addEventListener('drop', e => e.dataTransfer.files[0] && handleFile(e.dataTransfer.files[0]));
 $('#sheet').onchange = () => { try { loadSheet($('#sheet').value); } catch(e){ fail(e); } };
 $('#sample').onclick = () => { $('#err').textContent = ''; $('#sheetctl').style.display = 'none'; loadRows(sampleRows(), 'sample-sales-data (synthetic)'); };
+initTypeControls();
 $('#startBtn').onclick = startAnalysis;
 $('#target').onchange = renderAll;
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
