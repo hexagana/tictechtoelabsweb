@@ -1,4 +1,4 @@
-﻿# Data Analytics Studio: handover and system documentation
+# Data Analytics Studio: handover and system documentation
 
 Everything a new session needs to pick this system up and keep building it.
 
