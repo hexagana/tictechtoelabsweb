@@ -1,4 +1,4 @@
-# Data Analytics Studio: handover and system documentation
+﻿# Data Analytics Studio: handover and system documentation
 
 Everything a new session needs to pick this system up and keep building it.
 
@@ -204,11 +204,11 @@ cd ../ops && node run.js Delivery_Ops_2022-2025.csv no Asia/Singapore && node ru
 #   (run.js args: file, "shots" for screenshots or anything else, timezone)
 #   For the 110k-row speed test: python3 gen.py (regenerates big_110k.csv), then node run.js big_110k.csv
 
-# Claude insights + PDF export (mocked API, no key or cost): 31 PASS lines; writes out-report.pdf to look at
+# Claude insights + PDF export (mocked API, no key or cost): 32 PASS lines; writes out-report.pdf to look at
 cd ../ai && node ai.js
 ```
 
-What `ai/ai.js` checks: cards appear on all four tabs. With no key, nothing is loaded or sent. A bad key format is rejected. Saving a key after an analysis writes all four (one call each, never more than two at a time, "Queued" shown), and a saved key makes Start Analysis alone write all four. The request settings are model, adaptive thinking, high effort, `fallbacks: 'default'`, the fallback beta header, the browser header and streaming. No raw post IDs are sent. Diagnostic and Predictive get the correlations and forecast; only Prescriptive gets the rule-based recommendations. Markdown renders, and each card shows its own text. HTML in the output is escaped (XSS). Re-running the same analysis makes no new calls. Business context is included and mirrored to all boxes. A goal change auto-writes only the action plan, and flipping back restores it without a call. A metric change starts two, and switching back aborts them without their late text reaching the cards or the cache. A fallback model is reported. A refusal message appears and earlier output is kept. Export PDF calls print with the right title and report line. The print layout shows all four panels and insights with no controls (and saves `out-report.pdf`). Exporting while an insight is being written asks first. Stop works. A 401 clears the key on every card.
+What `ai/ai.js` checks: cards appear on all four tabs. With no key, nothing is loaded or sent. A bad key format is rejected. Saving a key after an analysis writes all four (one call each, never more than two at a time, "Queued" shown), and a saved key makes Start Analysis alone write all four. The request settings are model, adaptive thinking, high effort, `fallbacks: 'default'`, the fallback beta header, the browser header and streaming. No raw post IDs are sent. Diagnostic and Predictive get the correlations and forecast; only Prescriptive gets the rule-based recommendations. Markdown renders, and each card shows its own text. Numbered actions keep counting 1, 2, 3 when Claude puts Test/Success bullets under each (nested or not); a real export once showed 1, 1, 1. HTML in the output is escaped (XSS). Re-running the same analysis makes no new calls. Business context is included and mirrored to all boxes. A goal change auto-writes only the action plan, and flipping back restores it without a call. A metric change starts two, and switching back aborts them without their late text reaching the cards or the cache. A fallback model is reported. A refusal message appears and earlier output is kept. Export PDF calls print with the right title and report line. The print layout shows all four panels and insights with no controls (and saves `out-report.pdf`). Exporting while an insight is being written asks first. Stop works. A 401 clears the key on every card.
 
 `smoke.js` scrolls the forecast chart into view before hovering, because the Claude card above it pushes it below a 900 px window.
 
@@ -224,7 +224,7 @@ What `ai/ai.js` checks: cards appear on all four tabs. With no key, nothing is l
   - GA4: Email > Paid Search > … > Organic Social; 24-day forecast with average daily error 11.0% and 22 of 24 days in band.
 - **Retail Q3:** Revenue model explains 84% on unseen rows, 15/15 anomalies, 25 duplicates, weekly pattern Sat & Sun high.
 - **Ops:** Operating_Cost model explains 98%, 6/6 unit typos caught, yearly pattern with Dec high.
-- **Claude insights and PDF export:** 31/31 mocked checks pass. **Live test passed on 11 December 2026** (before the four-card version): with a real key on the live page, the SDK loaded from jsDelivr's `+esm` build and both the Descriptive and Prescriptive cards generated. The A4 PDF of the Instagram test file is 11 pages.
+- **Claude insights and PDF export:** 32/32 mocked checks pass. **Live test passed on 11 December 2026** (before the four-card version): with a real key on the live page, the SDK loaded from jsDelivr's `+esm` build and both the Descriptive and Prescriptive cards generated. The A4 PDF of the Instagram test file is 11 pages.
 
 ---
 

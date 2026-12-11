@@ -1781,16 +1781,26 @@ Where you disagree with or refine the rule-based recommendations, say so briefly
 
 function aiMd(md){   // small, safe Markdown renderer: everything is escaped first
   const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, '$1<i>$2</i>');
-  let html = '', list = null;
-  const close = () => { if (list){ html += `</${list}>`; list = null; } };
+  // Lists: an indented bullet under a numbered item nests inside it; a numbered list that restarts after
+  // something else keeps its own numbers (start=); a blank line ends a list only if a paragraph follows.
+  let html = '', list = null, li = false, sub = false, gap = false;
+  const endSub = () => { if (sub){ html += '</ul>'; sub = false; } };
+  const endLi = () => { endSub(); if (li){ html += '</li>'; li = false; } };
+  const close = () => { endLi(); if (list){ html += `</${list}>`; list = null; } };
+  const item = (type, text, n) => { endLi();
+    if (list !== type){ close(); html += type === 'ol' && n > 1 ? `<ol start="${n}">` : `<${type}>`; list = type; }
+    html += `<li>${inline(text)}`; li = true; };
   md.replace(/\r/g, '').split('\n').forEach(line => {
     let m;
+    if (!line.trim()){ gap = true; return; }
+    const wasGap = gap; gap = false;
     if ((m = line.match(/^\s*#{1,6}\s+(.*)/))){ close(); html += `<h4>${inline(m[1])}</h4>`; }
-    else if ((m = line.match(/^\s*[-*•]\s+(.*)/))){ if (list !== 'ul'){ close(); html += '<ul>'; list = 'ul'; } html += `<li>${inline(m[1])}</li>`; }
-    else if ((m = line.match(/^\s*\d+[.)]\s+(.*)/))){ if (list !== 'ol'){ close(); html += '<ol>'; list = 'ol'; } html += `<li>${inline(m[1])}</li>`; }
-    else if (!line.trim()) close();
-    else if (list) html = html.replace(/<\/li>$/, ` ${inline(line.trim())}</li>`);
-    else html += `<p>${inline(line)}</p>`;
+    else if ((m = line.match(/^(\s*)[-*•]\s+(.*)/))){
+      if (m[1].length >= 2 && li && list === 'ol'){ if (!sub){ html += '<ul>'; sub = true; } html += `<li>${inline(m[2])}</li>`; }
+      else item('ul', m[2]); }
+    else if ((m = line.match(/^\s*(\d+)[.)]\s+(.*)/))) item('ol', m[2], +m[1]);
+    else if (li && !wasGap) html = sub ? html.replace(/<\/li>$/, ` ${inline(line.trim())}</li>`) : html + ` ${inline(line.trim())}`;
+    else { close(); html += `<p>${inline(line)}</p>`; }
   });
   close(); return html;
 }

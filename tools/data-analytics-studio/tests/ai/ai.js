@@ -73,6 +73,15 @@ chk('rendered markdown', await p.evaluate(()=>({h4:$('#ai-desc .aiout').querySel
 chk('each card shows its own text', await p.evaluate(()=>/3\.1/.test($('#ai-desc .aiout').textContent)&&/main reasons/.test($('#ai-diag .aiout').textContent)&&/outlook/.test($('#ai-pred .aiout').textContent)&&/Top 3 actions/.test($('#ai-pres .aiout').textContent)));
 chk('html escaped (no XSS)', await p.evaluate(()=>!window.__xss && !$('#ai-desc .aiout img') && $('#ai-desc .aiout').textContent.includes('<img')));
 chk('status', await p.$eval('#ai-desc .aistatus',e=>e.textContent));
+// numbered actions with Test/Success bullets under each must keep counting 1, 2, 3 (a real export showed 1, 1, 1)
+chk('markdown: numbering survives bullets', await p.evaluate(()=>{
+  const nums=md=>{const d=document.createElement('div');d.innerHTML=aiMd(md);return [...d.querySelectorAll(':scope > ol > li')].map(li=>(+li.parentElement.getAttribute('start')||1)+[...li.parentElement.children].indexOf(li));};
+  const subs=md=>{const d=document.createElement('div');d.innerHTML=aiMd(md);return d.querySelectorAll('ol > li > ul > li').length;};
+  const nested='1. **First** action\n   - Test: a\n   - Success: b\n2. Second\n   - Test: c\n\n3. Third\n   - Test: d\n     wrapped line';
+  const flat='1. First\n- Test: a\n- Success: b\n\n2. Second\n- Test: c\n3. Third';
+  const loose='1. First\n\n2. Second\nmore of second\n\nA paragraph.\n\n1. New list';
+  return JSON.stringify([nums(nested),subs(nested),nums(flat),nums(loose)])===JSON.stringify([[1,2,3],4,[1,2,3],[1,2,1]])
+    && /Test: d wrapped line/.test(aiMd(nested)) && /Second more of second/.test(aiMd(loose)) && /<p>A paragraph\.<\/p>/.test(aiMd(loose));}));
 // running the same analysis again reuses the cached insights
 await p.click('#startBtn'); await p.waitForTimeout(800);
 chk('restart same analysis: cached, no new calls', reqs.length===4 && await p.evaluate(()=>['desc','diag','pred','pres'].every(k=>$('#ai-'+k+' .aiout').textContent.length>0)));
