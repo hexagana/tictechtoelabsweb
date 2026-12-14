@@ -451,6 +451,26 @@
   .type-section .type-lead { font-size: 0.92rem; color: var(--navy-700); margin-top: 0.25rem; }
   .gces-box .gces-label { color: #fde68a; font-weight: 700; }
   .prompt-box .sheet-in { color: #93c5fd; font-weight: 700; }
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--cp-deep);
+    background: var(--cp-tint);
+    border: 1px solid var(--cp-soft);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .copy-btn:hover { background: var(--cp-soft); border-color: var(--cp); }
+  .copy-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+  .copy-btn.copied { background: var(--green-100); color: #166534; border-color: var(--green-500); }
+  @media print { .copy-btn { display: none; } }
 
   /* ---------- REFERENCE TABLE ---------- */
   .ref-table-wrap {
@@ -980,41 +1000,52 @@
             <h4>1. Get to know the data first</h4>
             <p class="bank-why">Two minutes here saves a wrong answer later.</p>
             <div class="prompt-box">Describe this sheet for me: what each column means, how many rows there are, what period it covers and the units used. Point out any column whose meaning or unit is unclear.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
             <div class="prompt-box">Check this data before I analyse it. List any blank cells, duplicate rows, numbers stored as text and values that look out of range, with the cell reference for each and a suggested fix.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
           </div>
 
           <div class="bank-group">
             <h4>2. Compare and rank <span class="sheet-tag">Regional Sales</span></h4>
             <p class="bank-why">Rankings show who leads and who is catching up.</p>
             <div class="prompt-box">Rank the regions by Q4 revenue and by annual growth. Show both rankings side by side in one table and tell me which regions move the most between the two lists.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
             <div class="prompt-box">Write an Excel formula that works out each region's Q4 revenue as a share of its full-year revenue. Add it as a new column and explain how the formula works.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
           </div>
 
           <div class="bank-group">
             <h4>3. Efficiency and return <span class="sheet-tag">Marketing Campaigns</span></h4>
             <p class="bank-why">Spend is only half the story; what it brings back matters more.</p>
             <div class="prompt-box">Rank all five campaigns by ROAS and by cost per conversion. Which gives the most revenue for every dollar spent and which gives the least? Explain each in one sentence.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
             <div class="prompt-box">Create a bar chart comparing budget and revenue for each campaign side by side, sorted by revenue, with a short title that states the main finding.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
           </div>
 
           <div class="bank-group">
             <h4>4. Trends and seasonality <span class="sheet-tag">Product Categories</span></h4>
             <p class="bank-why">Monthly data shows when things happen, not just how much.</p>
             <div class="prompt-box">Show the month-by-month units for every category in one line chart. Which categories grow steadily through the year and which stay flat until the year-end peak?</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
             <div class="prompt-box">What share of total annual sales (k$) does each category contribute? Show a table sorted from largest to smallest and a chart of the shares.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
           </div>
 
           <div class="bank-group">
             <h4>5. Outliers and flags <span class="sheet-tag">Any sheet</span></h4>
             <p class="bank-why">Let Copilot find what does not fit the pattern.</p>
             <div class="prompt-box">Find the values on this sheet that look unusual compared with the rest of the data. For each one, say why it stands out and whether it is more likely a data error or a real business effect.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
             <div class="prompt-box">Highlight the months where the churn rate is above 0.7% in light red and the months where NPS is 60 or higher in light green, using conditional formatting.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
           </div>
 
           <div class="bank-group">
             <h4>6. Turn it into a summary for your manager <span class="sheet-tag">Any sheet</span></h4>
             <p class="bank-why">The analysis is only useful once someone can act on it.</p>
             <div class="prompt-box">Write a five-bullet summary of this sheet for my manager: the headline number, the biggest change, one thing that is going well, one risk, and one recommendation. Plain English, no jargon, under 120 words.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
           </div>
         </div>
 
@@ -1033,39 +1064,53 @@
             <h4>Descriptive analysis · <span class="type-q-inline">What happened?</span></h4>
             <p class="type-lead">Start here. Ask for totals, shares and changes, shown as a table or chart.</p>
             <div class="prompt-box"><span class="sheet-in">Regional Sales:</span> Summarise what happened this year: total revenue for each quarter, the total for the year, and each region's share of the total. Show it as a table, then give three plain-English bullet points.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
             <div class="prompt-box"><span class="sheet-in">Customer Acquisition &amp; Retention:</span> Describe how new customers, churned customers and total customers changed from January to December. Give the start value, end value and percentage change for each, and show a line chart.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
             <div class="prompt-box"><span class="sheet-in">Marketing Campaigns:</span> Give me the total and average budget, clicks, conversions and revenue across all campaigns, and name the best and worst campaign on each measure.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
           </div>
 
           <div class="type-section type-diag">
             <h4>Diagnostic analysis · <span class="type-q-inline">Why did it happen?</span></h4>
             <p class="type-lead">Point Copilot at a result or a surprise and ask what explains it. Ask it to separate what the data shows from what it is assuming.</p>
             <div class="prompt-box"><span class="sheet-in">Regional Sales:</span> APAC has the highest annual growth. Compare APAC with the other regions on deal size and employment size and suggest likely reasons it grew faster. Label which points come from the data and which are assumptions.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
             <div class="prompt-box"><span class="sheet-in">Product Categories:</span> Sports &amp; Outdoors peaks in July while every other category peaks in December. What in the data shows this, and what business reasons could explain it? List three questions I should ask the team to confirm.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
             <div class="prompt-box"><span class="sheet-in">Marketing Campaigns:</span> Email Nurture Seq has a ROAS of 22.5 while the other campaigns are between 2 and 5. Break down why it performs so differently using budget, CTR, conversions and cost per conversion, and tell me whether it is a fair comparison.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
             <div class="prompt-box"><span class="sheet-in">Customer Acquisition &amp; Retention:</span> Churned customers rise almost every month. Is churn really getting worse, or is it rising because the customer base is growing? Use the churn rate column to explain.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
           </div>
 
           <div class="type-section type-pred">
             <h4>Predictive analysis · <span class="type-q-inline">What is likely to happen?</span></h4>
             <p class="type-lead">Ask for a forecast, the method behind it, and how confident Copilot is. A forecast from a few data points is an estimate, not a promise.</p>
             <div class="prompt-box"><span class="sheet-in">Regional Sales:</span> Based on the Q1 to Q4 trend, forecast each region's Q1 revenue for next year. Use a simple linear trend, show the Excel formula you used (for example FORECAST.LINEAR), and state your assumptions and how reliable the forecast is.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
             <div class="prompt-box"><span class="sheet-in">Customer Acquisition &amp; Retention:</span> Project new customers, churned customers and total customers for the next three months. Show the projection in a line chart that continues the actual data, with actual and forecast clearly labelled.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
             <div class="prompt-box"><span class="sheet-in">Product Categories:</span> If this year's monthly pattern repeats, which month will each category peak in next year, and which categories are likely to grow fastest? Name the data points that support each prediction.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
           </div>
 
           <div class="type-section type-presc">
             <h4>Prescriptive analysis · <span class="type-q-inline">What should we do?</span></h4>
             <p class="type-lead">Ask for a recommendation with numbers, the assumptions behind it, and a way to check it is working. You make the decision; Copilot lays out the options.</p>
             <div class="prompt-box"><span class="sheet-in">Marketing Campaigns:</span> We have an extra $10,000 of marketing budget. Recommend how to split it across the channels to get the most revenue. Show the expected revenue for your split, state your assumptions (for example, whether ROAS holds at higher spend) and name one risk.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
             <div class="prompt-box"><span class="sheet-in">Regional Sales:</span> Recommend the two regions we should prioritise next year and one action for each. Base each recommendation on growth, deal size and employment size, and give one measurable target per region.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
             <div class="prompt-box"><span class="sheet-in">Customer Acquisition &amp; Retention:</span> Recommend three actions to reduce churn and lower the customer acquisition cost (CAC). For each one, say which number it should move, by roughly how much, and how we would know within three months whether it is working.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
           </div>
 
           <div class="type-section">
             <h4>Put all four together in one prompt</h4>
             <p class="type-lead">For a full report, ask for all four types at once. This prompt uses the GCES card: Goal, Context, Expectations, Source.</p>
             <div class="prompt-box gces-box"><span class="gces-label">Goal:</span> Write a one-page analysis of our regional sales for the management meeting, covering what happened, why it happened, what is likely next year and what we should do.<br><span class="gces-label">Context:</span> I am preparing for the quarterly management review. The readers are senior managers who want clear decisions, not technical detail.<br><span class="gces-label">Expectations:</span> Four headed sections (What happened, Why, What next, What to do), no more than four bullets each, one table of the key figures, and a closing list of three decisions we need to make. Plain English.<br><span class="gces-label">Source:</span> Use only the Regional Sales Performance sheet. If the data cannot answer something, say so instead of guessing.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
           </div>
         </div>
 
@@ -1353,5 +1398,48 @@
 })();
 </script>
 
+<script>
+/* Copy-to-clipboard for the topic 5 prompt bank. The Clipboard API can be
+   blocked inside a Google Sites iframe, so fall back to a hidden textarea. */
+(function () {
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+  document.querySelectorAll('#sec5-prompts .copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.previousElementSibling;
+      if (!box || !box.classList.contains('prompt-box')) return;
+      var text = box.innerText.trim();
+      copyText(text, function () {
+        var label = btn.querySelector('.copy-label');
+        var icon = btn.querySelector('.copy-icon');
+        btn.classList.add('copied');
+        label.textContent = 'Copied!';
+        icon.textContent = '✅';
+        setTimeout(function () {
+          btn.classList.remove('copied');
+          label.textContent = 'Copy prompt';
+          icon.textContent = '📋';
+        }, 1800);
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
