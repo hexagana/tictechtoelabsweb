@@ -451,6 +451,15 @@
   .type-section .type-lead { font-size: 0.92rem; color: var(--navy-700); margin-top: 0.25rem; }
   .gces-box .gces-label { color: #fde68a; font-weight: 700; }
   .prompt-box .sheet-in { color: #93c5fd; font-weight: 700; }
+  /* Topic 5 · build your own analysis system */
+  .lesson-section-label.build::before { content: "🛠️"; }
+  .block.build { border-left: 4px solid var(--navy-900); background: var(--white); }
+  .block.build h4 { font-family: 'Poppins', sans-serif; font-size: 1rem; color: var(--navy-900); margin: 1.4rem 0 0.2rem; }
+  .build-table { overflow-x: auto; margin-top: 0.7rem; }
+  table.ref.plain th, table.ref.plain td { text-align: left; font-size: 0.9rem; vertical-align: top; }
+  table.ref.plain th:nth-child(2), table.ref.plain th:nth-child(3) { text-align: left; }
+  table.ref.plain td:nth-child(2), table.ref.plain td:nth-child(3) { text-align: left; font-size: 0.9rem; }
+  .build-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 0.6rem; }
   .copy-btn {
     display: inline-flex;
     align-items: center;
@@ -914,6 +923,7 @@
             <li>What Copilot can do with your data</li>
             <li>Plain-English business analysis in the Excel sidebar</li>
             <li>A prompt bank for data analysis, including the four types of analysis: descriptive, diagnostic, predictive and prescriptive</li>
+            <li>Going further: the GCES prompts, licences and skills to build your own browser-based data analysis system</li>
           </ul>
         </div>
 
@@ -925,6 +935,7 @@
             <li>Generate insights, charts, and formulas from raw data</li>
             <li>Frame business questions in plain English to get useful answers</li>
             <li>Choose the right type of analysis for a business question and ask Copilot for it</li>
+            <li>Plan your own analysis system with GCES: what to ask for, how to test it, and what you need before you start</li>
           </ul>
         </div>
 
@@ -1122,6 +1133,115 @@
         <div class="callout tip">
           <div class="callout-icon">💡</div>
           <div class="callout-text"><strong>Make it your own:</strong> replace the sheet and column names with your own, keep the question type, and add who the answer is for. For example: <em>"Using our monthly scrap report, why did scrap rise in October? Compare by machine and shift, and separate data from assumptions."</em> Remove confidential names and figures first.</div>
+        </div>
+      </div>
+    </div>
+    <!-- ============ TOPIC 5 · GO FURTHER: BUILD YOUR OWN ANALYSIS SYSTEM ============ -->
+    <div class="lesson-card" id="sec5-build">
+      <div class="lesson-body">
+        <div class="block build">
+          <div class="lesson-section-label build">Go further · Build your own data analysis system</div>
+          <p class="bank-intro">The prompts above ask Copilot about one file. The next step is a <strong>tool</strong> that does it for any file: you load a CSV or Excel export, click <strong>Start Analysis</strong>, and get all four types of analysis in four tabs. It cleans messy exports by itself, ranks recommendations, can add AI-written insights to each tab, and exports the whole report as a PDF. It is one HTML file that runs in your browser, so your data is never uploaded.</p>
+          <p class="bank-intro" style="margin-top:0.6rem;">This section works backwards from a finished system: these are the prompts that rebuild it, in GCES format. <strong>No single prompt builds the whole thing.</strong> Prompt 1 gives you a working first version. The quality comes from the rounds after it: test files with known answers (Prompt 2), then fixing what the tests catch (Prompt 3).</p>
+
+          <div class="bank-group">
+            <h4>Prompt 1 · Build the first version</h4>
+            <p class="bank-why">The master prompt. Replace the parts in yellow brackets.</p>
+            <div class="prompt-box gces-box"><span class="gces-label">Goal:</span> Build a data analytics web app, as one self-contained HTML file that runs in the browser. It turns any CSV or Excel file into four kinds of analysis: descriptive (what happened), diagnostic (why it happened), predictive (what will happen) and prescriptive (what we should do).<br><span class="gces-label">Context:</span> I am a <em>[your role]</em> at <em>[your company]</em>. The people who will use it are managers and marketers who are not statisticians or technical. They export data from Excel, sales systems and platforms such as Meta, LinkedIn, Google Ads, Mailchimp and GA4, and they will not clean the files first. Company data must not leave their computer, so all the analysis must run inside the browser, with no server and no upload. I can open an HTML file in Chrome or Edge, but I cannot write code.<br><span class="gces-label">Expectations:</span><br>- One HTML file (HTML, CSS and JavaScript together) that I can save and double-click to open. No installation, no build step, no sign-in. Use only one library, to read Excel files, loaded from a CDN. Draw every chart yourself in SVG.<br>- At the top: a box with 6 file rules (one header row; one record per row with no total rows; one table per sheet; no merged cells; one kind of value per column; descriptive column names) and a short "How to use this system" guide.<br>- Step 1: choose the data type (general, sales, social media, paid ads, email, website, operations) and, for marketing data, the platform. Load a file by clicking or by drag and drop. Show a preview with each column labelled as number, date or category, and let me fix any column the app matched wrongly.<br>- Clean messy files automatically and report what was cleaned: title rows and notes above the header, total and summary rows, mixed date formats (work out day/month order), currency and % signs, "N/A" and "--", spelling and capital-letter variants of the same category, duplicate rows, and ID columns that look like numbers.<br>- Calculate standard marketing metrics when their parts exist: engagement rate, CTR, CPC, CPM, CPA, conversion rate, ROAS, open rate and click rate.<br>- Step 2: a Start Analysis button. Show the results in four tabs, each opening with a "Key takeaways" box in plain English:<br>&nbsp;&nbsp;1. Descriptive: tiles (rows, columns, missing cells, duplicates), a summary statistics table, a distribution chart, a category breakdown, and a funnel for marketing data.<br>&nbsp;&nbsp;2. Diagnostic: a correlation map, the strongest drivers of the chosen metric, category comparisons, outliers, and rows that don't fit the pattern, with their spreadsheet row number. For social and email data, call rows that do far better than expected "breakouts", not errors.<br>&nbsp;&nbsp;3. Predictive: a model that explains the metric from the other columns. Check it on rows it has not seen, and report the % it explains and the typical error. Add a time chart with a forecast and a likely range, any weekly or yearly pattern, and the columns left out and why (for example, columns the metric is calculated from).<br>&nbsp;&nbsp;4. Prescriptive: an increase/decrease goal selector, recommendations ranked High / Medium / Ongoing with the evidence for each, the best days and times to post for marketing data, and a what-if simulator with sliders.<br>- Let me change the metric being analysed, and pick a sensible default (for example engagement rate for social posts, ROAS for ads).<br>- Write every finding in plain English with no jargon, and remind readers that a link between two columns is not proof of cause.<br>- An "Export PDF" button that prints all four tabs as one report.<br>- A "Load sample data" button with realistic made-up data.<br>- It must stay quick with 100,000 rows.<br>- After the file, give me a short list of what you built, how to test each tab, and the known limits.<br><span class="gces-label">Source:</span> Base every number on the loaded file only. Never invent figures, benchmarks or causes. Use standard, well-known statistical methods and tell me which ones you chose. If any of my requirements are unclear or conflict, ask me before you build instead of guessing.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
+          </div>
+
+          <div class="bank-group">
+            <h4>Prompt 2 · Make test files with planted answers</h4>
+            <p class="bank-why">"It runs" is not the same as "it is right". Plant patterns you know, then check the tool finds them.</p>
+            <div class="prompt-box gces-box"><span class="gces-label">Goal:</span> Create three test files to check whether the analysis app finds the right answers.<br><span class="gces-label">Context:</span> I need to know whether the app is correct, not just whether it runs. The files must look like real exports, with the same mess real files have.<br><span class="gces-label">Expectations:</span><br>- A sales file of about 5,000 daily rows (date, store, region, category, channel, price, units, marketing spend, revenue). Plant these patterns: weekends sell more; one region sells 40% more; a higher price lowers units; 10 typing errors, one of them a value 1,000 times too big; 20 duplicate rows; a total row at the bottom; two date formats; some "N/A" entries.<br>- An Instagram export with a title row, where Reels beat Carousels and Carousels beat Images, posts between 16:00 and 20:00 do best, and 5 posts go viral.<br>- Four years of monthly operating costs with a December peak and 3 unit typos.<br>- For each file, a separate answer key listing every planted pattern and exactly what the app should show.<br>- CSV files I can download.<br><span class="gces-label">Source:</span> Make up the data, but keep the answer key exact. Don't make the patterns so strong that any method would find them.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
+          </div>
+
+          <div class="bank-group">
+            <h4>Prompt 3 · Report a fault (reuse it every round)</h4>
+            <p class="bank-why">The last line matters most: fix the system, never the data.</p>
+            <div class="prompt-box gces-box"><span class="gces-label">Goal:</span> Fix the fault below in the analysis app.<br><span class="gces-label">Context:</span> I loaded <em>[file name]</em> as <em>[data type / platform]</em>. The answer key says <em>[what it should show]</em>. The app showed <em>[what it showed]</em> on the <em>[tab name]</em> tab. <em>[Attach a screenshot, and any red error from the browser console (F12).]</em><br><span class="gces-label">Expectations:</span> Explain the cause in two sentences, then give me the full updated file. Fix the general logic so it works for any file of this kind, and list anything else the change could affect.<br><span class="gces-label">Source:</span> Use the current file I have attached. Do not change the test data, and do not tune the code to this one file.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
+          </div>
+
+          <div class="bank-group">
+            <h4>Prompt 4 · Add AI-written insights to each tab (optional)</h4>
+            <p class="bank-why">Needs your own Anthropic API key. The statistics stay the source of truth; the AI explains and connects them.</p>
+            <div class="prompt-box gces-box"><span class="gces-label">Goal:</span> Add Claude-written insights at the top of each of the four tabs.<br><span class="gces-label">Context:</span> Each person will use their own Anthropic API key, from console.anthropic.com. The app must never contain a key, and company rows must not leave the browser.<br><span class="gces-label">Expectations:</span><br>- A card on each tab with a box for the key (with a "Remember on this device" option), a business-context box, and Regenerate and Stop buttons.<br>- Once a key is saved, Start Analysis writes all four insights automatically, at most two at a time.<br>- Use the official Anthropic JavaScript SDK in the browser and the latest Claude model. Stream the text into the card and show the approximate cost.<br>- Handle a wrong key, rate limits, no internet and refusals, each with a clear message.<br>- Send only summary figures (statistics, group averages, model results and the findings already shown), never rows.<br>- Show the answer as safely formatted text: the model's output must never be able to add HTML to the page.<br>- Remember answers, so switching tabs or re-running the same analysis doesn't pay twice.<br><span class="gces-label">Source:</span> Use Anthropic's current documentation for the SDK and the model name, and tell me which versions you used. Claude must use only the figures it is sent, and must say so when a figure it needs is missing.</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
+          </div>
+
+          <div class="bank-group">
+            <h4>Prompt 5 · Write a handover document</h4>
+            <p class="bank-why">A chat forgets everything when it ends. This document lets you carry on another day, or on another computer.</p>
+            <div class="prompt-box gces-box"><span class="gces-label">Goal:</span> Write a handover document for this app, so that a new chat, on another day or another computer, can carry on the work.<br><span class="gces-label">Context:</span> Each chat forgets everything when it ends. The next session will have only the HTML file and this document.<br><span class="gces-label">Expectations:</span> Cover what the app does, a map of the file's sections, how the data is cleaned and analysed, the decisions we made and why, how to test it with the answer keys, and the known limits and next ideas. Use headings and short tables. At the top, add one paragraph I can paste into a new chat to start it.<br><span class="gces-label">Source:</span> Use only what we built and decided in this conversation. Mark anything not yet tested as "not tested".</div>
+            <button type="button" class="copy-btn" aria-label="Copy prompt to clipboard"><span class="copy-icon">📋</span><span class="copy-label">Copy prompt</span></button>
+          </div>
+
+          <h4>What you need before you start</h4>
+          <div class="build-table">
+            <table class="ref plain">
+              <thead><tr><th>Item</th><th>What it's for</th><th>Cost</th></tr></thead>
+              <tbody>
+                <tr><td><strong>A paid Claude plan</strong> (Pro or higher)</td><td>Building the app. The file runs to well over a thousand lines and takes many rounds, so the free plan's limits will likely cut the work short.</td><td>Monthly subscription; check current pricing</td></tr>
+                <tr><td><strong>An Anthropic API account</strong> with prepaid credit</td><td>Only for the AI-written insights (Prompt 4). It is <strong>billed separately from the Claude plan</strong>: the subscription does not cover it. Everyone needs their own key.</td><td>About US$0.15–0.25 per analysis with all four insights</td></tr>
+                <tr><td><strong>Chrome or Edge</strong></td><td>Running the app and saving the PDF</td><td>Free</td></tr>
+                <tr><td><strong>Excel or Google Sheets</strong></td><td>Checking test files and your own exports</td><td>Usually already installed</td></tr>
+                <tr><td><strong>A GitHub account</strong> (optional)</td><td>Only to publish the app as a web page. Otherwise, keep the HTML file on your computer.</td><td>Free</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout note">
+            <div class="callout-icon">🧩</div>
+            <div class="callout-text"><strong>Why not Copilot for this one?</strong> Copilot is great for the questions in the prompt bank above and for explaining the methods. Building a tool like this needs very long code and many rounds of fixes, and the finished system was built with Claude. In Claude's chat, the preview may not be allowed to call the API or load outside libraries, so <strong>download the HTML file and open it in Chrome or Edge</strong> to use every feature.</div>
+          </div>
+
+          <div class="callout warn">
+            <div class="callout-icon">🚦</div>
+            <div class="callout-text"><strong>Check with your company first.</strong> Get permission to use Claude and an API key with company data, and apply the Traffic-Light Data check. Your rows stay in the browser, but the AI insights send <strong>column names and category labels</strong> to Anthropic. If a category column holds customer or staff names, those names are sent, so keep red data away from the insights. Treat your API key like a password: never paste it into the code, the file or a shared chat.</div>
+          </div>
+
+          <h4>What you need to know</h4>
+          <div class="build-cols">
+            <div class="block topics">
+              <div class="lesson-section-label topics">Everyone</div>
+              <ul>
+                <li><strong>GCES prompting</strong>, and fixing one part at a time when an answer is weak</li>
+                <li><strong>Your own data:</strong> what each column means, which metric matters, and whether higher is better (for costs, lower is better)</li>
+                <li><strong>The 6 file rules</strong>, so a badly laid-out file isn't blamed on the tool</li>
+                <li><strong>Enough statistics to judge a result:</strong> median vs average, a link is not proof of cause, what "explains 84% on unseen rows" means, outliers, and that a forecast is a range, not a promise. No formulas needed.</li>
+                <li><strong>A testing mindset:</strong> plant answers, compare with the answer key, and describe a fault precisely: what I did, what I expected, what I got</li>
+                <li><strong>File discipline:</strong> save every version (v1, v2, v3) so you can go back when a fix breaks something</li>
+              </ul>
+            </div>
+            <div class="block objectives">
+              <div class="lesson-section-label objectives">Advanced route</div>
+              <ul>
+                <li>Opening the browser console (<strong>F12</strong>) and copying a red error into your fault report</li>
+                <li><strong>Claude Code</strong> with Git and GitHub, for version history and publishing</li>
+                <li><strong>Automated tests</strong> that load every test file and check the answer keys after each change, so one fix can't quietly break another result</li>
+              </ul>
+            </div>
+          </div>
+
+          <h4>How long it takes (a rough guide)</h4>
+          <div class="build-table">
+            <table class="ref plain">
+              <thead><tr><th>Level</th><th>What you end up with</th><th>Time</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1 · Core app</strong></td><td>Prompts 1–3 and a few fix rounds</td><td>Half a day</td></tr>
+                <tr><td><strong>2 · Insights and handover</strong></td><td>Plus Prompts 4–5, once you have an API key</td><td>Another 2–3 hours</td></tr>
+                <tr><td><strong>3 · Robust</strong></td><td>Real platform exports handled correctly and checked against answer keys</td><td>Several days of build, test and fix</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-icon">💡</div>
+          <div class="callout-text"><strong>The prompt gets you started; testing makes it right.</strong> In the finished system, none of these faults appeared in any prompt. The test files caught every one: a post ID read as a number, LinkedIn's engagement rate calculated wrongly, false alarms on Google Ads Search, a cost-per-result metric set to "increase" instead of "decrease", and numbered actions that all showed "1." in the PDF. Each was fixed in the general logic, never by changing the test data.</div>
         </div>
       </div>
     </div>
@@ -1420,7 +1540,7 @@
       fallback();
     }
   }
-  document.querySelectorAll('#sec5-prompts .copy-btn').forEach(function (btn) {
+  document.querySelectorAll('#sec5-prompts .copy-btn, #sec5-build .copy-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var box = btn.previousElementSibling;
       if (!box || !box.classList.contains('prompt-box')) return;
