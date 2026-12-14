@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MMI Holdings &mdash; Role-Based Webpage Build Prompts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+        --navy-900: #0f172a;
+        --navy-800: #1e293b;
+        --navy-700: #334155;
+        --slate-500: #64748b;
+        --slate-300: #cbd5e1;
+        --slate-100: #f1f5f9;
+        --slate-50:  #f8fafc;
+        --amber-500: #f59e0b;
+        --amber-400: #fbbf24;
+        --amber-100: #fef3c7;
+        --teal-500:  #0d9488;
+        --teal-100:  #ccfbf1;
+        --white: #ffffff;
+
+        /* Audience accent colours */
+        --mgmt: #be123c;          /* Finance               */
+        --mgmt-soft: #ffe4e6;
+        --strat: #4f46e5;         /* People & Culture      */
+        --strat-soft: #e0e7ff;
+        --ops: #ea580c;           /* Safety & EHS          */
+        --ops-soft: #ffedd5;
+        --dept: #0d9488;          /* Facilities Management */
+        --dept-soft: #ccfbf1;
+        --marketing: #c026d3;     /* Projects Engineering  */
+        --marketing-soft: #fae8ff;
+        --quality: #0891b2;       /* Technical Service     */
+        --quality-soft: #cffafe;
+        --admin: #7c3aed;         /* Administration        */
+        --admin-soft: #ede9fe;
+        --purch: #059669;         /* Procurement           */
+        --purch-soft: #d1fae5;
+        --finance: #1d4ed8;       /* Finance & Accounts    */
+        --finance-soft: #dbeafe;
+        --office: #b45309;        /* Office Administration */
+        --office-soft: #fef3c7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--navy-900);
+        background: var(--slate-50);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+        background:
+            radial-gradient(at 10% 20%, rgba(245, 158, 11, 0.18) 0, transparent 50%),
+            radial-gradient(at 90% 80%, rgba(13, 148, 136, 0.22) 0, transparent 50%),
+            linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+        color: var(--white);
+        padding: 4rem 2rem 3.5rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-tag {
+        display: inline-block;
+        background: rgba(245, 158, 11, 0.15);
+        color: var(--amber-400);
+        padding: 0.4rem 1rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 1.25rem;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .hero h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: clamp(2rem, 4.5vw, 3.2rem);
+        font-weight: 800;
+        line-height: 1.15;
+        margin-bottom: 1rem;
+        letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+        background: linear-gradient(90deg, var(--amber-400), var(--teal-500));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+        color: var(--slate-300);
+        max-width: 720px;
+        margin-bottom: 2rem;
+    }
+
+    .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.9rem;
+        color: var(--slate-300);
+    }
+
+    .meta-item strong {
+        color: var(--white);
+        font-weight: 600;
+    }
+
+    /* ---------- CONTAINER ---------- */
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+    }
+
+    /* ---------- INTRO ---------- */
+    .intro-card {
+        background: var(--white);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-bottom: 3rem;
+        box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+        border-left: 4px solid var(--amber-500);
+    }
+
+    .intro-card h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.4rem;
+        margin-bottom: 0.75rem;
+        color: var(--navy-900);
+    }
+
+    .intro-card p {
+        color: var(--navy-700);
+    }
+
+    /* ---------- TABLE OF CONTENTS ---------- */
+    .toc {
+        background: var(--white);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-bottom: 3rem;
+        box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .toc h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.3rem;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .toc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 0.75rem;
+    }
+
+    .toc a {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.7rem 1rem;
+        background: var(--slate-50);
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--navy-800);
+        font-size: 0.92rem;
+        font-weight: 500;
+        border: 1px solid transparent;
+        transition: all 0.2s ease;
+    }
+
+    .toc a:hover {
+        background: var(--navy-900);
+        color: var(--white);
+        transform: translateX(4px);
+    }
+
+    .toc a .num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        background: var(--amber-500);
+        color: var(--white);
+        border-radius: 50%;
+        font-size: 0.7rem;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    /* ---------- AUDIENCE SECTIONS ---------- */
+    .audience-section {
+        margin-bottom: 3rem;
+    }
+
+    .audience-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--slate-300);
+    }
+
+    .audience-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    .audience-header h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.7rem;
+        color: var(--navy-900);
+    }
+
+    .audience-header .subtitle {
+        font-size: 0.9rem;
+        color: var(--slate-500);
+        font-weight: 500;
+    }
+
+    /* ---------- WEBPAGE CARDS ---------- */
+    .webpage-card {
+        background: var(--white);
+        border-radius: 16px;
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+        border: 1px solid var(--slate-100);
+        transition: all 0.3s ease;
+    }
+
+    .webpage-card:hover {
+        box-shadow: 0 10px 32px rgba(15, 23, 42, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .card-header {
+        padding: 1.5rem 1.75rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        border-bottom: 1px solid var(--slate-100);
+    }
+
+    .card-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        height: 36px;
+        padding: 0 0.5rem;
+        border-radius: 8px;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--white);
+        flex-shrink: 0;
+    }
+
+    .card-title-wrap {
+        flex: 1;
+    }
+
+    .card-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--navy-900);
+        margin-bottom: 0.3rem;
+    }
+
+    .card-role {
+        display: inline-block;
+        margin-bottom: 0.4rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--slate-500);
+    }
+
+    .card-why {
+        color: var(--navy-700);
+        font-size: 0.98rem;
+    }
+
+    .card-body {
+        padding: 1.5rem 1.75rem 1.75rem;
+        background: var(--slate-50);
+    }
+
+    .prompt-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.75rem;
+    }
+
+    .prompt-label-text {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--slate-500);
+    }
+
+    .prompt-label-text::before {
+        content: "⚡";
+        font-size: 0.9rem;
+    }
+
+    .prompt-box {
+        background: var(--navy-900);
+        color: #e2e8f0;
+        padding: 1.25rem 1.5rem;
+        border-radius: 10px;
+        font-family: 'Inter', monospace;
+        font-size: 0.9rem;
+        line-height: 1.7;
+        border: 1px solid var(--navy-700);
+        position: relative;
+    }
+
+    .prompt-box strong {
+        color: var(--amber-400);
+        font-weight: 600;
+    }
+
+    .prompt-box em {
+        color: var(--teal-100);
+        font-style: normal;
+    }
+
+    .prompt-box .show-code {
+        color: var(--amber-400);
+        font-weight: 600;
+    }
+
+    /* ---------- COPY BUTTON ---------- */
+    .copy-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.9rem;
+        padding: 0.6rem 1.1rem;
+        background: var(--white);
+        color: var(--navy-900);
+        border: 1.5px solid var(--navy-900);
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-family: inherit;
+    }
+
+    .copy-btn:hover {
+        background: var(--navy-900);
+        color: var(--white);
+        transform: translateY(-1px);
+    }
+
+    .copy-btn.copied {
+        background: var(--teal-500);
+        color: var(--white);
+        border-color: var(--teal-500);
+    }
+
+    .copy-btn .copy-icon {
+        font-size: 0.95rem;
+    }
+
+    /* Audience-specific accent colours */
+    .audience-section.mgmt .audience-badge { background: var(--mgmt-soft); color: var(--mgmt); }
+    .audience-section.mgmt .card-number { background: var(--mgmt); }
+
+    .audience-section.strat .audience-badge { background: var(--strat-soft); color: var(--strat); }
+    .audience-section.strat .card-number { background: var(--strat); }
+
+    .audience-section.ops .audience-badge { background: var(--ops-soft); color: var(--ops); }
+    .audience-section.ops .card-number { background: var(--ops); }
+
+    .audience-section.dept .audience-badge { background: var(--dept-soft); color: var(--dept); }
+    .audience-section.dept .card-number { background: var(--dept); }
+
+    .audience-section.marketing .audience-badge { background: var(--marketing-soft); color: var(--marketing); }
+    .audience-section.marketing .card-number { background: var(--marketing); }
+
+    .audience-section.quality .audience-badge { background: var(--quality-soft); color: var(--quality); }
+    .audience-section.quality .card-number { background: var(--quality); }
+
+    .audience-section.admin .audience-badge { background: var(--admin-soft); color: var(--admin); }
+    .audience-section.admin .card-number { background: var(--admin); }
+
+    .audience-section.purch .audience-badge { background: var(--purch-soft); color: var(--purch); }
+    .audience-section.purch .card-number { background: var(--purch); }
+
+    .audience-section.finance .audience-badge { background: var(--finance-soft); color: var(--finance); }
+    .audience-section.finance .card-number { background: var(--finance); }
+    .audience-section.office .audience-badge { background: var(--office-soft); color: var(--office); }
+    .audience-section.office .card-number { background: var(--office); }
+
+    /* ---------- TIP BOX ---------- */
+    .tip-box {
+        background: linear-gradient(135deg, var(--amber-100) 0%, #fff 100%);
+        border-left: 4px solid var(--amber-500);
+        padding: 1.5rem 1.75rem;
+        border-radius: 12px;
+        margin: 3rem 0;
+    }
+
+    .tip-box h3 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.15rem;
+        margin-bottom: 0.5rem;
+        color: var(--navy-900);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .tip-box p {
+        color: var(--navy-700);
+    }
+
+    .tip-box ul {
+        margin-top: 0.75rem;
+        padding-left: 1.5rem;
+        color: var(--navy-700);
+    }
+
+    .tip-box ul li {
+        margin-bottom: 0.4rem;
+    }
+
+    /* ---------- BACK TO TOP BUTTON ---------- */
+    .back-to-top {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+        color: var(--white);
+        border: 2px solid var(--amber-500);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        line-height: 1;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.3);
+        transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        z-index: 9999;
+        font-family: inherit;
+        font-weight: 700;
+    }
+
+    .back-to-top .arrow {
+        font-size: 1.3rem;
+        line-height: 1;
+    }
+
+    .back-to-top .label {
+        font-size: 0.55rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-top: 2px;
+        font-weight: 700;
+    }
+
+    .back-to-top:hover {
+        background: linear-gradient(135deg, var(--amber-500) 0%, var(--amber-400) 100%);
+        border-color: var(--navy-900);
+        color: var(--navy-900);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 28px rgba(245, 158, 11, 0.45);
+    }
+
+    .back-to-top:active {
+        transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+        .back-to-top {
+            bottom: 1.25rem;
+            right: 1.25rem;
+            width: 50px;
+            height: 50px;
+        }
+        .back-to-top .arrow { font-size: 1.15rem; }
+        .back-to-top .label { font-size: 0.5rem; }
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+        background: var(--navy-900);
+        color: var(--slate-300);
+        padding: 2.5rem 2rem;
+        text-align: center;
+    }
+
+    footer p {
+        font-size: 0.9rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    footer p + p {
+        margin-top: 0.75rem;
+        color: var(--slate-500);
+        font-size: 0.82rem;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+        .hero { padding: 3rem 1.25rem 2.5rem; }
+        .container { padding: 2rem 1.25rem; }
+        .intro-card, .toc { padding: 1.5rem; }
+        .card-header { padding: 1.25rem; flex-wrap: wrap; }
+        .card-body { padding: 1.25rem; }
+        .prompt-box { font-size: 0.85rem; padding: 1rem 1.1rem; }
+        .audience-header { gap: 0.75rem; }
+        .audience-header h2 { font-size: 1.35rem; }
+        .hero-meta { gap: 1rem; }
+    }
+
+    @media (max-width: 480px) {
+        .toc-grid { grid-template-columns: 1fr; }
+        .card-title { font-size: 1.1rem; }
+    }
+</style>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:_ApprovalStatus msdt:dt="string">0</mso:_ApprovalStatus>
+<mso:_ApprovalAssignedTo msdt:dt="string"></mso:_ApprovalAssignedTo>
+<mso:_ApprovalRespondedBy msdt:dt="string"></mso:_ApprovalRespondedBy>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head><body>
+
+<!-- ====== HERO ====== -->
+<header class="hero">
+    <div class="hero-inner">
+        <span class="hero-tag">MMI Holdings &middot; 2nd Batch &middot; SFDW 2.0</span>
+        <h1>Role-Based Webpages <span>+ Build Prompts</span></h1>
+        <p>A curated set of webpage concepts aligned to the participant roles in the second MMI Holdings SFDW 2.0 batch &mdash; every role gets three copy-paste prompts that produce working internal tools, each one replacing 3 common Excel files and 2 recurring emails in the daily work of leading, financing, staffing, engineering, supplying and running the systems behind a precision engineering business.</p>
+        <div class="hero-meta">
+            <div class="meta-item">&#127919; <span><strong>6</strong> job functions</span></div>
+            <div class="meta-item">&#128101; <span><strong>12</strong> participants</span></div>
+            <div class="meta-item">&#9889; <span><strong>34</strong> build prompts</span></div>
+        </div>
+    </div>
+</header>
+
+<!-- ====== MAIN ====== -->
+<main class="container">
+
+    <!-- Intro -->
+    <section class="intro-card">
+        <h2>How to use this guide</h2>
+        <p>Find the section matching your job function, then copy any <strong>build prompt</strong> straight into an AI tool &mdash; Microsoft Copilot, ChatGPT, Claude, or Gemini. Every role has <strong>three tools</strong> &mdash; pick the one that speeds up the job you care about most. Every prompt is self-contained and produces a single HTML page with embedded CSS and vanilla JavaScript that saves your data in the browser, so it runs straight away with no installation. If nothing fits your role exactly, use the <strong>Build-Your-Own</strong> scaffold at the end.</p>
+    </section>
+
+    <!-- TOC -->
+    <nav class="toc">
+        <h2>&#128209; Table of Contents</h2>
+        <div class="toc-grid">
+            <a href="#leadership" data-target="leadership"><span class="num">L</span> Leadership &amp; Strategy</a>
+            <a href="#finance" data-target="finance"><span class="num">F</span> Finance</a>
+            <a href="#hradmin" data-target="hradmin"><span class="num">H</span> HR &amp; Administration</a>
+            <a href="#engineering" data-target="engineering"><span class="num">E</span> Engineering</a>
+            <a href="#supply" data-target="supply"><span class="num">S</span> Supply Chain</a>
+            <a href="#it" data-target="it"><span class="num">I</span> IT &amp; Software Development</a>
+            <a href="#crossfunction" data-target="crossfunction"><span class="num">X</span> Cross-Function &mdash; Everyone</a>
+        </div>
+    </nav>
+
+    <section id="leadership" class="audience-section mgmt">
+        <div class="audience-header">
+            <div class="audience-badge">&#129517;</div>
+            <div>
+                <h2>Leadership &amp; Strategy</h2>
+                <div class="subtitle">Group performance, strategy, customer concentration, investment decisions and business risk &middot; CEO &middot; Managing Director (2 participants)</div>
+            </div>
+        </div>
+
+        <!-- Card 01 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">01</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">CEO</span>
+                    <h3 class="card-title">Group Performance &amp; Board KPI Cockpit</h3>
+                    <p class="card-why">One page with the group&rsquo;s monthly numbers against plan &mdash; revenue, margin, delivery, quality and cash, split by customer segment &mdash; so the board pack and the management review start from the same figures &mdash; replacing the monthly management accounts workbook, the segment KPI sheet, and the &ldquo;numbers for the board&rdquo; email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Group Performance and Board KPI Cockpit</strong> for the Chief Executive Officer at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>revenue this month vs plan</em>, <em>revenue year to date vs plan</em>, <em>gross margin %</em>, <em>EBITDA margin %</em>, <em>on-time delivery %</em>, <em>customer returns (PPM)</em>, and <em>cash balance (S$)</em> &mdash; each card with a RAG band against its target and an arrow showing the change from last month. Middle: a monthly KPI entry form &mdash; <em>month</em>, <em>segment</em> (Hard disk drive / Oil and gas / Aerospace / Other industrial), <em>revenue (S$k)</em>, <em>plan revenue (S$k)</em>, <em>gross margin %</em>, <em>on-time delivery %</em>, <em>customer returns PPM</em>, <em>headcount</em>, and <em>overtime hours</em> &mdash; appending to a table that auto-calculates <em>attainment %</em>, <em>variance to plan (S$k)</em>, <em>year-to-date totals</em> and a 3-month trend arrow, colouring attainment of 98% and above green, 90&ndash;98% amber and below 90% red. Targets for every KPI are editable in a settings panel. Below: a pure-CSS bar chart of revenue against plan for the last 12 months, a segment mix donut built with conic-gradient, a gross margin trend line, and a &ldquo;top 5 variances&rdquo; table ranked by S$ impact. Add a &ldquo;Copy board summary&rdquo; button that writes a one-page narrative &mdash; headline numbers, what beat plan, what missed and the likely reason, and the actions agreed &mdash; and a &ldquo;Copy management review agenda&rdquo; button that lists every red KPI with its segment and owner. Seed with 12 months of fictitious figures for all four segments. Executive aesthetic &mdash; deep navy with gold accents, large numerals for the headline figures, card grid with generous whitespace. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p1"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 02 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">02</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">CEO</span>
+                    <h3 class="card-title">Strategic Initiatives &amp; OKR Tracker</h3>
+                    <p class="card-why">Turns the strategic plan into objectives, measurable key results and owners, and shows each quarter which ones are on track before the review meeting &mdash; replacing the strategic plan workbook, the OKR scoring sheet, and the quarterly &ldquo;please update your key results&rdquo; email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Strategic Initiatives and OKR Tracker</strong> for the Chief Executive Officer at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>objectives</em>, <em>key results</em>, <em>% on track</em>, <em>% at risk</em>, <em>% off track</em>, and <em>check-ins overdue</em>. Middle: an objectives register &mdash; a form with <em>objective</em>, <em>strategic pillar</em> (Customer diversification / Operational excellence / People and capability / Digital and AI / Sustainability), <em>executive owner</em>, and <em>target quarter</em>; under each objective, key results with <em>key result</em>, <em>unit</em>, <em>baseline</em>, <em>target</em>, <em>current value</em>, <em>owner</em>, <em>due date</em>, and <em>last check-in date</em> &mdash; auto-calculating <em>progress %</em> from baseline to target, <em>time elapsed %</em>, and a status of On track / At risk / Off track by comparing progress with time elapsed (more than 15 points behind is At risk, more than 30 behind is Off track), and flagging any key result without a check-in for 30 days. Each key result keeps a check-in log with <em>date</em>, <em>value</em>, and <em>comment</em>. Below: pure-CSS progress bars per pillar, an owner-by-status heat grid, and a quarter timeline of key result due dates. Add a &ldquo;Copy quarterly OKR review&rdquo; button that writes one paragraph per pillar with wins, slippage and decisions needed, and a &ldquo;Copy check-in reminder&rdquo; button that lists each owner&rsquo;s overdue key results. Seed with 5 objectives, 15 key results and 8 owners. Strategy aesthetic &mdash; navy with teal accents, clean progress bars, roomy two-column layout. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p2"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 03 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">03</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">CEO</span>
+                    <h3 class="card-title">Customer Concentration &amp; Programme Risk Board</h3>
+                    <p class="card-why">Shows how dependent the group is on its largest customers and programmes, what revenue is exposed when programmes end, and how the new-business pipeline offsets it &mdash; replacing the customer revenue analysis workbook, the programme end-of-life list, and the quarterly risk update email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Customer Concentration and Programme Risk Board</strong> for the Chief Executive Officer at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>top 1 customer share %</em>, <em>top 5 share %</em>, <em>top 10 share %</em>, <em>revenue at risk in the next 12 months (S$k)</em>, and <em>weighted new-business pipeline (S$k)</em>. Middle: a customer register &mdash; a form with <em>customer</em> (labelled Customer A, Customer B and so on), <em>segment</em> (Hard disk drive / Oil and gas / Aerospace / Other industrial), <em>revenue last 12 months (S$k)</em>, <em>gross margin %</em>, <em>main programme</em>, <em>programme end-of-life date</em>, <em>contract renewal date</em>, <em>payment terms</em>, and <em>overdue receivables (S$k)</em> &mdash; auto-calculating <em>share of revenue</em>, a concentration index (sum of squared shares), and <em>revenue at risk</em> for programmes ending within 12 months, flagging any customer above 20% of revenue in red and above 10% in amber. A pipeline table captures <em>prospect</em>, <em>segment</em>, <em>estimated annual value</em>, <em>probability %</em>, and <em>expected start quarter</em>, auto-calculating the weighted value. Below: a pure-CSS Pareto of revenue by customer, a segment split bar, and a scenario panel &mdash; pick a customer and a % drop to see the impact on revenue and gross profit and how much of it the weighted pipeline covers. Add a &ldquo;Copy concentration note for the board&rdquo; button and a &ldquo;Copy diversification pipeline summary&rdquo; button. Seed with 20 fictitious customers labelled Customer A to Customer T and 10 pipeline prospects. Boardroom aesthetic &mdash; charcoal with crimson risk accents, monospace for S$ figures, dense but readable tables. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p3"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 04 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">04</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Managing Director</span>
+                    <h3 class="card-title">Capex &amp; Investment Decision Board</h3>
+                    <p class="card-why">Ranks every machine, equipment and system investment request by payback and return, and follows each one from request to approval and spend &mdash; replacing the capex request workbook, the ROI calculator, and the long investment approval email chain.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Capex and Investment Decision Board</strong> for a Managing Director at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>capex budget this year (S$)</em>, <em>approved</em>, <em>committed</em>, <em>spent</em>, <em>requests awaiting decision</em>, and <em>average payback (months)</em>. Middle: a request register &mdash; a form with <em>request ID</em>, <em>department</em>, <em>asset type</em> (CNC machining centre / Coordinate measuring machine / Automation or robot cell / Cleanroom or facility upgrade / Tooling and fixtures / IT system / Other), <em>description</em>, <em>cost (S$)</em>, <em>expected annual savings or added gross profit (S$)</em>, <em>useful life (years)</em>, <em>government grant support %</em>, <em>requested by</em>, and <em>stage</em> (Draft / Finance review / MD approval / Board approval / Approved / Deferred / Rejected) &mdash; auto-calculating <em>net cost after grant</em>, <em>payback in months</em>, <em>simple ROI %</em>, and <em>NPV</em> at an editable discount rate, colouring payback under 24 months green, 24&ndash;48 amber and over 48 red, and ranking requests by payback. Each approved request tracks <em>PO date</em>, <em>delivery date</em>, <em>commissioning date</em>, and <em>actual spend</em>, flagging spend more than 10% above the approved cost. Below: a pure-CSS budget bar (approved, committed, spent, remaining), a pipeline count by stage, and a ranking chart of NPV per S$ invested. Add a &ldquo;Copy investment memo&rdquo; button that writes a one-page case for a selected request, and a &ldquo;Copy capex status for finance&rdquo; button. Seed with 14 fictitious requests across all stages. Investment aesthetic &mdash; navy with emerald accents, monospace for S$ and months, ranked list layout. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p4"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 05 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">05</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Managing Director</span>
+                    <h3 class="card-title">Management Meeting Decisions &amp; Action Log</h3>
+                    <p class="card-why">Keeps every management meeting&rsquo;s decisions and actions in one searchable place, with owners and due dates chased automatically &mdash; replacing the minutes documents, the action tracker workbook, and the &ldquo;reminder: your action is overdue&rdquo; email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Management Meeting Decisions and Action Log</strong> for a Managing Director at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>open actions</em>, <em>overdue actions</em>, <em>due this week</em>, <em>completion rate last 30 days</em>, and <em>decisions this quarter</em>. Middle: a meeting register &mdash; a form with <em>meeting type</em> (Weekly management / Monthly operations review / Quarterly business review / Customer review / Safety committee / Project steering), <em>date</em>, <em>chair</em>, and <em>attendees</em>; inside each meeting, a decisions list with <em>decision</em>, <em>rationale</em>, and <em>decided by</em>, and an actions list with <em>action</em>, <em>owner</em>, <em>department</em>, <em>due date</em>, and <em>status</em> (Open / In progress / Blocked / Done) &mdash; auto-calculating <em>days to due</em>, colouring overdue actions red and actions due within 3 days amber, and carrying open actions forward into the next meeting of the same type. A keyword search finds any past decision with its date and rationale. Below: a pure-CSS bar of open actions per owner, overdue ageing buckets (1&ndash;7, 8&ndash;14, 15&ndash;30, 30+ days), and a weekly completion-rate trend. Add a &ldquo;Copy minutes&rdquo; button that formats one meeting&rsquo;s decisions and actions ready to circulate, and a &ldquo;Copy action chase list&rdquo; button that writes one short note per owner listing their overdue items. Seed with 10 meetings, 45 actions and 12 owners. Executive aesthetic &mdash; slate with amber accents, timeline of meetings on the left, crisp tables. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p5"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 06 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">06</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Managing Director</span>
+                    <h3 class="card-title">Enterprise Risk &amp; Business Continuity Register</h3>
+                    <p class="card-why">Scores every business risk on likelihood and impact, tracks the mitigation and shows the critical processes whose continuity plans are overdue a test &mdash; replacing the risk register workbook, the BCP contact sheet, and the half-yearly risk review email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Enterprise Risk and Business Continuity Register</strong> for a Managing Director at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>risks</em>, <em>high residual risks</em>, <em>mitigation actions overdue</em>, <em>reviews overdue</em>, and <em>continuity plans not tested in 12 months</em>. Middle: a risk register &mdash; a form with <em>risk ID</em>, <em>category</em> (Customer concentration / Supply disruption / Key person / Cyber security / Quality escape / Workplace safety / Regulatory and compliance / FX and cost inflation / Critical equipment breakdown), <em>description</em>, <em>likelihood</em> (1&ndash;5), <em>impact</em> (1&ndash;5), <em>owner</em>, <em>existing controls</em>, <em>control effectiveness</em> (Strong / Adequate / Weak), <em>mitigation action</em>, <em>action due date</em>, and <em>next review date</em> &mdash; auto-calculating <em>inherent score</em>, <em>residual score</em> (reduced by control effectiveness), and a RAG rating (residual 15 and above red, 8&ndash;14 amber, below 8 green). Below: a 5-by-5 pure-CSS heat map with the number of risks in each cell, a category breakdown, and a business continuity panel with <em>critical process</em>, <em>recovery time objective (hours)</em>, <em>backup arrangement</em>, <em>plan owner</em>, and <em>last test date</em>, flagging tests older than 12 months. Add a &ldquo;Copy risk report for the board&rdquo; button that lists the top 10 residual risks with their actions, and a &ldquo;Copy risk owner review reminder&rdquo; button. Seed with 24 risks and 8 critical processes. Governance aesthetic &mdash; navy with red-amber-green heat map, monospace for scores, structured two-panel layout. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p6"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+    </section>
+
+    <section id="finance" class="audience-section finance">
+        <div class="audience-header">
+            <div class="audience-badge">&#128179;</div>
+            <div>
+                <h2>Finance</h2>
+                <div class="subtitle">Month-end close, receivables and cash, budget versus actual &middot; Senior Executive, Finance</div>
+            </div>
+        </div>
+
+        <!-- Card 07 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">07</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Senior Executive, Finance</span>
+                    <h3 class="card-title">Month-End Close Checklist &amp; Reconciliation Tracker</h3>
+                    <p class="card-why">Every close task and balance sheet reconciliation on one board, by working day, with the unexplained differences at the top &mdash; replacing the close checklist workbook, the reconciliation summary sheet, and the daily &ldquo;where are we on the close&rdquo; email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Month-End Close Checklist and Reconciliation Tracker</strong> for a Senior Finance Executive at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>close progress %</em>, <em>tasks overdue</em>, <em>reconciliations with unexplained differences</em>, <em>total unexplained (S$)</em>, and <em>current working day</em> (WD-2 to WD+6). Middle: a close task list &mdash; a form with <em>task</em>, <em>category</em> (Accruals and prepayments / Bank reconciliations / Intercompany / Inventory and WIP / Fixed assets and depreciation / Payroll and CPF / GST / Revenue cut-off / Management reporting), <em>preparer</em>, <em>reviewer</em>, <em>due working day</em>, and <em>status</em> (Not started / In progress / Prepared / Reviewed) &mdash; colouring overdue tasks red and tasks due today amber. A reconciliation panel captures <em>account</em>, <em>balance per ledger</em>, <em>balance per supporting schedule</em>, and <em>explained reconciling items</em> &mdash; auto-calculating the <em>unexplained difference</em>, flagging any difference above an editable threshold (default S$100) in red, and stamping who reviewed it and when. Below: a pure-CSS timeline of tasks by working day, a progress bar per category, and a table of the 10 largest unexplained differences. Add a &ldquo;Copy close status update&rdquo; button for the Finance Manager and a &ldquo;Copy outstanding items chase&rdquo; button that writes one note per preparer listing their open tasks. Seed with 40 tasks and 12 reconciliations. Finance aesthetic &mdash; navy with blue accents, monospace for amounts, ledger-style tables. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p7"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 08 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">08</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Senior Executive, Finance</span>
+                    <h3 class="card-title">Receivables Ageing, Collections &amp; Cash Forecast Desk</h3>
+                    <p class="card-why">Ages every open invoice, logs each collection call and promise to pay, and rolls them into a 13-week cash forecast &mdash; replacing the AR ageing workbook, the cash flow forecast sheet, and the batch of overdue payment reminder emails.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Receivables Ageing, Collections and Cash Forecast Desk</strong> for a Senior Finance Executive at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>total receivables (S$)</em>, <em>overdue (S$)</em>, <em>% overdue</em>, <em>DSO (days)</em>, <em>promises to pay this week</em>, and <em>lowest forecast cash balance in 13 weeks</em>. Middle: an invoice register &mdash; a form with <em>customer</em> (labelled Customer A, B, C), <em>invoice number</em>, <em>invoice date</em>, <em>currency</em> (SGD / USD / EUR), <em>amount</em>, <em>credit terms</em> (30 / 45 / 60 / 90 days), and <em>amount received</em> &mdash; auto-calculating <em>due date</em>, <em>days overdue</em>, the ageing bucket (Current / 1&ndash;30 / 31&ndash;60 / 61&ndash;90 / Over 90) and the S$ value at editable exchange rates, colouring over 60 days red and 31&ndash;60 amber. Each customer has a collection log with <em>date</em>, <em>contact made</em>, <em>outcome</em>, and <em>promise-to-pay date</em>, flagging broken promises. Below: a 13-week cash forecast that takes expected receipts from the invoices and adds editable lines for supplier payments, payroll, CPF and other outflows, showing the closing balance per week in red if it falls below an editable minimum; plus a pure-CSS ageing bar per customer. Add a &ldquo;Copy payment reminder&rdquo; button that writes a polite reminder listing one customer&rsquo;s overdue invoices, and a &ldquo;Copy weekly AR and cash report&rdquo; button. Seed with 60 invoices across 15 customers. Treasury aesthetic &mdash; navy with teal accents, monospace for amounts and dates, compact data grid. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p8"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 09 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">09</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Senior Executive, Finance</span>
+                    <h3 class="card-title">Cost Centre Budget vs Actual &amp; Variance Commentary Builder</h3>
+                    <p class="card-why">Lines up budget against actual for every cost centre and expense type, picks out the variances that need an explanation and collects the commentary in one place &mdash; replacing the budget versus actual workbook, the variance explanation sheet, and the monthly &ldquo;please explain your overspend&rdquo; email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Cost Centre Budget versus Actual and Variance Commentary Builder</strong> for a Senior Finance Executive at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>budget this month (S$)</em>, <em>actual</em>, <em>variance</em>, <em>year-to-date variance</em>, <em>full-year forecast versus budget</em>, and <em>lines needing explanation</em>. Middle: a variance table &mdash; a form with <em>month</em>, <em>cost centre</em> (Production / Engineering / Quality / Supply chain / HR and admin / IT / Sales / Management), <em>expense type</em> (Direct materials / Direct labour / Overtime / Consumables and cutting tools / Utilities / Repairs and maintenance / Freight / Professional fees / IT and software), <em>budget (S$)</em>, and <em>actual (S$)</em> &mdash; auto-calculating <em>variance (S$)</em>, <em>variance %</em>, <em>year to date</em>, and a <em>full-year forecast</em> (actual year to date plus remaining budget), flagging adverse variances above 10% and above S$5,000 (both editable) in red with an &ldquo;explanation required&rdquo; badge. Each flagged line has a commentary box with <em>reason</em>, <em>one-off or recurring</em>, and <em>action</em>, and shows who supplied it. Below: a pure-CSS waterfall from budget to actual by cost centre, a top 10 adverse variances table, and a monthly trend per cost centre. Add a &ldquo;Copy variance commentary pack&rdquo; button that formats every explained line for the management report, and a &ldquo;Copy explanation request&rdquo; button that writes one note per cost centre owner listing the lines they need to explain. Seed with 8 cost centres, 9 expense types and 6 months of fictitious figures. Reporting aesthetic &mdash; navy with indigo accents, monospace for S$, red and green variance figures. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p9"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+    </section>
+
+    <section id="hradmin" class="audience-section strat">
+        <div class="audience-header">
+            <div class="audience-badge">&#128101;</div>
+            <div>
+                <h2>HR &amp; Administration</h2>
+                <div class="subtitle">Workforce planning, work passes, training and succession, recruitment, joiners and leavers, leave and claims, facilities and office services &middot; Director, HR &amp; Admin. &middot; Senior Manager, HR &amp; Admin. &middot; Executive, Admin.</div>
+            </div>
+        </div>
+
+        <!-- Card 10 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">10</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Director, HR &amp; Admin.</span>
+                    <h3 class="card-title">Workforce Plan, Headcount &amp; Attrition Dashboard</h3>
+                    <p class="card-why">Compares actual headcount with the approved manpower plan, department by department, and shows where people are leaving and why &mdash; replacing the headcount workbook, the manpower plan sheet, and the monthly manpower update email to management.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Workforce Plan, Headcount and Attrition Dashboard</strong> for a Director of HR and Administration at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>headcount</em>, <em>approved plan</em>, <em>open vacancies</em>, <em>rolling 12-month attrition %</em>, <em>new-hire attrition within 90 days</em>, and <em>average tenure (years)</em>. Middle: an anonymised staff register &mdash; a form with <em>employee ID</em>, <em>department</em> (Production / Engineering / Quality / Supply chain / Finance / HR and admin / IT / Sales / Management), <em>grade</em>, <em>employment type</em> (Permanent / Contract / Intern), <em>workforce group</em> (Singaporean / PR / Work pass holder), <em>join date</em>, <em>exit date</em>, and <em>exit reason</em> (Resigned &ndash; career / Resigned &ndash; pay / Resigned &ndash; personal / Retired / Contract ended / Terminated) &mdash; plus a manpower plan table by department &mdash; auto-calculating headcount, vacancies against plan, monthly and rolling 12-month attrition, and tenure, colouring attrition above 15% red and 10&ndash;15% amber. Below: pure-CSS charts of headcount against plan over 12 months, attrition by department, a Pareto of exit reasons, and a tenure distribution. Add a &ldquo;Copy manpower update&rdquo; button that writes a short note for the management meeting, and a &ldquo;Copy hiring approval request&rdquo; button for a selected vacancy. Seed with 150 anonymised fictitious employees. No names, NRIC or salary fields. People aesthetic &mdash; indigo with soft teal accents, rounded cards, clear department colour coding. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p10"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 11 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">11</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Director, HR &amp; Admin.</span>
+                    <h3 class="card-title">Work Pass, Quota &amp; Levy Planner</h3>
+                    <p class="card-why">Keeps every work pass expiry in view and works out the quota headroom and levy cost before a hiring decision is made &mdash; replacing the work pass expiry workbook, the quota and levy calculation sheet, and the renewal reminder emails to managers.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Work Pass, Quota and Levy Planner</strong> for a Director of HR and Administration at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>work pass holders</em>, <em>passes expiring in 90 days</em>, <em>S Pass quota used %</em>, <em>Work Permit quota used %</em>, and <em>monthly levy cost (S$)</em>. Middle: a pass register &mdash; a form with <em>employee ID</em>, <em>department</em>, <em>pass type</em> (Employment Pass / S Pass / Work Permit), <em>issue date</em>, <em>expiry date</em>, <em>renewal status</em> (Not started / Documents requested / Submitted / Approved / Not renewing), and <em>levy tier</em> &mdash; auto-calculating <em>days to expiry</em>, colouring 30 days or less red and 31&ndash;90 days amber. A settings panel holds the local qualifying headcount, the quota ceilings and the monthly levy rates as editable values clearly labelled &ldquo;check the current MOM rates before use&rdquo;, so nothing is hard-coded. From these the page calculates quota used, headroom and total levy. Below: a scenario panel &mdash; enter planned local hires and planned pass-holder hires to see the new headroom and levy &mdash; plus a pure-CSS expiry calendar for the next 6 months and a pass-type split by department. Add a &ldquo;Copy renewal reminder&rdquo; button listing each manager&rsquo;s staff with expiring passes, and a &ldquo;Copy quota and levy summary&rdquo; button for management. Seed with 40 fictitious pass holders and a local headcount of 110. Compliance aesthetic &mdash; navy with amber alerts, monospace for dates and S$, calendar strip layout. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p11"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 12 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">12</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Director, HR &amp; Admin.</span>
+                    <h3 class="card-title">Training Budget, SkillsFuture &amp; Succession Board</h3>
+                    <p class="card-why">Tracks training spend and hours against budget, the funding received, and whether every critical role has a ready successor &mdash; replacing the training records workbook, the training budget sheet, and the yearly succession planning email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Training Budget, SkillsFuture and Succession Board</strong> for a Director of HR and Administration at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>training budget (S$)</em>, <em>spent</em>, <em>funding received</em>, <em>net cost</em>, <em>average training hours per employee</em> against an editable target (default 24), and <em>critical roles without a ready successor</em>. Middle: a training register &mdash; a form with <em>course</em>, <em>provider</em>, <em>employee ID</em>, <em>department</em>, <em>start date</em>, <em>hours</em>, <em>course fee (S$)</em>, <em>funding support %</em> (for SkillsFuture or other approved funding), <em>status</em> (Planned / Attended / Completed / Did not attend), and <em>post-course rating</em> (1&ndash;5) &mdash; auto-calculating <em>net cost</em>, spend against each department&rsquo;s budget and hours per head, colouring departments above 90% of budget amber and above 100% red. A succession panel captures <em>critical role</em>, <em>incumbent ID</em>, <em>retirement or flight risk</em> (Low / Medium / High), <em>successor IDs</em>, and <em>readiness</em> (Ready now / Ready in 1&ndash;2 years / Ready in 3+ years / None identified), flagging high-risk roles with no ready successor in red. Below: pure-CSS bars of spend and hours by department, a top-rated courses list, and a 9-box style grid of critical roles by risk and readiness. Add a &ldquo;Copy training report&rdquo; button and a &ldquo;Copy succession risk note&rdquo; button for management. Seed with 80 training records and 12 critical roles. Talent aesthetic &mdash; indigo with green accents, progress rings, clean card layout. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p12"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 13 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">13</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Senior Manager, HR &amp; Admin.</span>
+                    <h3 class="card-title">Recruitment Pipeline &amp; Interview Scheduler</h3>
+                    <p class="card-why">Follows every open position from approval to accepted offer, with the candidates at each stage and the interviews booked &mdash; replacing the recruitment tracker workbook, the interview schedule sheet, and the weekly hiring status email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Recruitment Pipeline and Interview Scheduler</strong> for a Senior HR Manager at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>open positions</em>, <em>candidates in process</em>, <em>interviews this week</em>, <em>offers pending</em>, <em>average time to fill (days)</em>, and <em>positions open over 45 days</em>. Middle: a requisition register &mdash; a form with <em>requisition ID</em>, <em>position</em>, <em>department</em>, <em>headcount</em>, <em>approved date</em>, <em>hiring manager</em>, and <em>salary band</em> &mdash; and under each requisition, candidates with <em>candidate code</em> (no names needed), <em>source</em> (MyCareersFuture / JobStreet / LinkedIn / Referral / Agency / Walk-in), <em>stage</em> (Applied / Screened / Interview 1 / Interview 2 / Offer / Accepted / Rejected / Withdrawn), <em>interview date and time</em>, <em>panel</em>, and <em>interview score</em> (1&ndash;5) &mdash; auto-calculating <em>days open</em>, stage conversion %, offer acceptance rate and time to fill, colouring requisitions open more than 45 days red and 30&ndash;45 amber. Below: a pure-CSS kanban of candidates by stage that can be moved with buttons, a source effectiveness chart (hires by source), and a week view of booked interviews with clash warnings for panel members. Add a &ldquo;Copy interview invitation&rdquo; button that writes the invitation with date, time and a [venue] placeholder, and a &ldquo;Copy weekly hiring status&rdquo; button for the HR Director. Seed with 10 requisitions and 45 candidates. Recruitment aesthetic &mdash; indigo with coral accents, kanban columns, friendly rounded cards. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p13"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 14 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">14</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Senior Manager, HR &amp; Admin.</span>
+                    <h3 class="card-title">Joiner &amp; Leaver Checklist Tracker</h3>
+                    <p class="card-why">Generates the right checklist for every new joiner and every leaver and shows which department is holding things up &mdash; laptop, access card, PPE, CPF, exit interview &mdash; replacing the onboarding checklist workbook, the exit clearance form, and the &ldquo;new staff starting Monday&rdquo; email to IT and Admin.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Joiner and Leaver Checklist Tracker</strong> for a Senior HR Manager at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>joiners in the next 30 days</em>, <em>leavers in the next 30 days</em>, <em>checklist items overdue</em>, and <em>average onboarding completion %</em>. Middle: a people register &mdash; a form with <em>type</em> (Joiner / Leaver), <em>employee ID</em>, <em>position</em>, <em>department</em>, <em>supervisor</em>, <em>work pass holder</em> (Yes / No), and <em>start date</em> or <em>last day</em> &mdash; which auto-generates a checklist with owners and due dates relative to that date. Joiners: offer letter signed, work pass in-principle approval (if applicable), IT account and email, laptop issued, access card, PPE and safety shoes, safety induction, CPF and payroll set-up, buddy assigned, and 30 / 60 / 90-day check-ins. Leavers: resignation acknowledged, handover plan, laptop, access card and PPE returned, IT access removed on the last day, final pay and leave encashment, exit interview, and tax clearance for foreign employees. Each item shows its <em>owner</em> (HR / IT / Admin / Supervisor / Finance) and turns red when overdue. Below: a pure-CSS completion bar per person, overdue items grouped by owner department, and a calendar of upcoming starts and last days. Add a &ldquo;Copy task list to IT and Admin&rdquo; button and a &ldquo;Copy welcome email&rdquo; button with first-day details in [square brackets]. Seed with 8 joiners and 5 leavers. HR operations aesthetic &mdash; navy with lavender accents, checklist cards with tick boxes, tidy timeline. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p14"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 15 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">15</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Senior Manager, HR &amp; Admin.</span>
+                    <h3 class="card-title">Leave, Medical Leave &amp; Staff Claims Monitor</h3>
+                    <p class="card-why">Shows leave balances, medical leave patterns and who is away on which day, next to the staff claims waiting for approval &mdash; replacing the leave records workbook, the claims log sheet, and the monthly leave and MC report email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Leave, Medical Leave and Staff Claims Monitor</strong> for a Senior HR Manager at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>staff on leave today</em>, <em>MC days this month</em>, <em>departments below minimum staffing this week</em>, <em>claims pending approval</em>, and <em>claims value pending (S$)</em>. Middle: a leave register &mdash; a form with <em>employee ID</em>, <em>department</em>, <em>leave type</em> (Annual / Medical / Hospitalisation / Childcare / Maternity / Paternity / Compassionate / Unpaid), <em>start date</em>, <em>end date</em>, and <em>approved by</em> &mdash; auto-calculating <em>working days taken</em>, <em>balance remaining</em> against editable entitlements, and rolling 12-month MC days, flagging employees above an editable MC threshold for a supportive check-in conversation. A staffing view shows how many people each department has away per day against an editable minimum crew, colouring shortfalls red. A claims panel captures <em>claim type</em> (Medical / Transport / Overtime meal / Mobile / Other), <em>employee ID</em>, <em>date</em>, <em>amount (S$)</em>, <em>receipt attached</em> (Yes / No), and <em>status</em>, flagging claims above the editable cap or without a receipt. Below: pure-CSS charts of leave by type and month, MC days by department, and claims by type. Add a &ldquo;Copy monthly leave and MC report&rdquo; button and a &ldquo;Copy approved claims for Finance&rdquo; button. Seed with 60 employees, 150 leave records and 40 claims. Clean HR aesthetic &mdash; indigo with sky-blue accents, month calendar heat map, compact forms. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p15"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 16 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">16</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Executive, Admin.</span>
+                    <h3 class="card-title">Facilities &amp; Maintenance Request Desk</h3>
+                    <p class="card-why">Logs every air-con, lighting, plumbing and cleaning request with its vendor and cost, and shows which ones are past their target time &mdash; replacing the maintenance request workbook, the vendor job log sheet, and the &ldquo;is someone fixing the air-con?&rdquo; email thread.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Facilities and Maintenance Request Desk</strong> for an Administration Executive at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>open requests</em>, <em>urgent open</em>, <em>past target time</em>, <em>average days to close</em>, and <em>facilities spend this month (S$)</em>. Middle: a request register &mdash; a form with <em>request ID</em>, <em>date</em>, <em>requested by (department)</em>, <em>location</em> (Office / Meeting room / Pantry / Production floor / Warehouse / Washroom / Car park / Lift lobby), <em>category</em> (Air-con / Lighting / Plumbing / Electrical / Furniture / Cleaning / Pest control / Lift / Access and security), <em>priority</em> (Urgent / High / Normal), <em>vendor</em>, <em>status</em> (New / Assigned / In progress / Waiting for parts / Closed), and <em>cost (S$)</em> &mdash; auto-calculating <em>age in days</em> against target times (Urgent 1 day, High 3 days, Normal 7 days, all editable), colouring overdue requests red, and flagging a recurring problem when the same location and category appear 3 times in 60 days. Below: pure-CSS charts of requests by category and by location, monthly spend by vendor, and a list of recurring problems. Add a &ldquo;Copy vendor work order&rdquo; button that writes the job details for the selected vendor, and a &ldquo;Copy monthly facilities report&rdquo; button. Seed with 50 requests and 8 fictitious vendors. Facilities aesthetic &mdash; navy with orange accents, status chips, large buttons that work on a phone. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p16"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 17 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">17</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Executive, Admin.</span>
+                    <h3 class="card-title">Vendor Contract &amp; Renewal Register</h3>
+                    <p class="card-why">Every service contract with its value, notice period and renewal date, so no contract rolls over by accident and quotations are collected in time &mdash; replacing the contract list workbook, the quotation comparison sheet, and the &ldquo;contract expiring soon&rdquo; reminder email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Vendor Contract and Renewal Register</strong> for an Administration Executive at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>active contracts</em>, <em>annual contract value (S$)</em>, <em>notice deadlines in the next 60 days</em>, <em>contracts that auto-renew</em>, and <em>average vendor rating</em>. Middle: a contract register &mdash; a form with <em>vendor</em> (fictitious names), <em>service</em> (Cleaning / Security guard / Pest control / Photocopier lease / Water dispenser / Courier / Canteen / Waste disposal / Landscaping / Lift maintenance / Air-con servicing / Insurance), <em>start date</em>, <em>end date</em>, <em>notice period (days)</em>, <em>monthly value (S$)</em>, <em>payment terms</em>, <em>auto-renew</em> (Yes / No), <em>performance rating</em> (1&ndash;5), and <em>contact</em> &mdash; auto-calculating <em>annual value</em>, the <em>notice deadline</em> (end date minus notice period) and days left, colouring deadlines within 30 days red and within 90 days amber. A quotation panel for any contract due for renewal compares up to 3 quotes side by side and highlights the lowest price and the % difference from the current contract. Below: a pure-CSS renewal calendar for the next 12 months, annual spend by service, and a rating chart by vendor. Add a &ldquo;Copy renewal reminder&rdquo; button for the HR and Admin manager and a &ldquo;Copy request for quotation&rdquo; button that writes an RFQ email with the scope and a [deadline]. Seed with 18 fictitious contracts. Admin aesthetic &mdash; slate with teal accents, monospace for dates and S$, calendar strip. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p17"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 18 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">18</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Executive, Admin.</span>
+                    <h3 class="card-title">Front Office Logbook &mdash; Rooms, Visitors &amp; Couriers</h3>
+                    <p class="card-why">One screen at reception for meeting room bookings, visitor sign-in and parcels waiting to be collected &mdash; replacing the room booking sheet, the visitor logbook, and the &ldquo;you have a parcel at reception&rdquo; email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Front Office Logbook for Meeting Rooms, Visitors and Couriers</strong> for an Administration Executive at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>rooms in use now</em>, <em>bookings today</em>, <em>visitors expected today</em>, <em>visitors on site</em>, and <em>parcels waiting</em>. Middle: three tabs. Rooms: a day grid of editable rooms by 30-minute slot from 8:00 to 18:00, with a booking form (<em>room</em>, <em>date</em>, <em>start</em>, <em>end</em>, <em>booked by</em>, <em>purpose</em>, <em>catering needed</em>) that blocks clashes. Visitors: a register with <em>visitor name</em>, <em>company</em>, <em>host</em>, <em>purpose</em> (Customer audit / Supplier meeting / Interview / Contractor / Delivery / Other), <em>expected time</em>, <em>time in</em>, <em>time out</em>, <em>visitor pass number</em>, and <em>NDA signed</em> (Yes / No) &mdash; collecting only the minimum personal data (no NRIC numbers, in line with PDPA) and clearing visitor records older than an editable number of days. Couriers: an in and out log with <em>tracking number</em>, <em>courier</em>, <em>direction</em> (Incoming / Outgoing), <em>recipient or sender</em>, <em>department</em>, <em>date received</em>, and <em>collected</em> (Yes / No), colouring parcels uncollected for more than 2 days amber. Below: a pure-CSS chart of room usage by room and a weekly visitor count. Add a &ldquo;Copy visitor arrival notice&rdquo; button that tells the host their visitor has arrived, and a &ldquo;Copy parcel collection reminder&rdquo; button grouped by recipient. Seed with 4 rooms, 20 bookings, 15 visitors and 20 parcels. Reception aesthetic &mdash; white with navy and teal accents, large touch-friendly tabs, clear time grid. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p18"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+    </section>
+
+    <section id="engineering" class="audience-section ops">
+        <div class="audience-header">
+            <div class="audience-badge">&#9881;&#65039;</div>
+            <div>
+                <h2>Engineering</h2>
+                <div class="subtitle">Engineering change, new product introduction and first articles, machine capacity, OEE and maintenance &middot; Manager, Engineering</div>
+            </div>
+        </div>
+
+        <!-- Card 19 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">19</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Manager, Engineering</span>
+                    <h3 class="card-title">Engineering Change &amp; Drawing Revision Control Board</h3>
+                    <p class="card-why">Follows every engineering change from request to effectivity, checks that the drawing, CNC program, inspection plan and work instruction were all updated, and records what happened to existing stock &mdash; replacing the ECN log workbook, the drawing revision register, and the change notice email to production and quality.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Engineering Change and Drawing Revision Control Board</strong> for an Engineering Manager at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>open changes</em>, <em>awaiting customer approval</em>, <em>past effectivity with documents not updated</em>, <em>average days to close</em>, and <em>changes this quarter</em>. Middle: a change register &mdash; a form with <em>ECN ID</em>, <em>part number</em> (fictitious, e.g. PN-4410-02), <em>customer programme</em> (Programme A to H), <em>change type</em> (Dimension / Material / Surface finish / Process / Tooling / Supplier / Packaging), <em>reason</em> (Customer request / Cost reduction / Quality improvement / Obsolescence / Manufacturability), <em>current revision</em>, <em>new revision</em>, <em>customer approval required</em> (Yes / No) and its status, <em>effectivity date</em>, <em>stock and WIP disposition</em> (Use as is / Rework / Scrap / Use up first), and <em>approvers</em> &mdash; with a document checklist for each change (Drawing / Routing / CNC program / Inspection plan / First article / PFMEA / Control plan / Work instruction). It auto-calculates <em>days open</em> and <em>% of documents updated</em>, colouring changes past their effectivity date with documents outstanding in red. A drawing register shows the current revision of every part number with its change history. Below: pure-CSS charts of changes by reason and by type, and an ageing bar of open changes. Add a &ldquo;Copy change notice&rdquo; button that writes the notice to production, quality and planning, and a &ldquo;Copy customer change request&rdquo; button. Seed with 25 changes across 15 part numbers. Engineering aesthetic &mdash; navy with orange accents, monospace for part numbers and revisions, dense table layout. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p19"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 20 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">20</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Manager, Engineering</span>
+                    <h3 class="card-title">NPI &amp; First Article Inspection Tracker</h3>
+                    <p class="card-why">Takes every new part from RFQ to mass production through stage gates, and records the first article measurements with automatic pass or fail &mdash; replacing the NPI schedule workbook, the first article inspection report sheet, and the weekly NPI status email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>NPI and First Article Inspection Tracker</strong> for an Engineering Manager at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>NPI projects active</em>, <em>projects behind schedule</em>, <em>average slip (days)</em>, <em>first articles this month</em>, and <em>first-pass first article yield %</em>. Middle: an NPI register &mdash; a form with <em>project ID</em>, <em>part number</em>, <em>customer programme</em> (Programme A to H), <em>segment</em> (Hard disk drive / Oil and gas / Aerospace / Other industrial), <em>engineer</em>, and planned and actual dates for each gate (RFQ review / Design for manufacture review / Fixtures and tooling / CNC programming / Trial run / First article / Customer submission / Customer approval / Mass production release) &mdash; auto-calculating <em>slip days</em> per gate and overall, colouring projects more than 5 days late red and 1&ndash;5 days amber. A first article panel for each project captures <em>characteristic number</em>, <em>description</em>, <em>nominal</em>, <em>upper tolerance</em>, <em>lower tolerance</em>, <em>measured value</em>, and <em>gauge</em> &mdash; auto-marking pass or fail, counting nonconforming characteristics and showing the result as an overall badge. Below: a pure-CSS Gantt of every project&rsquo;s gates, a chart of slip by gate, and a list of failed characteristics. Add a &ldquo;Copy NPI status&rdquo; button for the weekly review and a &ldquo;Copy first article summary&rdquo; button ready to send with the customer submission. Seed with 10 projects and 40 measured characteristics. Precision aesthetic &mdash; graphite with cyan accents, monospace for dimensions and tolerances, Gantt timeline. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p20"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 21 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">21</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Manager, Engineering</span>
+                    <h3 class="card-title">Machine Capacity, OEE &amp; Preventive Maintenance Planner</h3>
+                    <p class="card-why">Shows how well each CNC machine and inspection station is running, which ones are due for maintenance and where next month&rsquo;s load goes over capacity &mdash; replacing the OEE workbook, the PM schedule sheet, and the weekly maintenance plan email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Machine Capacity, OEE and Preventive Maintenance Planner</strong> for an Engineering Manager at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>average OEE % this week</em>, <em>machines below 65% OEE</em>, <em>PMs due this week</em>, <em>PMs overdue</em>, <em>breakdown hours this month</em>, and <em>machine groups loaded over 90% next month</em>. Middle: a machine register &mdash; <em>machine ID</em>, <em>type</em> (5-axis CNC / 3-axis CNC / CNC lathe / Grinding / EDM / CMM / Washing line / Assembly cell), <em>PM interval (days)</em>, and <em>last PM date</em> &mdash; and a shift log form with <em>machine</em>, <em>date</em>, <em>shift</em> (Day / Night), <em>planned time (min)</em>, <em>run time (min)</em>, <em>ideal cycle time (sec)</em>, <em>total parts</em>, <em>good parts</em>, and <em>downtime reason</em> (Breakdown / Setup and changeover / Waiting for material / Tool change / Program prove-out / No operator / Quality hold) &mdash; auto-calculating <em>availability</em>, <em>performance</em>, <em>quality</em> and <em>OEE</em>, colouring OEE of 85% and above green, 65&ndash;85% amber and below 65% red, and working out the next PM date with overdue PMs in red. A capacity panel compares planned hours with available hours per machine group for the next 4 weeks. Below: pure-CSS charts of OEE by machine, a downtime reason Pareto, and a PM calendar. Add a &ldquo;Copy maintenance plan for the week&rdquo; button and a &ldquo;Copy OEE report&rdquo; button. Seed with 20 machines and 4 weeks of shift logs. Shop-floor aesthetic &mdash; dark navy with lime and orange status colours, large figures, touch-friendly forms. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p21"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+    </section>
+
+    <section id="supply" class="audience-section purch">
+        <div class="audience-header">
+            <div class="audience-badge">&#128666;</div>
+            <div>
+                <h2>Supply Chain</h2>
+                <div class="subtitle">S&amp;OP, supplier performance, inventory health, expediting, shortages and shipments &middot; Director, Supply Chain &middot; Manager, Supply Chain Management</div>
+            </div>
+        </div>
+
+        <!-- Card 22 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">22</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Director, Supply Chain</span>
+                    <h3 class="card-title">S&amp;OP Demand vs Capacity Dashboard</h3>
+                    <p class="card-why">Puts customer forecasts and confirmed orders next to machine and labour capacity for the next 12 months, so the monthly S&amp;OP meeting decides on overtime, extra shifts or outsourcing early &mdash; replacing the demand forecast workbook, the capacity plan sheet, and the S&amp;OP meeting pack email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>S&amp;OP Demand versus Capacity Dashboard</strong> for a Director of Supply Chain at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>demand next 3 months (units)</em>, <em>forecast change versus last month %</em>, <em>work centre groups over capacity</em>, <em>peak load %</em>, and <em>overtime hours needed</em>. Middle: a demand table &mdash; a form with <em>month</em>, <em>segment</em> (Hard disk drive / Oil and gas / Aerospace / Other industrial), <em>product family</em>, <em>customer forecast (units)</em>, and <em>confirmed orders (units)</em> &mdash; and a capacity table with <em>work centre group</em> (CNC machining / Turning / Grinding / Surface treatment / Cleaning / Assembly / Inspection), <em>machines</em>, <em>shifts</em>, <em>hours per shift</em>, and <em>efficiency %</em>, plus <em>hours per unit</em> for each family and work centre. The page auto-calculates the load in hours and <em>load %</em> per work centre per month, colouring above 100% red and 90&ndash;100% amber, and shows forecast accuracy (confirmed versus earlier forecast). A scenario panel with sliders for demand +/- %, overtime % and an extra shift shows the new load straight away. Below: a pure-CSS stacked bar of load against capacity for 12 months, a heat grid of work centre by month, and a table of the 10 biggest gaps. Add a &ldquo;Copy S&amp;OP meeting summary&rdquo; button and a &ldquo;Copy capacity constraint alert&rdquo; button for the operations team. Seed with 6 product families, 7 work centre groups and 12 months of fictitious data. Planning aesthetic &mdash; navy with green accents, heat grid, monospace for hours and units. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p22"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 23 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">23</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Director, Supply Chain</span>
+                    <h3 class="card-title">Supplier Performance Scorecard &amp; Risk Monitor</h3>
+                    <p class="card-why">Scores every supplier on delivery, quality, cost and responsiveness each quarter and flags the single-source and high-dependency risks before they become a line stoppage &mdash; replacing the supplier scorecard workbook, the approved supplier list, and the quarterly supplier review letters.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Supplier Performance Scorecard and Risk Monitor</strong> for a Director of Supply Chain at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>active suppliers</em>, <em>average on-time delivery %</em>, <em>average quality PPM</em>, <em>suppliers graded C or D</em>, <em>single-source items</em>, and <em>spend last 12 months (S$)</em>. Middle: a supplier register &mdash; a form with <em>supplier</em> (fictitious, Supplier 01 to Supplier 25), <em>category</em> (Aluminium bar and plate / Stainless steel / Castings and forgings / Plating and surface treatment / Heat treatment / Fasteners / Electronic parts / Packaging / Subcontract machining), <em>country</em>, <em>spend last 12 months</em>, and a quarterly record of <em>PO lines due</em>, <em>lines on time</em>, <em>quantity received</em>, <em>quantity rejected</em>, <em>price change %</em>, and <em>responsiveness</em> (1&ndash;5) &mdash; auto-calculating <em>on-time delivery %</em>, <em>quality PPM</em>, and a weighted score (delivery 40%, quality 40%, cost 10%, responsiveness 10%, all editable) graded A / B / C / D. Risk flags: <em>single source</em>, <em>share of category spend above 30%</em>, <em>financial watch</em>, and <em>long lead time</em>, combined into a risk level. Below: pure-CSS charts of grade distribution, spend by category, score trend per supplier over 4 quarters, and a risk matrix of spend against score. Add a &ldquo;Copy quarterly review letter&rdquo; button for a selected supplier and a &ldquo;Copy supplier risk summary&rdquo; button for management. Seed with 25 suppliers and 4 quarters of data. Procurement aesthetic &mdash; navy with emerald accents, letter-grade badges, scorecard tiles. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p23"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 24 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">24</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Director, Supply Chain</span>
+                    <h3 class="card-title">Inventory Health &amp; Working Capital Board</h3>
+                    <p class="card-why">Shows how much cash is tied up in raw material, WIP and finished goods, how old it is and which parts are slow-moving or excess &mdash; replacing the inventory ageing workbook, the slow-moving stock list, and the monthly inventory report email to the MD.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Inventory Health and Working Capital Board</strong> for a Director of Supply Chain at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>inventory value (S$)</em>, <em>inventory turns</em>, <em>days of cover</em>, <em>value over 180 days old</em>, <em>excess value</em>, and <em>suggested provision (S$)</em>. Middle: an item register &mdash; a form with <em>part number</em>, <em>description</em>, <em>stock type</em> (Raw material / WIP / Finished goods / Consumables and tooling), <em>customer programme</em>, <em>quantity</em>, <em>unit cost (S$)</em>, <em>average monthly usage</em>, <em>last movement date</em>, and <em>target days of cover</em> &mdash; auto-calculating <em>value</em>, <em>days of cover</em>, the ageing bucket (0&ndash;90 / 91&ndash;180 / 181&ndash;365 / Over 365 days), <em>excess quantity and value</em> above target cover, and a provision using editable % per ageing bucket, colouring items with no movement for 180 days red and cover above twice the target amber. Programme end-of-life dates can be entered to flag stock at risk. Below: pure-CSS charts of value by stock type and ageing bucket, a top 20 excess list, and a 12-month trend of inventory value and turns. Add a &ldquo;Copy slow-moving stock action list&rdquo; button (sell back, rework, use up or scrap, by owner) and a &ldquo;Copy inventory report&rdquo; button for the MD. Seed with 80 fictitious items. Working-capital aesthetic &mdash; navy with gold accents, monospace for S$ and quantities, stacked ageing bars. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p24"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 25 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">25</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Manager, Supply Chain Management</span>
+                    <h3 class="card-title">PO Expediting &amp; Supplier Delivery Tracker</h3>
+                    <p class="card-why">Every open purchase order line with the date production needs it and the date the supplier has promised, so the late ones are chased before they stop a job &mdash; replacing the open PO workbook, the supplier confirmation sheet, and the daily expedite emails.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>PO Expediting and Supplier Delivery Tracker</strong> for a Supply Chain Manager at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>open PO lines</em>, <em>lines late</em>, <em>lines at risk</em> (promised after the required date), <em>due this week</em>, <em>supplier on-time % this month</em>, and <em>open PO value (S$)</em>. Middle: a PO line register &mdash; a form with <em>PO number</em>, <em>line</em>, <em>supplier</em>, <em>part number</em>, <em>quantity</em>, <em>unit price</em>, <em>currency</em> (SGD / USD / EUR), <em>PO date</em>, <em>required date</em>, <em>supplier promised date</em>, <em>received quantity</em>, <em>linked work order</em>, and <em>buyer</em> &mdash; auto-calculating <em>open quantity</em>, <em>days late</em> and the gap between promised and required dates, colouring late lines red, at-risk lines amber and lines due this week blue, with an expedite log (date, contact, response, new promised date) for each line. Below: pure-CSS charts of late lines by supplier, open PO value by week due, and on-time delivery % by supplier over 6 months. Add a &ldquo;Copy expedite email&rdquo; button that writes one email per supplier listing every late or at-risk line, and a &ldquo;Copy late deliveries alert&rdquo; button for planning and production listing the work orders affected. Seed with 70 PO lines across 15 fictitious suppliers. Purchasing aesthetic &mdash; navy with green accents, monospace for PO numbers and dates, filterable data grid. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p25"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 26 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">26</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Manager, Supply Chain Management</span>
+                    <h3 class="card-title">Material Shortage &amp; Clear-to-Build Board</h3>
+                    <p class="card-why">Checks every upcoming work order against stock and incoming deliveries, shows which ones are clear to build and lists the shortages to chase &mdash; replacing the shortage list workbook, the MRP exception report printout, and the daily shortage email before the production meeting.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Material Shortage and Clear-to-Build Board</strong> for a Supply Chain Manager at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>work orders starting in 14 days</em>, <em>clear to build %</em>, <em>short components</em>, <em>work orders at risk</em>, and <em>expedites needed</em>. Middle: a work order table &mdash; a form with <em>work order</em>, <em>part number</em>, <em>quantity</em>, <em>start date</em>, and <em>customer programme</em> &mdash; and a bill of materials panel with <em>component</em>, <em>quantity per</em>, <em>on hand</em>, <em>allocated</em>, <em>on order</em>, and <em>incoming ETA</em> &mdash; auto-calculating <em>required quantity</em>, <em>net available</em>, <em>shortage quantity</em>, and <em>days of slack</em> between the ETA and the start date, marking each work order Clear / At risk / Short, and listing exception actions (Expedite / Reschedule in / Reschedule out / Cancel excess / Find alternative). Red for short with no incoming supply before the start date, amber where the ETA is within 2 days of the start. Below: a pure-CSS clear-to-build timeline for the next 14 days, a shortage Pareto by component, and a daily trend of clear-to-build %. Add a &ldquo;Copy daily shortage list&rdquo; button grouped by buyer and a &ldquo;Copy clear-to-build status&rdquo; button for the production meeting. Seed with 20 work orders and 60 component lines. Planning aesthetic &mdash; graphite with amber and green status chips, monospace for quantities, compact grid. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p26"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 27 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">27</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Manager, Supply Chain Management</span>
+                    <h3 class="card-title">Shipment, Freight &amp; Export Documents Tracker</h3>
+                    <p class="card-why">Follows every import and export shipment from booking to delivery with its documents and freight cost, so nothing waits at the airport for a missing permit &mdash; replacing the shipment log workbook, the freight cost sheet, and the shipping instruction emails to forwarders.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Shipment, Freight and Export Documents Tracker</strong> for a Supply Chain Manager at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>shipments in transit</em>, <em>arriving this week</em>, <em>late shipments</em>, <em>shipments with missing documents</em>, and <em>freight spend this month (S$)</em>. Middle: a shipment register &mdash; a form with <em>shipment ID</em>, <em>direction</em> (Import / Export), <em>mode</em> (Air / Sea / Courier / Road), <em>forwarder</em> (Forwarder A to E), <em>origin</em> and <em>destination country</em>, <em>Incoterm</em> (EXW / FCA / FOB / CIF / DAP / DDP), <em>invoice number</em>, <em>declared value</em>, <em>HS code</em>, <em>customs permit number</em>, <em>ETD</em>, <em>ETA</em>, <em>actual arrival</em>, <em>chargeable weight (kg)</em>, and <em>freight cost (S$)</em> &mdash; with a document checklist (Commercial invoice / Packing list / Air waybill or bill of lading / Certificate of origin / Customs permit / Dangerous goods declaration where needed). It auto-calculates <em>transit days</em>, <em>days late</em>, and <em>freight cost per kg</em>, colouring late shipments red and shipments departing within 3 days with missing documents amber. Below: pure-CSS charts of freight spend by month and mode, cost per kg by lane, and on-time arrival % by forwarder. Add a &ldquo;Copy shipping instruction&rdquo; button that writes the instruction to the forwarder for a selected shipment, and a &ldquo;Copy monthly freight report&rdquo; button. Seed with 40 fictitious shipments. Logistics aesthetic &mdash; navy with sky-blue accents, monospace for AWB numbers and dates, route-style rows. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p27"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+    </section>
+
+    <section id="it" class="audience-section quality">
+        <div class="audience-header">
+            <div class="audience-badge">&#128187;</div>
+            <div>
+                <h2>IT &amp; Software Development</h2>
+                <div class="subtitle">Service desk, assets and licences, backups, patching and access reviews, development backlog, releases and integrations &middot; Engineer, IT &middot; Software Developer</div>
+            </div>
+        </div>
+
+        <!-- Card 28 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">28</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Engineer, IT</span>
+                    <h3 class="card-title">IT Service Desk &amp; SLA Tracker</h3>
+                    <p class="card-why">Logs every request and incident from the office and the shop floor, times it against its SLA and shows the recurring problems worth fixing for good &mdash; replacing the IT request workbook, the SLA tracking sheet, and the monthly IT service report email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>IT Service Desk and SLA Tracker</strong> for an IT Engineer at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>open tickets</em>, <em>P1 and P2 open</em>, <em>SLA met % this month</em>, <em>average resolution time (hours)</em>, and <em>oldest open ticket (days)</em>. Middle: a ticket register &mdash; a form with <em>ticket ID</em>, <em>date and time opened</em>, <em>requester department</em>, <em>category</em> (Password and access / Laptop or desktop / Printer / Email and Teams / ERP / Network and Wi-Fi / Shop-floor PC or machine network / New user set-up / Software installation), <em>priority</em> (P1 / P2 / P3 / P4), <em>assigned to</em>, <em>status</em> (New / In progress / Waiting on user / Waiting on vendor / Resolved), <em>date and time resolved</em>, and <em>root cause</em> &mdash; auto-calculating <em>resolution time</em> against editable SLA targets (P1 4 hours, P2 8 hours, P3 2 days, P4 5 days), marking each ticket Met or Breached, colouring open tickets past their SLA red and within 25% of it amber, and grouping repeat issues by category and root cause. Below: pure-CSS charts of tickets by category, SLA met % by week, tickets by department, and a top 5 recurring issues list. Add a &ldquo;Copy ticket update&rdquo; button that writes a plain-English update to the requester, and a &ldquo;Copy monthly IT service report&rdquo; button. Seed with 120 fictitious tickets over 3 months. IT aesthetic &mdash; dark slate with cyan accents, monospace for ticket IDs and times, dense queue layout. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p28"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 29 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">29</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Engineer, IT</span>
+                    <h3 class="card-title">IT Asset &amp; Software Licence Register</h3>
+                    <p class="card-why">Knows where every laptop, server and shop-floor PC is, when its warranty ends, and whether the company has the right number of software licences &mdash; replacing the asset list workbook, the licence count sheet, and the renewal reminder emails.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>IT Asset and Software Licence Register</strong> for an IT Engineer at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>assets in use</em>, <em>warranties ending in 90 days</em>, <em>devices over 5 years old</em>, <em>devices on unsupported operating systems</em>, <em>licences over-assigned</em>, and <em>renewals in the next 60 days</em>. Middle: an asset register &mdash; a form with <em>asset tag</em>, <em>type</em> (Laptop / Desktop / Monitor / Printer / Server / Network switch / Firewall / Shop-floor PC / Tablet / Mobile phone), <em>model</em>, <em>serial number</em>, <em>assigned user or location</em>, <em>purchase date</em>, <em>warranty end</em>, <em>operating system version</em>, and <em>status</em> (In use / Spare / Under repair / Retired) &mdash; auto-calculating <em>age</em> and <em>days to warranty end</em>, colouring expired warranties red and devices due for replacement amber. A licence panel captures <em>software</em>, <em>licence type</em> (Subscription / Perpetual / Concurrent), <em>seats purchased</em>, <em>seats assigned</em>, <em>renewal date</em>, and <em>annual cost (S$)</em>, flagging over-assignment in red and unused seats in amber. Below: pure-CSS charts of assets by type and age, a 12-month renewal calendar, and annual software spend by product. Add a &ldquo;Copy asset handover form&rdquo; button for a selected device and user, and a &ldquo;Copy licence renewal summary&rdquo; button. Seed with 90 assets and 12 licences. Inventory aesthetic &mdash; navy with teal accents, monospace for asset tags and serial numbers, tabbed layout. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p29"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 30 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">30</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Engineer, IT</span>
+                    <h3 class="card-title">Backup, Patch &amp; Access Review Checklist</h3>
+                    <p class="card-why">Records every backup result, restore test, patch round and user access review in one place, so the cyber hygiene checks are done and provable &mdash; replacing the backup log workbook, the patch status sheet, and the quarterly access review emails to managers.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Backup, Patch and Access Review Checklist</strong> for an IT Engineer at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>backups successful this week %</em>, <em>systems without a restore test in 90 days</em>, <em>critical patches pending</em>, <em>leaver accounts still active</em>, <em>dormant accounts</em>, and an overall <em>compliance score %</em>. Middle: three tabs. Backups: a system list (ERP server / File server / Email and collaboration / CAD-CAM licence server / Domain controller / NAS / Firewall configuration / Machine program (DNC) server) with a daily result log (Success / Partial / Failed), and <em>last restore test date</em>, colouring failures red and restore tests older than 90 days amber. Patching: device groups with <em>patches pending</em>, <em>critical pending</em>, and <em>last patched date</em>, flagging critical patches older than 14 days. Access review: accounts with <em>system</em>, <em>user ID</em>, <em>role</em>, <em>last login</em>, <em>manager</em>, <em>leaver</em> (Yes / No), and <em>manager confirmed</em> (Yes / No), flagging leaver accounts still active in red and no login for 90 days in amber. Below: pure-CSS charts of backup success by week, patch compliance by device group, and review completion by manager. Add a &ldquo;Copy weekly backup and patch report&rdquo; button and a &ldquo;Copy access review request&rdquo; button that writes one note per manager listing their team&rsquo;s accounts to confirm. Seed with 12 systems, 8 weeks of backup results and 60 accounts. Security aesthetic &mdash; near-black with green and red status lights, monospace for system names and dates, checklist layout. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p30"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 31 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">31</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Software Developer</span>
+                    <h3 class="card-title">Feature &amp; Bug Backlog with Sprint Board</h3>
+                    <p class="card-why">One backlog for every feature request and bug from the business, prioritised and planned into sprints, with a burndown that shows if the sprint will land &mdash; replacing the request list workbook, the sprint planning sheet, and the &ldquo;any update on my request?&rdquo; emails.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Feature and Bug Backlog with Sprint Board</strong> for a Software Developer at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>backlog items</em>, <em>open bugs</em>, <em>sprint committed points</em>, <em>points done</em>, <em>days left in sprint</em>, and <em>average cycle time (days)</em>. Middle: a backlog form &mdash; <em>item ID</em>, <em>type</em> (Feature / Bug / Technical task / Support request), <em>system</em> (ERP customisation / Shop-floor data app / Quality reporting / HR portal / Data integration / Internal website), <em>requested by (department)</em>, <em>description</em>, <em>priority</em> (Must / Should / Could / Won&rsquo;t), <em>story points</em> (1 / 2 / 3 / 5 / 8 / 13), <em>sprint</em>, <em>assignee</em>, and for bugs <em>severity</em> (Critical / Major / Minor) &mdash; feeding a pure-CSS kanban board with columns Backlog / Ready / In progress / Code review / Testing / Done, where cards move by drag and drop or buttons and every move is time-stamped. It auto-calculates <em>sprint capacity</em> (editable team days &times; points per day) against committed points, <em>cycle time</em> per item, and <em>bug age</em>, colouring critical bugs older than 2 days red and sprints over capacity amber. Below: a CSS burndown chart for the current sprint, velocity over the last 6 sprints, and open bugs by system. Add a &ldquo;Copy sprint review notes&rdquo; button and a &ldquo;Copy request status update&rdquo; button that writes a plain-English update to each requesting department. Seed with 40 items across 3 sprints. Developer aesthetic &mdash; dark mode with violet accents, monospace for IDs and points, kanban layout. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p31"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 32 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">32</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Software Developer</span>
+                    <h3 class="card-title">Release &amp; Deployment Log with User Change Notes</h3>
+                    <p class="card-why">Records what went into every release, who signed off testing, how the deployment went and how to roll back, and turns it into a plain-English notice for users &mdash; replacing the release log workbook, the change request form, and the &ldquo;system will be down on Saturday&rdquo; email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Release and Deployment Log with User Change Notes</strong> for a Software Developer at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>releases this quarter</em>, <em>change failure rate %</em>, <em>average downtime per release (minutes)</em>, <em>emergency changes</em>, and <em>releases awaiting user acceptance sign-off</em>. Middle: a release register &mdash; a form with <em>version</em> (e.g. 2.4.1), <em>system</em>, <em>environment</em> (Development / User acceptance test / Production), <em>planned date and time</em>, <em>items included</em> (backlog IDs), <em>change type</em> (Standard / Normal / Emergency), <em>risk level</em> (Low / Medium / High), <em>UAT signed off by</em>, <em>rollback plan</em>, <em>deployment result</em> (Success / Partial / Rolled back), and <em>downtime (minutes)</em> &mdash; with a pre-release checklist (backup taken, UAT passed, users notified, rollback tested, approval received) that blocks marking a production release as done until every box is ticked. It auto-calculates change failure rate, deployment frequency and mean time to restore, colouring rolled-back releases red and high-risk releases without a tested rollback amber. Below: a pure-CSS release timeline, a chart of releases by system and result, and a downtime trend. Add a &ldquo;Copy user release notice&rdquo; button that writes what changes for office and shop-floor users, when, and who to contact, in plain English, and a &ldquo;Copy change request for approval&rdquo; button. Seed with 20 releases across 4 systems. Engineering aesthetic &mdash; dark slate with violet and green accents, monospace for versions, timeline layout. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p32"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+
+        <!-- Card 33 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">33</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Software Developer</span>
+                    <h3 class="card-title">Integration Health &amp; Technical Debt Register</h3>
+                    <p class="card-why">Watches every interface between the ERP, shop-floor and reporting systems, and ranks the technical debt by how much time it costs each month &mdash; replacing the interface list workbook, the error log sheet, and the &ldquo;the report didn&rsquo;t update again&rdquo; email.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>Integration Health and Technical Debt Register</strong> for a Software Developer at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Top: a summary strip &mdash; <em>integrations monitored</em>, <em>integrations failing</em>, <em>errors in the last 7 days</em>, <em>technical debt items</em>, and <em>hours lost per month to debt</em>. Middle: an integration register &mdash; a form with <em>interface name</em> (for example ERP to shop-floor data app, shop-floor data to quality reporting, HR system to payroll export), <em>direction</em>, <em>method</em> (API / Scheduled file / Database link / Manual upload), <em>schedule</em>, <em>owner</em>, <em>last successful run</em>, and <em>errors in 7 days</em> &mdash; with a run log (date and time, result, records processed, error message) &mdash; auto-calculating hours since the last success and a health status (Healthy / Warning / Failing), coloured green, amber and red against an editable threshold per interface. A technical debt panel captures <em>component</em>, <em>description</em>, <em>impact area</em> (Performance / Security / Maintainability / Reliability), <em>risk</em> (1&ndash;5), <em>hours lost per month</em>, and <em>effort to fix (days)</em> &mdash; auto-calculating a priority score (risk &times; hours lost &divide; effort) and ranking the top 10. Below: pure-CSS charts of errors per integration over 4 weeks and debt by impact area. Add a &ldquo;Copy integration incident note&rdquo; button and a &ldquo;Copy technical debt proposal&rdquo; button that makes the case to management for fixing the top 3 items. Seed with 15 integrations and 25 debt items. Systems aesthetic &mdash; dark navy with cyan and amber accents, monospace for interface names and timestamps, two-panel layout. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p33"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+    </section>
+
+    <section id="crossfunction" class="audience-section admin">
+        <div class="audience-header">
+            <div class="audience-badge">&#128451;</div>
+            <div>
+                <h2>Cross-Function &mdash; Everyone</h2>
+                <div class="subtitle">A build-your-own scaffold for the job none of the tools above quite fits &middot; all 12 participants</div>
+            </div>
+        </div>
+
+        <!-- Card 34 -->
+        <article class="webpage-card">
+            <div class="card-header">
+                <span class="card-number">34</span>
+                <div class="card-title-wrap">
+                    <span class="card-role">Any participant</span>
+                    <h3 class="card-title">Build-Your-Own Department Cockpit</h3>
+                    <p class="card-why">A fill-in-the-blank scaffold for the job none of the tools above quite fits &mdash; complete the bracketed fields and the prompt produces a cockpit built around your own three Excel files and two recurring emails.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="prompt-label"><span class="prompt-label-text">Build Prompt</span></div>
+                <div class="prompt-box">
+                    Build a single-page HTML <strong>[Your Department] Work Cockpit</strong> for a <strong>[your job title]</strong> at a Singapore-headquartered precision engineering group that machines and assembles electro-mechanical components and modules for hard disk drive, oil and gas and aerospace customers. Replace every bracketed placeholder below before sending this prompt. The page must consolidate the three spreadsheets I currently maintain &mdash; <strong>[Excel file 1 and what it tracks]</strong>, <strong>[Excel file 2 and what it tracks]</strong>, and <strong>[Excel file 3 and what it tracks]</strong> &mdash; and produce the two notes I currently write by hand, <strong>[recurring email 1, e.g. my weekly status update to my manager]</strong> and <strong>[recurring email 2, e.g. my chase-up note to other departments]</strong>. Structure it as follows. Top: a strip of 4 to 6 KPI cards showing the numbers I am judged on &mdash; <strong>[list the figures you report, e.g. on-time delivery %, open issues, cost variance, overdue items]</strong> &mdash; each with a RAG colour band and a delta against the previous period. Middle: a main register &mdash; a form capturing the columns from my most-used spreadsheet, <strong>[list the columns, including which are dates, which are quantities, and which are statuses with their allowed values]</strong> &mdash; appending to a sortable, filterable table that auto-calculates every field I currently work out by hand, specifically <strong>[list the calculations, e.g. days open, variance, percentage attainment, days to due date]</strong>, colours rows that need attention (overdue in red, approaching due in amber), and lets rows be edited and deleted. Below: a second panel covering my other two spreadsheets, with a pure-CSS chart of <strong>[the trend or breakdown you most often need, e.g. monthly volume, issues by category, spend by supplier]</strong> and a Pareto or roll-up so the biggest contributors are obvious without sorting by hand. Include filters by <strong>[the two or three fields you filter by most]</strong>, a &ldquo;Copy status update&rdquo; button that assembles my recurring email from the live data with the headline numbers, what changed and what is at risk, and a &ldquo;Copy follow-up&rdquo; button that produces a per-person or per-department chase-up note listing outstanding items with dates and days overdue. Seed it with about 30 rows of realistic but clearly fictitious sample data using terminology from <strong>[your department]</strong> so I can see it working before I put my own numbers in. Modern, sleek, professional and corporate. Pure HTML, CSS, and vanilla JS with localStorage persistence. <span class="show-code">At the end, show the full, complete HTML source code in the code console/output as the result so I can copy it &mdash; don't only show a rendered preview.</span>
+                </div>
+                <button class="copy-btn" data-prompt-id="p34"><span class="copy-icon">&#128203;</span><span class="copy-label">Copy prompt</span></button>
+            </div>
+        </article>
+    </section>
+
+    <div class="tip-box">
+        <h3>&#128161; Prompt Tips</h3>
+        <p>To get the best results from any of these prompts:</p>
+        <ul>
+            <li>Paste the entire prompt into your AI tool in one go &mdash; don't trim it. The last line asks the AI to <strong>show the full HTML code in the console</strong> so you can copy it straight out.</li>
+            <li>Pick more than one &mdash; every role has three tools; build the one that saves you the most time first, then come back for the others.</li>
+            <li>After the first build, ask for iterations: <em>&ldquo;Add a dark mode toggle&rdquo;</em> or <em>&ldquo;Replace the seed data with my own part numbers, cost centres, suppliers or departments.&rdquo;</em></li>
+            <li>If the output feels generic, add context at the end: <em>&ldquo;Use terminology familiar to a precision engineering and contract manufacturing operation.&rdquo;</em></li>
+            <li>The two Managing Directors share one set of three tools &mdash; build different ones and swap the finished pages. Colleagues in HR &amp; Administration, Supply Chain and IT can do the same across their roles.</li>
+            <li>Keep company data out of the tool while you are learning &mdash; build with the seeded sample data first, then swap in real figures once the page runs locally in your own browser. Treat drawings, customer programmes and forecasts, pricing and costing, salaries and personal data, and system passwords or access details as confidential.</li>
+            <li>Keep the unified framing in mind: each page should replace 3 common Excel files and 2 recurring emails in your job.</li>
+        </ul>
+    </div>
+
+</main>
+
+<!-- ====== BACK TO TOP BUTTON ====== -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+    <span class="arrow" aria-hidden="true">↑</span>
+    <span class="label">TOP</span>
+</button>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+    <p>MMI Holdings &middot; Precision Engineering &middot; SFDW 2.0 &middot; 2nd Batch</p>
+    <p>Role-based webpage build prompts &mdash; designed for training use, adapt freely to your team, tools, and precision engineering context.</p>
+</footer>
+
+<script>
+    // Reliable smooth-scroll for anchor links — works inside Google Sites iframe embeds
+    document.addEventListener('DOMContentLoaded', function() {
+        var links = document.querySelectorAll('.toc a[data-target]');
+        links.forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                var targetId = this.getAttribute('data-target');
+                var targetEl = document.getElementById(targetId);
+                if (targetEl) {
+                    var offset = 20;
+                    var top = targetEl.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Copy-to-clipboard for prompt buttons
+        var copyButtons = document.querySelectorAll('.copy-btn');
+        copyButtons.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var promptBox = this.previousElementSibling;
+                if (!promptBox) return;
+
+                var text = promptBox.innerText.trim();
+
+                var labelEl = this.querySelector('.copy-label');
+                var iconEl = this.querySelector('.copy-icon');
+                var btn = this;
+
+                var showSuccess = function() {
+                    btn.classList.add('copied');
+                    if (iconEl) iconEl.textContent = '✓';
+                    if (labelEl) labelEl.textContent = 'Copied!';
+                    setTimeout(function() {
+                        btn.classList.remove('copied');
+                        if (iconEl) iconEl.textContent = '📋';
+                        if (labelEl) labelEl.textContent = 'Copy prompt';
+                    }, 2000);
+                };
+
+                var fallbackCopy = function(str) {
+                    var ta = document.createElement('textarea');
+                    ta.value = str;
+                    ta.style.position = 'fixed';
+                    ta.style.top = '0';
+                    ta.style.left = '0';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.focus();
+                    ta.select();
+                    try {
+                        document.execCommand('copy');
+                        showSuccess();
+                    } catch (err) {
+                        // silent fail
+                    }
+                    document.body.removeChild(ta);
+                };
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(showSuccess).catch(function() {
+                        fallbackCopy(text);
+                    });
+                } else {
+                    fallbackCopy(text);
+                }
+            });
+        });
+
+        // Back-to-top floating button — reliable inside Google Sites iframe embeds
+        var backToTopBtn = document.getElementById('backToTop');
+        if (backToTopBtn) {
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                if (document.documentElement) {
+                    document.documentElement.scrollTop = 0;
+                }
+                if (document.body) {
+                    document.body.scrollTop = 0;
+                }
+
+                try {
+                    if (window.parent && window.parent !== window) {
+                        window.parent.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                } catch (e) {
+                    // Cross-origin parent — can't scroll it, but that's fine.
+                }
+            });
+        }
+    });
+</script>
+
+</body>
+</html>
+
