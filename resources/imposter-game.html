@@ -5,7 +5,7 @@
 <title>Imposter party game · Tic Tech Toe Labs</title>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
-<meta name="description" content="A pass-the-phone party word game for 3 to 20 players. Everyone gets the same random secret word, except the 1 to 3 surprise imposters.">
+<meta name="description" content="A pass-the-phone party word game for 3 to 20 players. Everyone gets the same random secret word, except the 1 to 3 surprise imposters. Three-minute timer included.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;800&display=swap">
 <style>
@@ -125,7 +125,7 @@ summary{cursor:pointer;font-weight:600;padding:12px 0}#own>div{display:grid;gap:
   <div class="wrap body">
     <h1 id="starter" tabindex="-1"></h1>
     <ol><li>Take turns giving a one-word clue about your secret word.</li><li>Too obvious, and the imposter works it out. Too vague, and you look guilty.</li><li>Talk it over, then point at someone together.</li></ol>
-    <div id="clock"><span id="time" role="timer">5:00</span><button id="run">Start timer</button><button id="plus">+1 min</button></div>
+    <div id="clock"><span id="time" role="timer">3:00</span><button id="run">Start timer</button><button id="plus">+1 min</button></div>
     <section><h2 id="voteQ"></h2><p class="soft" id="voteHint" role="status"></p></section>
     <div class="pick" id="suspects"></div>
     <button class="go" id="accuse" disabled></button>
@@ -272,7 +272,7 @@ function deal(){
   S.secret=pickWord();S.show=false;msg('');$('catMsg').textContent='';
   S.players=Array.from({length:S.n},(_,j)=>name(j));
   S.imps=pickImps();S.cap=S.k;
-  S.first=rnd(S.n);S.turn=0;S.redo=null;S.picks=[];S.told=false;S.left=300;S.endAt=0;go('pass');
+  S.first=rnd(S.n);S.turn=0;S.redo=null;S.picks=[];S.told=false;S.left=180;S.endAt=0;go('pass');
 }
 
 /* pass: both cards look alike, so a glance across the table gives nothing away */
