@@ -5,7 +5,7 @@
 <title>Imposter party game · Tic Tech Toe Labs</title>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
-<meta name="description" content="A pass-the-phone party word game for 3 to 20 players. Everyone gets the same random secret word, except the imposter.">
+<meta name="description" content="A pass-the-phone party word game for 3 to 20 players. Everyone gets the same random secret word, except the imposters.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;800&display=swap">
 <style>
@@ -55,7 +55,7 @@ input::placeholder{color:var(--soft);opacity:1}
 .panel .wrap{display:grid;gap:34px}.panel section{display:grid;gap:12px}
 #wordForm{display:flex;gap:8px}#wordForm button{flex:none}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-#cats button{min-height:44px;padding:6px 14px}#cats button[aria-pressed=true]{background:var(--hill)}#cats button[aria-pressed=false]{color:var(--soft);border-style:dashed}
+#cats button,.tog{min-height:44px;padding:6px 14px}#cats [aria-pressed=true],.tog[aria-pressed=true]{background:var(--hill)}#cats [aria-pressed=false],.tog[aria-pressed=false]{color:var(--soft);border-style:dashed}
 summary{cursor:pointer;font-weight:600;padding:12px 0}#own>div{display:grid;gap:12px}
 #msg{font-weight:600}#msg:empty{display:none}#msg.err{color:var(--err)}
 #chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
@@ -82,6 +82,7 @@ summary{cursor:pointer;font-weight:600;padding:12px 0}#own>div{display:grid;gap:
     </section>
     <section>
       <div class="step"><h2 id="im">Imposters</h2><div role="group" aria-labelledby="im"><button id="iMinus" aria-label="Fewer imposters">−</button><output id="iOut" aria-live="polite">1</output><button id="iPlus" aria-label="More imposters">+</button></div></div>
+      <div class="row"><button id="vary" type="button" class="tog"></button></div>
       <p class="soft" id="iNote"></p>
     </section>
     <section><h2>Names (optional)</h2><div id="names"></div></section>
@@ -125,7 +126,7 @@ summary{cursor:pointer;font-weight:600;padding:12px 0}#own>div{display:grid;gap:
     <h1 id="starter" tabindex="-1"></h1>
     <ol><li>Take turns giving a one-word clue about your secret word.</li><li>Too obvious, and the imposter works it out. Too vague, and you look guilty.</li><li>Talk it over, then point at someone together.</li></ol>
     <div id="clock"><span id="time" role="timer">5:00</span><button id="run">Start timer</button><button id="plus">+1 min</button></div>
-    <section><h2 id="voteQ"></h2><p class="soft" id="voteHint"></p></section>
+    <section><h2 id="voteQ"></h2><p class="soft" id="voteHint" role="status"></p></section>
     <div class="pick" id="suspects"></div>
     <button class="go" id="accuse" disabled></button>
     <button class="link" id="again">Forgot your word? Look at your card again</button>
@@ -166,13 +167,14 @@ const BANK={
 };
 for(const k in BANK)BANK[k]=BANK[k].split(',');
 const OWN='Your own words';
-let S={phase:'setup',n:5,k:1,names:[],words:[],draft:'',show:false,off:[],used:[]};
+let S={phase:'setup',n:5,k:1,names:[],words:[],draft:'',show:false,off:[],used:[],vary:false,picks:[],cap:1};
 let up=false,quitArmed=0;
 
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const name=i=>(S.names[i]||'').trim()||'Player '+(i+1);
-const maxK=()=>Math.max(1,Math.floor((S.n-1)/2));
-const rnd=n=>Math.floor(Math.random()*n);
+const maxK=()=>Math.min(S.n-2,Math.max(3,Math.floor((S.n-1)/2)));
+const rnd=n=>{ // fair random whole number from 0 to n-1
+  const a=new Uint32Array(1),lim=Math.floor(2**32/n)*n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 const bag=()=>S.words.length?S.words.length+(S.words.length===1?' word':' words')+' of your own added':'';
@@ -199,11 +201,14 @@ function draw(){
 /* setup */
 function drawSetup(){
   S.k=Math.min(S.k,maxK());
-  $('pOut').textContent=S.n;$('iOut').textContent=S.k;
+  $('pOut').textContent=S.n;$('iOut').textContent=S.vary&&S.k>1?'1–'+S.k:S.k;
   $('pMinus').disabled=S.n<=MIN;$('pPlus').disabled=S.n>=MAX;$('iMinus').disabled=S.k<=1;$('iPlus').disabled=S.k>=maxK();
-  $('iNote').textContent=S.k===1?'One player gets a card that says “Imposter”. Everyone else gets the word.':S.k+' players get a card that says “Imposter”. They won’t know who the others are.';
+  $('vary').hidden=maxK()<2;$('vary').setAttribute('aria-pressed',S.vary);$('vary').textContent=(S.vary?'✓ ':'')+'Surprise number of imposters';
+  const many=S.vary&&S.k>1;
+  $('iNote').textContent=(many?`Each round has 1 to ${S.k} imposters, and nobody is told how many.`:S.k===1?'One player’s card says “Imposter”. Everyone else gets the word.':`${S.k} players’ cards say “Imposter”. They won’t know who the others are.`)
+    +' The game picks who at random every round.'+(S.k>=S.n/2?` With ${S.n} players, the imposters ${many?'could ':''}${S.k*2>S.n?'outnumber':'match'} everyone else, so expect chaos.`:'');
   const cols=S.n<=3?3:S.n<=8?Math.max(3,Math.ceil(S.n/2)):S.n<=15?Math.max(4,Math.ceil(S.n/3)):5,w=94/cols;
-  const wolves=new Set([1,4,6,9,11,14,16,18,3].slice(0,S.k));
+  const wolves=new Set(shuffle(Array.from({length:S.n},(_,i)=>i)).slice(0,S.k));
   $('flock').innerHTML=Array.from({length:S.n},(_,i)=>art(wolves.has(i)?'w':'s').replace('<svg',`<svg style="width:${w}%"`)).join('');
   if($('names').children.length!==S.n)$('names').innerHTML=Array.from({length:S.n},(_,i)=>`<input id="name${i}" data-i="${i}" maxlength="20" autocomplete="off" placeholder="Player ${i+1}" aria-label="Name of player ${i+1}" value="${esc(S.names[i]||'')}">`).join('');
   $('word').value=S.draft;drawWords();
@@ -234,6 +239,7 @@ function addWords(text){
 const players=d=>{S.n=Math.min(MAX,Math.max(MIN,S.n+d));draw()};
 $('pMinus').onclick=()=>players(-1);$('pPlus').onclick=()=>players(1);
 $('iMinus').onclick=()=>{S.k--;draw()};$('iPlus').onclick=()=>{S.k++;draw()};
+$('vary').onclick=()=>{S.vary=!S.vary;if(S.vary&&S.k<2)S.k=Math.min(3,maxK());draw()};
 $('word').oninput=e=>{S.draft=e.target.value;save()};
 $('names').oninput=e=>{S.names[e.target.dataset.i]=e.target.value;save()};
 $('wordForm').onsubmit=e=>{e.preventDefault();if(!$('word').value.trim())msg('Type a word first, then tap Add.',true);else addWords($('word').value);$('word').focus()};
@@ -254,8 +260,8 @@ $('deal').onclick=()=>{
 function deal(){
   S.secret=pickWord();S.show=false;msg('');$('catMsg').textContent='';
   S.players=Array.from({length:S.n},(_,j)=>name(j));
-  S.imps=shuffle(S.players.map((_,j)=>j)).slice(0,S.k).sort((a,b)=>a-b);
-  S.first=rnd(S.n);S.turn=0;S.redo=null;S.pick=null;S.told=false;S.left=300;S.endAt=0;go('pass');
+  S.imps=shuffle(S.players.map((_,j)=>j)).slice(0,S.vary?1+rnd(S.k):S.k).sort((a,b)=>a-b);S.cap=S.k;
+  S.first=rnd(S.n);S.turn=0;S.redo=null;S.picks=[];S.told=false;S.left=300;S.endAt=0;go('pass');
 }
 
 /* pass: both cards look alike, so a glance across the table gives nothing away */
@@ -279,13 +285,17 @@ $('next').onclick=()=>{if(S.redo!==null){S.redo=null;go('talk')}else if(S.turn<S
 let looking=false;
 function drawTalk(){
   $('starter').textContent=S.players[S.first]+' goes first';
-  $('voteQ').textContent=looking?'Whose card do you want to see?':'Who do you think it is?';
-  $('voteHint').textContent=looking?'Tap your own name.':S.imps.length>1?`There are ${S.imps.length} imposters. Tap the player with the most votes.`:'Tap the player with the most votes.';
-  $('suspects').innerHTML=S.players.map((p,i)=>`<button data-i="${i}" aria-pressed="${!looking&&S.pick===i}">${art('s')}${esc(p)}</button>`).join('');
-  $('accuse').hidden=looking;$('accuse').disabled=S.pick===null;$('accuse').textContent=S.pick===null?'Pick a player to accuse':'Accuse '+S.players[S.pick];
+  const c=S.cap,p=S.picks;
+  $('voteQ').textContent=looking?'Whose card do you want to see?':c>1?'Who do you think they are?':'Who do you think it is?';
+  $('voteHint').textContent=looking?'Tap your own name.':c<2?'Tap the player with the most votes.':(S.vary?`There could be 1 to ${c} imposters.`:`There are ${c} imposters.`)+` Tap up to ${c} players.`;
+  $('suspects').innerHTML=S.players.map((q,i)=>`<button data-i="${i}" aria-pressed="${!looking&&p.includes(i)}">${art('s')}${esc(q)}</button>`).join('');
+  $('accuse').hidden=looking;$('accuse').disabled=!p.length;$('accuse').textContent=!p.length?'Pick who to accuse':'Accuse '+(p.length>3?p.length+' players':list(p.map(i=>S.players[i])));
   $('again').textContent=looking?'Back to the vote':'Forgot your word? Look at your card again';tick();
 }
-$('suspects').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;if(looking){looking=false;S.redo=i;go('pass')}else{S.pick=i;drawTalk();save();document.querySelector(`#suspects [data-i="${i}"]`).focus({preventScroll:true})}};
+$('suspects').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;if(looking){looking=false;S.redo=i;go('pass')}else{
+  const on=S.picks.includes(i),full=!on&&S.cap>1&&S.picks.length>=S.cap;
+  if(on)S.picks=S.picks.filter(x=>x!==i);else if(S.cap<2)S.picks=[i];else if(!full)S.picks.push(i);
+  drawTalk();if(full)$('voteHint').textContent=`You can only accuse ${S.cap} players. Tap one of them again to swap.`;save();document.querySelector(`#suspects [data-i="${i}"]`).focus({preventScroll:true})}};
 $('again').onclick=()=>{looking=!looking;drawTalk();$('voteQ').scrollIntoView({block:'start'})};
 $('accuse').onclick=()=>{S.endAt=0;go('end')};
 const secs=()=>S.endAt?Math.max(0,Math.ceil((S.endAt-Date.now())/1000)):S.left;
@@ -302,11 +312,11 @@ $('plus').onclick=()=>{if(S.endAt)S.endAt+=60000;else S.left+=60;tick();save()};
 
 /* end */
 function drawEnd(){
-  const hit=S.imps.includes(S.pick),n=S.imps.length,who=S.imps.map(i=>S.players[i]);
-  $('verdict').textContent=hit?`You caught ${S.players[S.pick]}!`:`${S.players[S.pick]} is innocent`;
+  const n=S.imps.length,nm=a=>list(a.map(i=>S.players[i])),got=S.picks.filter(i=>S.imps.includes(i)),wrong=S.picks.filter(i=>!S.imps.includes(i)),win=got.length===n&&!wrong.length;
+  $('verdict').textContent=got.length?(n===1?`You caught ${nm(got)}!`:got.length===n?`You caught all ${n} imposters!`:`You caught ${got.length} of ${n} imposters`):`${wrong.length>3?'Everyone you accused':nm(wrong)} ${wrong.length>1&&wrong.length<4?'are':'is'} innocent`;
   $('wolves').className=n>1?'many':'';
-  $('wolves').innerHTML=S.imps.map(i=>`<div>${art('w')}${esc(S.players[i])}</div>`).join('');
-  $('ansText').textContent=S.told?'The secret word was':(hit?`${S.players[S.pick]} gets one guess at the word. A correct guess steals the win.`:`${list(who)} ${n>1?'were the imposters and win':'was the imposter and wins'} this round.`);
+  $('wolves').innerHTML=S.imps.map(i=>`<div>${art('w')}${esc(S.players[i])}${n>1?`<br><span class="soft">${got.includes(i)?'Caught':'Got away'}</span>`:''}</div>`).join('');
+  $('ansText').textContent=S.told?'The secret word was':win?(n>1?'The imposters get one guess at the word between them. A correct guess steals the win.':`${nm(got)} gets one guess at the word. A correct guess steals the win.`):(got.length&&wrong.length?`You also accused ${nm(wrong)}, who ${wrong.length>1?'are':'is'} innocent. `:'')+(n>1?'The imposters win this round.':got.length?'The imposter wins this round.':`${nm(S.imps)} was the imposter and wins this round.`);
   $('ansWord').textContent=S.told?S.secret:'';$('ansWord').hidden=!S.told;$('showWord').hidden=S.told;
   $('replay').textContent='Play again with a new word';
 }
@@ -321,7 +331,7 @@ for(const q of document.querySelectorAll('.quit'))q.onclick=()=>{
 function start(d){
   let old=d&&d.phase?d:null;
   if(!old)try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  if(old&&old.phase)S={...S,...old};
+  if(old&&old.phase){S={...S,...old};if(old.pick>=0&&!old.picks)S.picks=[old.pick];if(old.imps&&!old.cap)S.cap=old.imps.length}
   $('own').open=!!(S.words.length||S.draft);
   draw();
 }
