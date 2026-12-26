@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Imposter party game · Tic Tech Toe Labs</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/logo.png">
+<meta name="description" content="A pass-the-phone party word game for 3 to 20 players. Everyone gets the same random secret word, except the imposter.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#211a4d);--hill:light-dark(#ffb31a,#3c3085);--panel:light-dark(#fff,#150f36);--ink:light-dark(#1d1530,#fff6d8);--soft:light-dark(#5b5270,#c3b9ea);--line:light-dark(#1d1530,#8478c9);--field:light-dark(#fff6d6,#2a2160);--red:#d42a2a;--leg:light-dark(#2b2140,#9a8fd6);--err:light-dark(#b81d1d,#ff9d8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}[hidden]{display:none!important}
+h1{font:400 clamp(32px,8.5vw,52px)/1.08 "Dela Gothic One","Arial Black",Figtree,sans-serif;text-wrap:balance;overflow-wrap:anywhere;outline:0}
+h2{font-size:20px;font-weight:800;line-height:1.25}
+.soft{color:var(--soft);font-size:15px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;min-height:48px;padding:10px 18px;border:2px solid var(--line);border-radius:12px;background:transparent;font-weight:600}
+button.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:800;font-size:19px;min-height:58px;width:100%}
+button:disabled{opacity:.4;cursor:default}
+button.link{border:0;padding:10px 4px;text-decoration:underline;text-underline-offset:4px}
+input{width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--field)}
+input::placeholder{color:var(--soft);opacity:1}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{width:100%;max-width:640px;margin-inline:auto;padding-inline:20px}
+.sheep{display:block;width:100%;height:auto;overflow:visible}
+.screen{min-height:100%;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="wool"><path d="M42 82v24M78 82v24" stroke="var(--leg)" stroke-width="9" stroke-linecap="round"/><path d="M24 84a19 19 0 0 1-9-34 19 19 0 0 1 14-29 21 21 0 0 1 33-9 21 21 0 0 1 32 10 19 19 0 0 1 12 29 19 19 0 0 1-9 33 17 17 0 0 1-23 8 19 19 0 0 1-27 0 17 17 0 0 1-23-8z" fill="#fff"/><path d="M97 84a17 17 0 0 1-23 8 19 19 0 0 1-27 0 17 17 0 0 1-23-8 19 19 0 0 1-9-10c22 12 66 13 91-1a19 19 0 0 1-9 11z" fill="#d9d2ee"/></g>
+<symbol overflow="visible" id="s" viewBox="0 0 120 112"><use href="#wool"/><path d="M39 44c-12-6-20-2-21 5 7 6 16 6 22 1zM81 44c12-6 20-2 21 5-7 6-16 6-22 1z" fill="#2b2140"/><path d="M60 30c15 0 22 10 21 24-1 15-9 26-21 26s-20-11-21-26c-1-14 6-24 21-24z" fill="#2b2140"/><path d="M40 37a10 10 0 0 1 9-13 12 12 0 0 1 22 0 10 10 0 0 1 9 13c-12 5-28 5-40 0z" fill="#fff"/><circle cx="51" cy="51" r="5.5" fill="#fff"/><circle cx="69" cy="51" r="5.5" fill="#fff"/><circle cx="52" cy="52" r="2.6" fill="#2b2140"/><circle cx="68" cy="52" r="2.6" fill="#2b2140"/><path d="M55 69q5 4 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+<symbol overflow="visible" id="w" viewBox="0 0 120 112"><path d="M100 74c12 2 20-6 19-20 8 14 2 34-16 34z" fill="#6d6488"/><use href="#wool"/><path d="M38 40 32 8l22 16zM82 40l6-32-22 16z" fill="#6d6488"/><path d="M41 31 38 17l10 8zM79 31l3-14-10 8z" fill="#d42a2a"/><path d="M60 28c16 0 26 9 25 21-1 9-10 13-14 20-3 8-6 14-11 14s-8-6-11-14c-4-7-13-11-14-20-1-12 9-21 25-21z" fill="#6d6488"/><path d="M60 56c7 0 11 6 10 13-2 8-5 14-10 14s-8-6-10-14c-1-7 3-13 10-13z" fill="#a9a1c4"/><path d="M43 24a12 12 0 0 1 34 0 9 9 0 0 1-6 11c-7 3-15 3-22 0a9 9 0 0 1-6-11z" fill="#fff"/><path d="m42 45 14 6c-5 5-13 3-14-6zM78 45l-14 6c5 5 13 3 14-6z" fill="#ffd23f"/><path d="M50 47v5M70 47v5" stroke="#2b2140" stroke-width="2.6" stroke-linecap="round"/><path d="M55 59h10l-5 6z" fill="#2b2140"/><path d="M53 71q7 5 14 0" stroke="#2b2140" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="m55 72 2 5 2-4zM65 72l-2 5-2-4z" fill="#fff"/></symbol>
+</defs></svg>
+
+<!-- Setup -->
+<style>
+#setup .top{padding-top:28px;text-align:center}
+#flock{display:flex;flex-wrap:wrap;justify-content:center;align-items:end;align-content:end;min-height:220px;padding:14px 12px 0;position:relative;z-index:1}
+#flock .sheep{flex:none;margin:0 -.5% -3%}
+#flock .sheep:last-child{animation:hop .3s ease-out}
+@keyframes hop{0%{transform:translateY(-22px)}60%{transform:translateY(3px)}}
+.hill{background:var(--hill);border-radius:50% 50% 0 0/36px 36px 0 0;margin-top:-26px;padding:44px 0 24px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.step>div{display:flex;align-items:center;gap:6px}
+.step output{font:400 34px/1 "Dela Gothic One","Arial Black",Figtree,sans-serif;min-width:62px;text-align:center}
+.step button{width:52px;height:52px;padding:0;font-size:26px;line-height:1;background:var(--panel)}
+.panel{background:var(--panel);flex:1;padding-block:28px 24px}
+.panel .wrap{display:grid;gap:34px}.panel section{display:grid;gap:12px}
+#wordForm{display:flex;gap:8px}#wordForm button{flex:none}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+#cats button{min-height:44px;padding:6px 14px}#cats button[aria-pressed=true]{background:var(--hill)}#cats button[aria-pressed=false]{color:var(--soft);border-style:dashed}
+summary{cursor:pointer;font-weight:600;padding:12px 0}#own>div{display:grid;gap:12px}
+#msg{font-weight:600}#msg:empty{display:none}#msg.err{color:var(--err)}
+#chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+#chips button{min-height:44px;padding:6px 14px;overflow-wrap:anywhere;background:var(--field)}
+#names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bar{position:sticky;bottom:0;background:var(--panel);padding-block:12px calc(14px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line)}
+</style>
+<main id="setup" class="screen">
+  <div class="top wrap"><h1 tabindex="-1">Who’s the imposter?</h1></div>
+  <div class="wrap" id="flock" aria-hidden="true"></div>
+  <div class="hill"><div class="wrap step"><h2 id="pl">Players</h2><div role="group" aria-labelledby="pl"><button id="pMinus" aria-label="Fewer players">−</button><output id="pOut" aria-live="polite">5</output><button id="pPlus" aria-label="More players">+</button></div></div></div>
+  <div class="panel"><div class="wrap">
+    <section>
+      <h2>Secret word</h2>
+      <p class="soft">The game picks a new random word every round. Choose what it can be about.</p>
+      <div class="row" id="cats" role="group" aria-label="Word categories"></div>
+      <p id="catMsg" class="soft" role="status"></p>
+      <details id="own"><summary>Add your own words (optional)</summary><div>
+        <form id="wordForm"><input id="word" maxlength="200" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="Type a word" aria-label="Your own word"><button>Add</button></form>
+        <p id="msg" role="status"></p>
+        <ul id="chips"></ul>
+        <div class="row" id="ownBtns"><button id="only" type="button"></button><button id="peek" type="button"></button><button id="clear" type="button">Remove all</button></div>
+      </div></details>
+    </section>
+    <section>
+      <div class="step"><h2 id="im">Imposters</h2><div role="group" aria-labelledby="im"><button id="iMinus" aria-label="Fewer imposters">−</button><output id="iOut" aria-live="polite">1</output><button id="iPlus" aria-label="More imposters">+</button></div></div>
+      <p class="soft" id="iNote"></p>
+    </section>
+    <section><h2>Names (optional)</h2><div id="names"></div></section>
+  </div></div>
+  <div class="bar"><div class="wrap"><button class="go" id="deal">Deal the cards</button></div></div>
+</main>
+
+<!-- Pass and reveal -->
+<style>
+.head{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+#pass .wrap:last-child,#talk .body,#end .body{flex:1;display:flex;flex-direction:column;gap:18px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+#pass h1{margin-top:2px}
+#card{flex:1;min-height:300px;max-height:520px;width:100%;max-width:400px;margin:auto;padding:22px;border:0;border-radius:26px;display:grid;place-items:center;text-align:center;user-select:none;-webkit-user-select:none;overflow:hidden}
+#card.down{background:var(--red);color:#fff;box-shadow:inset 0 0 0 10px var(--red),inset 0 0 0 13px #ffffffb0}
+#card.up{background:#fff;color:#1d1530;cursor:default;animation:turn .22s ease-out}
+@keyframes turn{from{transform:scaleX(.05)}}
+#card .sheep{--leg:#2b2140;width:min(200px,54vw);margin:0 auto 18px}
+#card b{display:block;font:400 40px/1.12 "Dela Gothic One","Arial Black",Figtree,sans-serif;overflow-wrap:anywhere;margin-bottom:14px}
+#card span{display:block;font-weight:600;font-size:17px;max-width:24ch;margin-inline:auto}
+</style>
+<main id="pass" class="screen" hidden>
+  <div class="wrap head"><p id="count" class="soft"></p><button class="link quit">End game</button></div>
+  <div class="wrap"><div><p id="passTo"></p><h1 id="who" tabindex="-1"></h1></div>
+    <button id="card" class="down"></button>
+    <button class="go" id="next">Hide and pass on</button></div>
+</main>
+
+<!-- Clues and vote -->
+<style>
+#clock{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#time{font:400 clamp(52px,17vw,84px)/1 "Dela Gothic One","Arial Black",Figtree,sans-serif;font-variant-numeric:tabular-nums;flex:1 0 auto}
+#talk ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.pick button{border-color:transparent;background:var(--hill);padding:10px 6px 8px;font-size:15px;line-height:1.25;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px}
+.pick .sheep{width:72px}
+.pick button[aria-pressed=true]{background:var(--red);color:#fff}
+</style>
+<main id="talk" class="screen" hidden>
+  <div class="wrap head"><p class="soft">Everyone has a card</p><button class="link quit">End game</button></div>
+  <div class="wrap body">
+    <h1 id="starter" tabindex="-1"></h1>
+    <ol><li>Take turns giving a one-word clue about your secret word.</li><li>Too obvious, and the imposter works it out. Too vague, and you look guilty.</li><li>Talk it over, then point at someone together.</li></ol>
+    <div id="clock"><span id="time" role="timer">5:00</span><button id="run">Start timer</button><button id="plus">+1 min</button></div>
+    <section><h2 id="voteQ"></h2><p class="soft" id="voteHint"></p></section>
+    <div class="pick" id="suspects"></div>
+    <button class="go" id="accuse" disabled></button>
+    <button class="link" id="again">Forgot your word? Look at your card again</button>
+  </div>
+</main>
+
+<!-- Result -->
+<style>
+#end{text-align:center}
+#wolves{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;font-weight:800;font-size:20px;overflow-wrap:anywhere}
+#wolves div{width:min(230px,60vw)}#wolves.many div{width:min(150px,38vw)}
+#answer{background:var(--panel);border-radius:22px;padding:22px 18px;display:grid;gap:10px}
+#answer b{font:400 clamp(28px,9vw,44px)/1.12 "Dela Gothic One","Arial Black",Figtree,sans-serif;overflow-wrap:anywhere}
+#end .body{justify-content:center;padding-top:28px}
+</style>
+<main id="end" class="screen" hidden><div class="wrap body">
+  <h1 id="verdict" tabindex="-1"></h1>
+  <div id="wolves"></div>
+  <div id="answer"><p id="ansText"></p><b id="ansWord"></b><button id="showWord">Show the word</button></div>
+  <button class="go" id="replay">Play again</button>
+  <button id="change">Change players or words</button>
+</div></main>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='imposter-game-v1',MIN=3,MAX=20;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const art=t=>`<svg class="sheep" viewBox="0 0 120 112" aria-hidden="true"><use href="#${t}"/></svg>`;
+const BANK={
+'Food':'Durian,Satay,Popcorn,Pancake,Ice cream,Sushi,Burger,Dumpling,Chocolate,Watermelon,Noodles,Fried egg,Pizza,Cheese,Peanut butter,Mango,Curry,Doughnut,Sandwich,Coconut,Honey,Chilli,Lobster,Birthday cake,French fries,Pineapple,Bubble tea,Coffee,Garlic,Avocado,Soup,Toast,Lemon,Mushroom,Jelly',
+'Animals':'Penguin,Octopus,Mosquito,Dinosaur,Elephant,Crocodile,Peacock,Hamster,Kangaroo,Jellyfish,Parrot,Giraffe,Snail,Shark,Owl,Panda,Butterfly,Camel,Hedgehog,Monkey,Goldfish,Bat,Sloth,Turtle,Lion,Otter,Cockroach,Rooster,Whale,Snake,Squirrel,Spider,Horse,Frog,Bee',
+'Places':'Airport,Museum,Library,Beach,Hospital,Zoo,Lighthouse,Casino,Desert,Prison,Cinema,Farm,Castle,Waterfall,Supermarket,Volcano,Gym,Night market,Swimming pool,Train station,Island,Temple,Playground,Cave,Hotel,Aquarium,Stadium,School canteen,Barbershop,Jungle,Theme park,Car park,Police station,Bakery,Space station',
+'Things':'Umbrella,Toothbrush,Pillow,Microwave,Alarm clock,Sunglasses,Mirror,Ladder,Scissors,Candle,Backpack,Wallet,Balloon,Remote control,Vacuum cleaner,Suitcase,Camera,Washing machine,Key,Blanket,Fan,Battery,Magnet,Hammer,Toilet paper,Lipstick,Watch,Tent,Rubber duck,Calculator,Compass,Chopsticks,Headphones,Lightbulb,Stapler',
+'Jobs':'Dentist,Pilot,Chef,Magician,Firefighter,Teacher,Astronaut,Lifeguard,Farmer,Detective,Hairdresser,Clown,Judge,Plumber,Photographer,Taxi driver,Nurse,Security guard,Tour guide,DJ,Archaeologist,Waiter,Tailor,Postman,Actor,Zookeeper,Scientist,Referee,Babysitter,Librarian,Fisherman,Mechanic,Ballet dancer,Wedding planner,Weather presenter',
+'Activities':'Karaoke,Fishing,Camping,Yoga,Bowling,Painting,Surfing,Haircut,Laundry,Hide and seek,Barbecue,Shopping,Skydiving,Gardening,Ice skating,Baking,Wedding,Homework,Job interview,Selfie,Hiking,Swimming,Chess,Driving test,Moving house,Origami,Boxing,Picnic,Treasure hunt,Sleeping,Tug of war,Meditation,Queueing,Knitting,First date',
+'Travel':'Bicycle,Helicopter,Submarine,Hot air balloon,Passport,Roller coaster,Escalator,Lift,Motorbike,Ferry,Skateboard,Ambulance,Rocket,Traffic jam,Tractor,Cable car,Sailboat,Bullet train,Scooter,Double-decker bus,Canoe,Parachute,Cruise ship,Jet lag,Fire engine,Garbage truck,Seat belt,Traffic light,Petrol station,Bridge,Tunnel,Boarding pass,Souvenir,Map,Wheelchair',
+'Singapore':'Chicken rice,Chilli crab,Kopi,Hawker centre,MRT,HDB flat,Ice kachang,Roti prata,Laksa,Kaya toast,Changi Airport,Sentosa,Merlion,Void deck,Wet market,Orchard Road,National Day,Otter family,Hari Raya,Chinese New Year,Deepavali,Red packet,Tissue packet,National service,Marina Bay,Gardens by the Bay,Botanic Gardens,Pasar malam,Ez-link card,Bak kut teh,Nasi lemak,Pandan cake,Mahjong,Singlish,Mama shop'
+};
+for(const k in BANK)BANK[k]=BANK[k].split(',');
+const OWN='Your own words';
+let S={phase:'setup',n:5,k:1,names:[],words:[],draft:'',show:false,off:[],used:[]};
+let up=false,quitArmed=0;
+
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const name=i=>(S.names[i]||'').trim()||'Player '+(i+1);
+const maxK=()=>Math.max(1,Math.floor((S.n-1)/2));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const bag=()=>S.words.length?S.words.length+(S.words.length===1?' word':' words')+' of your own added':'';
+const cats=()=>S.words.length?[...Object.keys(BANK),OWN]:Object.keys(BANK);
+const wordsIn=c=>c===OWN?S.words:BANK[c];
+const onCats=()=>cats().filter(c=>!S.off.includes(c));
+const onlyOwn=()=>onCats().join()===OWN;
+/* random category, then a random word in it; no repeats until every chosen word has been played */
+function pickWord(){
+  const free=c=>wordsIn(c).filter(w=>!S.used.includes(w)&&w!==S.secret);
+  let on=onCats().filter(c=>free(c).length);
+  if(!on.length){const all=onCats().flatMap(wordsIn);S.used=S.used.filter(w=>!all.includes(w));on=onCats().filter(c=>free(c).length)}
+  const pool=on.length?free(on[rnd(on.length)]):wordsIn(onCats()[0]),w=pool[rnd(pool.length)];
+  S.used.push(w);return w;
+}
+const msg=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'err':''};
+
+function go(p){S.phase=p;up=false;draw();scrollTo(0,0);document.querySelector('#'+p+' h1').focus({preventScroll:true})}
+function draw(){
+  for(const p of['setup','pass','talk','end'])$(p).hidden=S.phase!==p;
+  ({setup:drawSetup,pass:drawPass,talk:drawTalk,end:drawEnd})[S.phase]();save();
+}
+
+/* setup */
+function drawSetup(){
+  S.k=Math.min(S.k,maxK());
+  $('pOut').textContent=S.n;$('iOut').textContent=S.k;
+  $('pMinus').disabled=S.n<=MIN;$('pPlus').disabled=S.n>=MAX;$('iMinus').disabled=S.k<=1;$('iPlus').disabled=S.k>=maxK();
+  $('iNote').textContent=S.k===1?'One player gets a card that says “Imposter”. Everyone else gets the word.':S.k+' players get a card that says “Imposter”. They won’t know who the others are.';
+  const cols=S.n<=3?3:S.n<=8?Math.max(3,Math.ceil(S.n/2)):S.n<=15?Math.max(4,Math.ceil(S.n/3)):5,w=94/cols;
+  const wolves=new Set([1,4,6,9,11,14,16,18,3].slice(0,S.k));
+  $('flock').innerHTML=Array.from({length:S.n},(_,i)=>art(wolves.has(i)?'w':'s').replace('<svg',`<svg style="width:${w}%"`)).join('');
+  if($('names').children.length!==S.n)$('names').innerHTML=Array.from({length:S.n},(_,i)=>`<input id="name${i}" data-i="${i}" maxlength="20" autocomplete="off" placeholder="Player ${i+1}" aria-label="Name of player ${i+1}" value="${esc(S.names[i]||'')}">`).join('');
+  $('word').value=S.draft;drawWords();
+}
+function drawCats(){
+  if(!onCats().length)S.off=[];
+  $('cats').innerHTML=cats().map(c=>{const on=!S.off.includes(c);return `<button type="button" data-c="${c}" aria-pressed="${on}">${on?'✓ ':''}${c}</button>`}).join('');
+  $('only').textContent=onlyOwn()?'Mix in random words':'Use only these words';
+}
+function drawWords(){
+  $('chips').innerHTML=S.show?S.words.map((w,i)=>`<li><button data-w="${i}" aria-label="Remove ${esc(w)}">${esc(w)} ✕</button></li>`).join(''):'';
+  $('chips').hidden=!S.show||!S.words.length;
+  $('ownBtns').hidden=!S.words.length;$('peek').textContent=S.show?'Hide words':'Show words';
+  if($('msg').className!=='err')msg(bag());
+  drawCats();
+}
+function addWords(text){
+  let added=0,note='';
+  for(const raw of text.split(/[,\n;]/)){
+    const w=raw.trim().replace(/\s+/g,' ').slice(0,40);if(!w)continue;
+    if(/^impost[eo]r$/i.test(w)){note='“Imposter” is already in the game. Add a different word.';continue}
+    if(S.words.some(x=>x.toLowerCase()===w.toLowerCase())){note='You have already added that word.';continue}
+    S.words.push(w);added++;
+  }
+  if(added)S.off=S.off.filter(c=>c!==OWN);
+  S.draft='';$('word').value='';msg(note||bag(),!!note);drawWords();save();return added;
+}
+const players=d=>{S.n=Math.min(MAX,Math.max(MIN,S.n+d));draw()};
+$('pMinus').onclick=()=>players(-1);$('pPlus').onclick=()=>players(1);
+$('iMinus').onclick=()=>{S.k--;draw()};$('iPlus').onclick=()=>{S.k++;draw()};
+$('word').oninput=e=>{S.draft=e.target.value;save()};
+$('names').oninput=e=>{S.names[e.target.dataset.i]=e.target.value;save()};
+$('wordForm').onsubmit=e=>{e.preventDefault();if(!$('word').value.trim())msg('Type a word first, then tap Add.',true);else addWords($('word').value);$('word').focus()};
+$('cats').onclick=e=>{
+  const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;let note='';
+  if(S.off.includes(c))S.off=S.off.filter(x=>x!==c);
+  else if(onCats().length>1)S.off.push(c);else note='Keep at least one category on.';
+  $('catMsg').textContent=note;drawCats();save();document.querySelector(`[data-c="${c}"]`).focus({preventScroll:true});
+};
+$('only').onclick=()=>{S.off=onlyOwn()?[]:Object.keys(BANK);$('catMsg').textContent='';drawCats();save()};
+$('peek').onclick=()=>{S.show=!S.show;drawWords();save()};
+$('clear').onclick=()=>{S.words=[];S.show=false;msg('');drawWords();save()};
+$('chips').onclick=e=>{const b=e.target.closest('[data-w]');if(b){S.words.splice(b.dataset.w,1);msg(bag());drawWords();save()}};
+$('deal').onclick=()=>{
+  if($('word').value.trim())addWords($('word').value);
+  deal();
+};
+function deal(){
+  S.secret=pickWord();S.show=false;msg('');$('catMsg').textContent='';
+  S.players=Array.from({length:S.n},(_,j)=>name(j));
+  S.imps=shuffle(S.players.map((_,j)=>j)).slice(0,S.k).sort((a,b)=>a-b);
+  S.first=rnd(S.n);S.turn=0;S.redo=null;S.pick=null;S.told=false;S.left=300;S.endAt=0;go('pass');
+}
+
+/* pass: both cards look alike, so a glance across the table gives nothing away */
+function drawPass(){
+  const re=S.redo!==null,i=re?S.redo:S.turn;
+  $('count').textContent=re?'Checking a card again':`Card ${S.turn+1} of ${S.n}`;
+  $('passTo').textContent='Pass the phone to';$('who').textContent=S.players[i];
+  const c=$('card');c.className=up?'up':'down';
+  if(up){
+    const imp=S.imps.includes(i),w=imp?'Imposter':S.secret;
+    c.innerHTML=`<div><b>${esc(w)}</b><span>${imp?'You don’t know the word. Listen, bluff and blend in.':'This is the secret word. Hint at it, but don’t say it.'}</span></div>`;
+    const b=c.querySelector('b'),long=Math.max(...w.split(' ').map(x=>x.length));b.style.fontSize=Math.max(20,Math.min(44,c.clientWidth*1.12/long))+'px';
+  }else c.innerHTML=`<div>${art('s')}<b style="font-size:28px">Tap to see your card</b><span>Make sure nobody else is looking.</span></div>`;
+  $('next').disabled=!up;
+  $('next').textContent=re?'Hide my card':S.turn===S.n-1?'Hide and start the game':'Hide and pass on';
+}
+$('card').onclick=()=>{if(!up){up=true;drawPass()}};
+$('next').onclick=()=>{if(S.redo!==null){S.redo=null;go('talk')}else if(S.turn<S.n-1){S.turn++;go('pass')}else go('talk')};
+
+/* talk */
+let looking=false;
+function drawTalk(){
+  $('starter').textContent=S.players[S.first]+' goes first';
+  $('voteQ').textContent=looking?'Whose card do you want to see?':'Who do you think it is?';
+  $('voteHint').textContent=looking?'Tap your own name.':S.imps.length>1?`There are ${S.imps.length} imposters. Tap the player with the most votes.`:'Tap the player with the most votes.';
+  $('suspects').innerHTML=S.players.map((p,i)=>`<button data-i="${i}" aria-pressed="${!looking&&S.pick===i}">${art('s')}${esc(p)}</button>`).join('');
+  $('accuse').hidden=looking;$('accuse').disabled=S.pick===null;$('accuse').textContent=S.pick===null?'Pick a player to accuse':'Accuse '+S.players[S.pick];
+  $('again').textContent=looking?'Back to the vote':'Forgot your word? Look at your card again';tick();
+}
+$('suspects').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;if(looking){looking=false;S.redo=i;go('pass')}else{S.pick=i;drawTalk();save();document.querySelector(`#suspects [data-i="${i}"]`).focus({preventScroll:true})}};
+$('again').onclick=()=>{looking=!looking;drawTalk();$('voteQ').scrollIntoView({block:'start'})};
+$('accuse').onclick=()=>{S.endAt=0;go('end')};
+const secs=()=>S.endAt?Math.max(0,Math.ceil((S.endAt-Date.now())/1000)):S.left;
+function tick(){
+  if(S.phase!=='talk')return;
+  const s=secs();if(S.endAt&&!s){S.endAt=0;S.left=0;save()}
+  $('time').textContent=s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Time’s up';
+  $('time').style.fontSize=s?'':'36px';
+  $('run').textContent=S.endAt?'Pause':'Start timer';$('run').disabled=!s;
+}
+setInterval(tick,250);
+$('run').onclick=()=>{if(S.endAt){S.left=secs();S.endAt=0}else S.endAt=Date.now()+S.left*1000;tick();save()};
+$('plus').onclick=()=>{if(S.endAt)S.endAt+=60000;else S.left+=60;tick();save()};
+
+/* end */
+function drawEnd(){
+  const hit=S.imps.includes(S.pick),n=S.imps.length,who=S.imps.map(i=>S.players[i]);
+  $('verdict').textContent=hit?`You caught ${S.players[S.pick]}!`:`${S.players[S.pick]} is innocent`;
+  $('wolves').className=n>1?'many':'';
+  $('wolves').innerHTML=S.imps.map(i=>`<div>${art('w')}${esc(S.players[i])}</div>`).join('');
+  $('ansText').textContent=S.told?'The secret word was':(hit?`${S.players[S.pick]} gets one guess at the word. A correct guess steals the win.`:`${list(who)} ${n>1?'were the imposters and win':'was the imposter and wins'} this round.`);
+  $('ansWord').textContent=S.told?S.secret:'';$('ansWord').hidden=!S.told;$('showWord').hidden=S.told;
+  $('replay').textContent='Play again with a new word';
+}
+$('showWord').onclick=()=>{S.told=true;drawEnd();save();$('replay').focus({preventScroll:true})};
+$('replay').onclick=deal;
+$('change').onclick=()=>{msg('');go('setup')};
+for(const q of document.querySelectorAll('.quit'))q.onclick=()=>{
+  if(quitArmed){clearTimeout(quitArmed);quitArmed=0;q.textContent='End game';looking=false;S.redo=null;msg('');go('setup');return}
+  q.textContent='Tap again to end';quitArmed=setTimeout(()=>{quitArmed=0;q.textContent='End game'},2500);
+};
+
+function start(d){
+  let old=d&&d.phase?d:null;
+  if(!old)try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(old&&old.phase)S={...S,...old};
+  $('own').open=!!(S.words.length||S.draft);
+  draw();
+}
+start();
+}
+</script>
+</body>
+</html>
