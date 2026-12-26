@@ -5,7 +5,7 @@
 <title>Imposter party game · Tic Tech Toe Labs</title>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
-<meta name="description" content="A pass-the-phone party word game for 3 to 20 players. Everyone gets the same random secret word, except the imposters.">
+<meta name="description" content="A pass-the-phone party word game for 3 to 20 players. Everyone gets the same random secret word, except the 1 to 3 surprise imposters.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;800&display=swap">
 <style>
@@ -167,7 +167,7 @@ const BANK={
 };
 for(const k in BANK)BANK[k]=BANK[k].split(',');
 const OWN='Your own words';
-let S={phase:'setup',n:5,k:1,names:[],words:[],draft:'',show:false,off:[],used:[],vary:false,picks:[],cap:1};
+let S={phase:'setup',n:5,k:3,names:[],words:[],draft:'',show:false,off:[],used:[],vary:true,picks:[],cap:1,gap:[],lastK:0,lastSet:'',v:4};
 let up=false,quitArmed=0;
 
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -206,7 +206,7 @@ function drawSetup(){
   $('vary').hidden=maxK()<2;$('vary').setAttribute('aria-pressed',S.vary);$('vary').textContent=(S.vary?'✓ ':'')+'Surprise number of imposters';
   const many=S.vary&&S.k>1;
   $('iNote').textContent=(many?`Each round has 1 to ${S.k} imposters, and nobody is told how many.`:S.k===1?'One player’s card says “Imposter”. Everyone else gets the word.':`${S.k} players’ cards say “Imposter”. They won’t know who the others are.`)
-    +' The game picks who at random every round.'+(S.k>=S.n/2?` With ${S.n} players, the imposters ${many?'could ':''}${S.k*2>S.n?'outnumber':'match'} everyone else, so expect chaos.`:'');
+    +' The game redraws who it is every round, and mixes it up so the same people don’t keep getting it.'+(S.k>=S.n/2?` With ${S.n} players, the imposters ${many?'could ':''}${S.k*2>S.n?'outnumber':'match'} everyone else, so expect chaos.`:'');
   const cols=S.n<=3?3:S.n<=8?Math.max(3,Math.ceil(S.n/2)):S.n<=15?Math.max(4,Math.ceil(S.n/3)):5,w=94/cols;
   const wolves=new Set(shuffle(Array.from({length:S.n},(_,i)=>i)).slice(0,S.k));
   $('flock').innerHTML=Array.from({length:S.n},(_,i)=>art(wolves.has(i)?'w':'s').replace('<svg',`<svg style="width:${w}%"`)).join('');
@@ -257,10 +257,21 @@ $('deal').onclick=()=>{
   if($('word').value.trim())addWords($('word').value);
   deal();
 };
+/* one index, drawn with the given weights */
+const draw1=w=>{let x=rnd(w.reduce((a,b)=>a+b,0));return w.findIndex(v=>(x-=v)<0)};
+/* Random, but mixed: the longer since someone was an imposter, the likelier they are now. Last round's
+   imposters and last round's number can come up again, just less often. A group of two or more never repeats exactly. */
+function pickImps(){
+  if(S.gap.length!==S.n){S.gap=Array(S.n).fill(3);S.lastSet=''}
+  const k=S.vary?1+draw1(Array.from({length:S.k},(_,i)=>i+1===S.lastK?1:3)):S.k;
+  let a;
+  do{const w=S.gap.map(g=>1+2*Math.min(g,4));a=[];while(a.length<k){const i=draw1(w);a.push(i);w[i]=0}a.sort((x,y)=>x-y)}while(k>1&&a.join()===S.lastSet);
+  S.gap=S.gap.map((g,i)=>a.includes(i)?0:g+1);S.lastK=k;S.lastSet=a.join();return a;
+}
 function deal(){
   S.secret=pickWord();S.show=false;msg('');$('catMsg').textContent='';
   S.players=Array.from({length:S.n},(_,j)=>name(j));
-  S.imps=shuffle(S.players.map((_,j)=>j)).slice(0,S.vary?1+rnd(S.k):S.k).sort((a,b)=>a-b);S.cap=S.k;
+  S.imps=pickImps();S.cap=S.k;
   S.first=rnd(S.n);S.turn=0;S.redo=null;S.picks=[];S.told=false;S.left=300;S.endAt=0;go('pass');
 }
 
@@ -331,7 +342,7 @@ for(const q of document.querySelectorAll('.quit'))q.onclick=()=>{
 function start(d){
   let old=d&&d.phase?d:null;
   if(!old)try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  if(old&&old.phase){S={...S,...old};if(old.pick>=0&&!old.picks)S.picks=[old.pick];if(old.imps&&!old.cap)S.cap=old.imps.length}
+  if(old&&old.phase){S={...S,...old};if(!old.v){S.v=4;S.vary=true;S.k=Math.min(maxK(),Math.max(3,S.k))}if(old.pick>=0&&!old.picks)S.picks=[old.pick];if(old.imps&&!old.cap)S.cap=old.imps.length}
   $('own').open=!!(S.words.length||S.draft);
   draw();
 }
